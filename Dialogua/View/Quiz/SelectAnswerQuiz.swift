@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct SelectAnswerQuiz: View {
-    @StateObject var vm: SelectAnswerQuizViewModel = SelectAnswerQuizViewModel(questions: SelectAnswerQuestion.dummyQuestions)
+    @StateObject var vm: SelectAnswerQuizViewModel = SelectAnswerQuizViewModel(questions: SelectAnswerQuestion.dummyQuestionsForSelectAnswer)
     
     var body: some View {
         VStack(spacing: 16) {
@@ -75,5 +75,5 @@ private func backgroundColor(q: SelectAnswerQuestion, optId: UUID, vm: SelectAns
 }
 
 #Preview {
-    SelectAnswerQuiz(vm: SelectAnswerQuizViewModel.init(questions: SelectAnswerQuestion.dummyQuestions))
+    SelectAnswerQuiz(vm: SelectAnswerQuizViewModel.init(questions: SelectAnswerQuestion.dummyQuestionsForSelectAnswer))
 }

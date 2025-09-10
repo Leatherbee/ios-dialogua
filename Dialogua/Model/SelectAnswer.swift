@@ -20,7 +20,7 @@ struct SelectAnswerQuestion: Identifiable {
 }
 
 extension SelectAnswerQuestion {
-    static var dummyQuestions: [SelectAnswerQuestion] {
+    static var dummyQuestionsForSelectAnswer: [SelectAnswerQuestion] {
         let options1 = [
             SelectAnswerOption(text: "Saya dari Negara Jepang"),
             SelectAnswerOption(text: "Saya dari makan"),
@@ -33,5 +33,20 @@ extension SelectAnswerQuestion {
         )
 
         return [q1]
+    }
+    
+    static var dummyQuestionsForDialogue: [SelectAnswerQuestion] {
+        let options = [
+            SelectAnswerOption(text: "Petugas: Ini paspor kamu\nCynthia: Maaf"),
+            SelectAnswerOption(text: "Petugas: Ini paspor kamu\nCynthia: Terima kasih")
+        ]
+        
+        let question = SelectAnswerQuestion(
+            prompt: "Select the dialogue that is correct",
+            options: options,
+            correctOptionId: options[1].id
+        )
+        
+        return [question]
     }
 }
