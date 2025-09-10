@@ -20,14 +20,14 @@ class MatchQuizViewModel: ObservableObject {
     @Published var attempts: Int = 0
     @Published var correct: Int = 0
     
-    var pairs: [Pair] = []
+    var pairs: [ImageToAnswerPair] = []
     private var pairLinks: [UUID: UUID] = [:]
     
-    init(pairs: [Pair]) {
+    init(pairs: [ImageToAnswerPair]) {
         startRound(pairs: pairs)
     }
     
-    func startRound(pairs: [Pair]) {
+    func startRound(pairs: [ImageToAnswerPair]) {
         self.pairs = pairs
         matchedLeft.removeAll()
         matchedRight.removeAll()

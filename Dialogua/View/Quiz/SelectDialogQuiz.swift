@@ -1,18 +1,14 @@
 //
-//  QuizView.swift
-//  Spech
+//  SelectDialogQuiz.swift
+//  Dialogua
 //
 //  Created by Pramuditha Muhammad Ikhwan on 09/09/25.
 //
 
 import SwiftUI
 
-struct QuizView: View {
+struct SelectDialogQuiz: View {
     var body: some View {
-        MatchItem()
+        Text("SelectDialogQuiz")
     }
-}
-
-#Preview {
-    QuizView()
 }

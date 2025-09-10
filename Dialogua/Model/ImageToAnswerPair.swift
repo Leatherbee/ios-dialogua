@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Pair {
+struct ImageToAnswerPair {
     let pairID = UUID()
     let imageName: String
     let text: String

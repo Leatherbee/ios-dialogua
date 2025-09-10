@@ -7,12 +7,12 @@
 
 import SwiftUI
 
-struct MatchQuizView: View {
+struct MatchItemQuiz: View {
     @StateObject var vm = MatchQuizViewModel(pairs: [
-        Pair(imageName: "sun.max.fill", text: "Selamat Siang"),
-        Pair(imageName: "cloud.sun.fill", text: "Selamat Pagi"),
-        Pair(imageName: "sun.horizon.fill", text: "Selamat Sore"),
-        Pair(imageName: "moon.fill", text: "Selamat Malam")
+        ImageToAnswerPair(imageName: "sun.max.fill", text: "Selamat Siang"),
+        ImageToAnswerPair(imageName: "cloud.sun.fill", text: "Selamat Pagi"),
+        ImageToAnswerPair(imageName: "sun.horizon.fill", text: "Selamat Sore"),
+        ImageToAnswerPair(imageName: "moon.fill", text: "Selamat Malam")
     ])
     
     var body: some View {
@@ -82,10 +82,10 @@ struct MatchQuizView: View {
 }
 
 #Preview {
-    MatchQuizView(vm: MatchQuizViewModel.init(pairs: [
-        Pair(imageName: "sun.max.fill", text: "Selamat Siang"),
-        Pair(imageName: "cloud.sun.fill", text: "Selamat Pagi"),
-        Pair(imageName: "sun.horizon.fill", text: "Selamat Sore"),
-        Pair(imageName: "moon.fill", text: "Selamat Malam")
+    MatchItemQuiz(vm: MatchQuizViewModel.init(pairs: [
+        ImageToAnswerPair(imageName: "sun.max.fill", text: "Selamat Siang"),
+        ImageToAnswerPair(imageName: "cloud.sun.fill", text: "Selamat Pagi"),
+        ImageToAnswerPair(imageName: "sun.horizon.fill", text: "Selamat Sore"),
+        ImageToAnswerPair(imageName: "moon.fill", text: "Selamat Malam")
     ]))
 }
