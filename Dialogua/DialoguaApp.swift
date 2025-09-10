@@ -11,7 +11,7 @@ import SwiftUI
 struct DialoguaApp: App {
     var body: some Scene {
         WindowGroup {
-            MissingWordQuiz()
+            LoginView()
         }
     }
 }
