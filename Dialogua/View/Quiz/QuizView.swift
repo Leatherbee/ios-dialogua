@@ -1,5 +1,5 @@
 //
-//  MissingItems.swift
+//  QuizView.swift
 //  Spech
 //
 //  Created by Pramuditha Muhammad Ikhwan on 09/09/25.
@@ -7,8 +7,12 @@
 
 import SwiftUI
 
-struct MissingItems: View {
+struct QuizView: View {
     var body: some View {
-        Text("Missing Items")
+        MatchItemQuiz()
     }
+}
+
+#Preview {
+    QuizView()
 }

@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		50555E532E707151007CD083 /* GoogleGenerativeAI in Frameworks */ = {isa = PBXBuildFile; productRef = 50555E522E707151007CD083 /* GoogleGenerativeAI */; };
 		9A445A1D2E711AAB00E0C565 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 9A445A1C2E711AAB00E0C565 /* Alamofire */; };
 /* End PBXBuildFile section */
 
@@ -56,6 +57,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				50555E532E707151007CD083 /* GoogleGenerativeAI in Frameworks */,
 				9A445A1D2E711AAB00E0C565 /* Alamofire in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -117,6 +119,7 @@
 			);
 			name = Dialogua;
 			packageProductDependencies = (
+				50555E522E707151007CD083 /* GoogleGenerativeAI */,
 				9A445A1C2E711AAB00E0C565 /* Alamofire */,
 			);
 			productName = Dialogua;
@@ -202,6 +205,7 @@
 			mainGroup = 50555DFD2E706400007CD083;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+				50555E512E707151007CD083 /* XCRemoteSwiftPackageReference "generative-ai-swift" */,
 				9A5D2E5F2E7093FF00FEC88D /* XCRemoteSwiftPackageReference "Alamofire" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -411,6 +415,8 @@
 				DEVELOPMENT_TEAM = V5CA498GBP;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Gimme access bro";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Gimme access bro";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -443,6 +449,8 @@
 				DEVELOPMENT_TEAM = V5CA498GBP;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Gimme access bro";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Gimme access bro";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -577,6 +585,13 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		50555E512E707151007CD083 /* XCRemoteSwiftPackageReference "generative-ai-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/generative-ai-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.5.6;
+        
 		9A5D2E5F2E7093FF00FEC88D /* XCRemoteSwiftPackageReference "Alamofire" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/Alamofire/Alamofire.git";
@@ -588,6 +603,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		50555E522E707151007CD083 /* GoogleGenerativeAI */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 50555E512E707151007CD083 /* XCRemoteSwiftPackageReference "generative-ai-swift" */;
+			productName = GoogleGenerativeAI;
+      
 		9A445A1C2E711AAB00E0C565 /* Alamofire */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 9A5D2E5F2E7093FF00FEC88D /* XCRemoteSwiftPackageReference "Alamofire" */;
