@@ -49,7 +49,7 @@ final class AuthService: AuthServicing {
     static let shared = AuthService()
     private init() {}
 
-    private let baseURL = "https://6caae1b3f00d.ngrok-free.app"
+    private let baseURL = "https://4d9b342cb69a.ngrok-free.app"
 
     func registerWithEmail(name: String, email: String, password: String) async throws -> AuthResponse {
         let url = baseURL + "/auth/register"
