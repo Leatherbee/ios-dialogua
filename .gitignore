@@ -1,0 +1,59 @@
+# macOS
+.DS_Store
+*.swp
+*.lock
+
+# Xcode (user-specific & intermediates)
+*.xcuserstate
+*.xccheckout
+*.xccrashpoint
+*.moved-aside
+profile
+*.hmap
+*.ipa
+
+# Build artifacts
+DerivedData/
+build/
+Build/
+
+# Xcode user data
+**/xcuserdata/
+
+# Keep shared schemes tracked but ignore generated .xcodeproj contents
+# (Recommended for XcodeGen workflow)
+*.xcodeproj/*
+!*.xcodeproj/xcshareddata/
+!*.xcodeproj/xcshareddata/xcschemes/**
+# If you prefer to commit the project file, comment out the three rules above.
+
+# Xcode workspaces (usually generated or by dependencies)
+*.xcworkspace/
+
+# Swift Package Manager
+.swiftpm/
+.build/
+Package.pins
+# Keep Package.resolved — helpful to lock dependency versions
+#!Package.resolved
+
+# CocoaPods (not used here, but included for safety)
+Pods/
+# Carthage (if you ever use it)
+Carthage/Build/
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/test_output/
+fastlane/README.md
+
+# Archives
+*.xcarchive
+
+# Logs
+*.log
+
+# Env / secrets (uncomment if you keep local secrets)
+#.env
+#.env.*

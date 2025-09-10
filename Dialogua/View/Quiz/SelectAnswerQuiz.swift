@@ -46,7 +46,7 @@ struct SelectAnswerQuiz: View {
                         }
                         .padding()
                         .background(
-                            backgroundColor(q: q, optId: option.id, vm: vm),
+                            backgroundColor(q: q, optId: option.id, vm: vm)
                         )
                         .cornerRadius(8)
                     }
@@ -57,7 +57,7 @@ struct SelectAnswerQuiz: View {
                     vm.next()
                 }
                 .frame(maxWidth: .infinity, maxHeight: 50)
-                .background(.purplePrimary)
+//                .background(.purplePrimary)
                 .foregroundStyle(.white)
                 .cornerRadius(16)
                 .disabled(!vm.isLocked)

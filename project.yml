@@ -1,0 +1,91 @@
+name: Dialogua
+options:
+  minimumXcodeGenVersion: 2.39.1
+  deploymentTarget:
+    iOS: "18.0"
+
+packages:
+  Alamofire:
+    url: https://github.com/Alamofire/Alamofire.git
+    from: 5.10.2
+
+settings:
+  base:
+    SWIFT_VERSION: 5.0
+
+schemes:
+  Dialogua:
+    build:
+      targets:
+        Dialogua: all
+    test:
+      targets:
+        - name: DialoguaTests
+        - name: DialoguaUITests
+
+targets:
+  Dialogua:
+    type: application
+    platform: iOS
+    sources:
+      - path: Dialogua
+        excludes:
+          - DialoguaTests/**
+          - DialoguaUITests/**
+    resources:
+      - Dialogua/Assets.xcassets
+    settings:
+      base:
+        IPHONEOS_DEPLOYMENT_TARGET: 18.0
+        PRODUCT_BUNDLE_IDENTIFIER: com.filza.dialogua
+        DEVELOPMENT_TEAM: V5CA498GBP
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: Apple Development
+        ENABLE_PREVIEWS: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+        MARKETING_VERSION: 1.0
+        CURRENT_PROJECT_VERSION: 1
+        CODE_SIGN_ENTITLEMENTS: Dialogua/Dialogua.entitlements
+    dependencies:
+      - package: Alamofire
+
+  DialoguaTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - DialoguaTests
+    settings:
+      base:
+        IPHONEOS_DEPLOYMENT_TARGET: 18.5
+        PRODUCT_BUNDLE_IDENTIFIER: prammmoe.DialoguaTests
+        DEVELOPMENT_TEAM: RR3T853788
+        SWIFT_VERSION: 5.0
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Dialogua.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Dialogua"
+        MARKETING_VERSION: 1.0
+        CURRENT_PROJECT_VERSION: 1
+    dependencies:
+      - target: Dialogua
+
+  DialoguaUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - DialoguaUITests
+    settings:
+      base:
+        IPHONEOS_DEPLOYMENT_TARGET: 18.5
+        PRODUCT_BUNDLE_IDENTIFIER: prammmoe.DialoguaUITests
+        DEVELOPMENT_TEAM: RR3T853788
+        SWIFT_VERSION: 5.0
+        MARKETING_VERSION: 1.0
+        CURRENT_PROJECT_VERSION: 1
+        TEST_TARGET_NAME: Dialogua
+    dependencies:
+      - target: Dialogua
