@@ -34,6 +34,12 @@ targets:
           - DialoguaUITests/**
     resources:
       - Dialogua/Assets.xcassets
+    info:
+      path: Dialogua/Resources/Info.plist
+      properties:
+        UILaunchStoryboardName: LaunchScreen
+        UILaunchScreen:
+          UIImageName: LaunchImage
     settings:
       base:
         IPHONEOS_DEPLOYMENT_TARGET: 18.0
