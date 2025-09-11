@@ -6,82 +6,115 @@
 //
 import SwiftUI
 
-struct HomeView: View {
+struct HomeTestView: View {
     var body: some View {
-        ScrollView{
-            VStack {
-                HStack(){
-                    Text("Hi, Pramudita Harahap")
-                        .font(.system(size: 20, weight: .semibold))
-                        .foregroundColor(.white)
-                    Spacer()
-                    HStack(alignment: .center, spacing: 4) {
-                        Image("tier")
-                            .resizable()
-                            .frame(width: 20, height: 20)
-                        Text("BIPA 1")
-                            .font(.system(size: 15, weight: .semibold))
-                            .foregroundColor(Color(.white))
-                        Image(systemName: "chevron.right")
-                            .frame(width: 16, height: 16)
-                            .foregroundColor(Color(.white))
-                        
-                    }
-                    .padding(8)
-                    .background(.white.opacity(0.1))
-                    .cornerRadius(20)
-                }
-                HStack{
-                    Text("You must complete challenges to advance to the next BIPA")
-                        .font(.system(size: 12))
-                        .foregroundColor(.white)
-                        .frame(maxWidth: UIScreen.main.bounds.width * 0.5)
-                    Spacer()
-                }
-                .frame(maxWidth: .infinity)
-                
-            }.padding(.horizontal, 12)
-                .padding(.vertical, 32)
-                .background(LinearGradient(stops: [
-                    Gradient.Stop(color: Color("purplePrimary"), location: 0.08),
-                    Gradient.Stop(color: Color("purpleSecondary"), location: 1.00)
-                ], startPoint: UnitPoint(x: 0.6, y: 1.16), endPoint: UnitPoint(x: 1.02, y: -0.25)))
-                .cornerRadius(16)
-            ZStack(alignment: .top) {
-                VStack(){
-                    Image("road")
+        VStack(spacing: -52.5){
+            HStack(alignment: .top, spacing: 0){
+                Image("road-half-circle")
+                    .resizable()
+                    .scaledToFit()
+                    .rotationEffect(Angle(degrees: 180))
+                    .frame(height: 178)
+                    .padding(.top, 35)
+                    .opacity(0)
+                ZStack{
+                    Image("line-road")
                         .resizable()
-                        .frame(minWidth: 361, minHeight: 658)
-                    
-                }.padding(.top, 32)
-                VStack(spacing:124) {
-                    HStack {
+                        .scaledToFit()
+                        .frame(width: .infinity, height: 18)
+                    HStack(spacing: 0){
                         CardLevel(progress: "Done", level: 1)
                         Spacer()
                         CardLevel(progress: "Done", level: 1)
                     }
-                    .padding(.horizontal, 58)
-                    HStack {
-                        CardLevel(progress: "Progress", level: 1)
-                    }
-                    .padding(.horizontal, 58)
-                    HStack {
-                        CardLevel(progress: "Locked", level: 1)
-                        Spacer()
-                        CardLevel(progress: "Locked", level: 1)
-                    }
-                    .padding(.horizontal, 58)
-                    HStack {
-                        CardLevel(progress: "Locked", level: 1)
+                    .padding(.leading, -9.0)
+                }
+                
+                Image("road-half-circle")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(height: 178)
+                    .padding(.top, 35)
+            }
+            HStack(alignment: .top, spacing: 0){
+                Image("road-half-circle")
+                    .resizable()
+                    .scaledToFit()
+                    .rotationEffect(Angle(degrees: 180))
+                    .frame(height: 178)
+                    .padding(.top, 35)
+                    .opacity(1)
+                ZStack{
+                    Image("line-road")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: .infinity, height: 18)
+                    HStack{
+                        CardLevel(progress: "Done", level: 1)
                     }
                 }
+                Image("road-half-circle")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 58, height: 178)
+                    .padding(.top, 35)
+                    .opacity(0)
+            }
+            HStack(alignment: .top, spacing: 0){
+                Image("road-half-circle")
+                    .resizable()
+                    .scaledToFit()
+                    .rotationEffect(Angle(degrees: 180))
+                    .frame(height: 178)
+                    .padding(.top, 35)
+                    .opacity(0)
+                ZStack{
+                    Image("line-road")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: .infinity, height: 18)
+                    HStack(spacing: 0){
+                        CardLevel(progress: "Done", level: 1)
+                        Spacer()
+                        CardLevel(progress: "Done", level: 1)
+                    }
+                }
+                Image("road-half-circle")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(height: 178)
+                    .padding(.top, 35)
+            }
+            HStack(alignment: .top, spacing: 0){
+                Image("road-half-circle")
+                    .resizable()
+                    .scaledToFit()
+                    .rotationEffect(Angle(degrees: 180))
+                    .frame(height: 178)
+                    .padding(.top, 35)
+                    .opacity(1)
+                ZStack{
+                    Image("line-road")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: .infinity, height: 18)
+                    HStack{
+                        CardLevel(progress: "Done", level: 1)
+                    }
+                }
+                Image("road-half-circle")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 58, height: 178)
+                    .padding(.top, 35)
+                    .opacity(0)
             }
         }
-        .padding()
+        
     }
 }
 
 
 #Preview{
-    HomeView()
+    HomeTestView()
 }
