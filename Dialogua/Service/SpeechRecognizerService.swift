@@ -154,6 +154,8 @@ final class SpeechRecognizer: NSObject, ObservableObject {
                     
                     if result.isFinal {
                         let finalText = self.transcript
+                        print("DEBUG: Final recognition: \(finalText)")
+                        
                         self.stopRecording()
                         self.onFinalTranscript?(finalText)
                     }
