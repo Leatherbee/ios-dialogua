@@ -11,12 +11,10 @@ class AudioStreamPlayer: ObservableObject {
     private var audioPlayer: AVAudioPlayer?
     private var audioData = Data()
     
-    /// Append incoming audio chunk (used for streaming TTS)
     func appendChunk(_ chunk: Data) {
         audioData.append(chunk)
     }
     
-    /// Play after all streaming chunks have been received
     func playWhenReady() {
         guard !audioData.isEmpty else {
             print("DEBUG: No audio data to play.")
@@ -37,10 +35,9 @@ class AudioStreamPlayer: ObservableObject {
         }
     }
     
-    /// Play a fully downloaded audio file (non-streaming case)
     func playFile(at url: URL) {
         do {
-            stop() // stop any previous playback
+            stop()
 
             audioPlayer = try AVAudioPlayer(contentsOf: url)
             audioPlayer?.prepareToPlay()
@@ -52,7 +49,6 @@ class AudioStreamPlayer: ObservableObject {
         }
     }
     
-    /// Stop current playback and clear buffer
     func stop() {
         if audioPlayer?.isPlaying == true {
             audioPlayer?.stop()

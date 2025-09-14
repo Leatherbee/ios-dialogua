@@ -23,7 +23,7 @@ class ConversationViewModel: ObservableObject {
     private var lastTranscript: String = ""
     private var silenceTimer: Timer?
     
-    private var isAIBusy = false  // true saat AI sedang streaming audio
+    private var isAIBusy = false  
 
     func startRecording() throws {
         print("DEBUG: Attempting to start recording...")
@@ -47,7 +47,6 @@ class ConversationViewModel: ObservableObject {
     private func handlePartialTranscript(_ text: String) {
         guard !text.isEmpty else { return }
 
-        // Jangan kirim kalau AI sedang streaming
         if isAIBusy {
             return
         }
@@ -63,7 +62,6 @@ class ConversationViewModel: ObservableObject {
     }
 
 
-    /// Called when silence is detected
     private func finalizeTranscript() {
         silenceTimer?.invalidate()
 
@@ -72,7 +70,6 @@ class ConversationViewModel: ObservableObject {
 
         print("DEBUG: Silence detected, sending final transcript: \(finalSentence)")
 
-        // Stop mic sementara supaya tidak overlap
         speechRecognizer.stopRecording()
         isRecording = false
         isAIBusy = true
@@ -80,7 +77,6 @@ class ConversationViewModel: ObservableObject {
         Task {
             await sendToBackendStreaming(finalSentence)
 
-            // Setelah backend selesai, restart mic
             DispatchQueue.main.async { [weak self] in
                 guard let self = self else { return }
                 self.isAIBusy = false
