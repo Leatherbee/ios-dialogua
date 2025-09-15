@@ -25,7 +25,7 @@ final class SpeechRecognizer: NSObject, ObservableObject {
 
     private let targetLocale: Locale = Locale(identifier: "id-ID")
     
-    var onFinalTranscript: ((String) -> Void)?   // <-- add this
+    var onFinalTranscript: ((String) -> Void)?   //
 
     override init() {
         super.init()
@@ -68,7 +68,6 @@ final class SpeechRecognizer: NSObject, ObservableObject {
         guard !isRecording else { return }
         errorMessage = nil
 
-        // Ensure recognizer exists and currently available
         guard let recognizer = speechRecognizer else {
             self.errorMessage = "Speech recognizer is unavailable for the selected locale."
             return
@@ -78,10 +77,8 @@ final class SpeechRecognizer: NSObject, ObservableObject {
             return
         }
 
-        // Reset any previous task
         resetRecognition()
 
-        // Configure audio session
         let audioSession = AVAudioSession.sharedInstance()
         var success = false
         
@@ -154,6 +151,8 @@ final class SpeechRecognizer: NSObject, ObservableObject {
                     
                     if result.isFinal {
                         let finalText = self.transcript
+                        print("DEBUG: Final recognition: \(finalText)")
+                        
                         self.stopRecording()
                         self.onFinalTranscript?(finalText)
                     }
@@ -250,7 +249,6 @@ final class SpeechRecognizer: NSObject, ObservableObject {
         if nsError.domain == "kAFAssistantErrorDomain" {
             switch nsError.code {
             case 203:
-                // Error 203: Network connectivity issue or temporary service unavailability
                 errorMessage = "Speech service temporarily unavailable. Please check your internet connection and try again."
             case 216:
                 errorMessage = "Speech service is busy. Please try again."
@@ -267,7 +265,6 @@ final class SpeechRecognizer: NSObject, ObservableObject {
                 errorMessage = nsError.localizedDescription
             }
         } else if nsError.domain == "SiriSpeechErrorDomain" {
-            // Handle Siri speech errors
             switch nsError.code {
             case 1:
                 errorMessage = "Speech recognition service is temporarily unavailable. Please check your internet connection and try again."
