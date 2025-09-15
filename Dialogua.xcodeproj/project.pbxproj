@@ -3,357 +3,586 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 77;
+	objectVersion = 63;
 	objects = {
 
 /* Begin PBXBuildFile section */
-		50555E532E707151007CD083 /* GoogleGenerativeAI in Frameworks */ = {isa = PBXBuildFile; productRef = 50555E522E707151007CD083 /* GoogleGenerativeAI */; };
-		50555EA42E7163F2007CD083 /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 50555EA32E7163F2007CD083 /* Alamofire */; };
+		001ACFA8C01F5FAFA11A85FC /* QuizView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D0DA0771B232DEEA1085C25 /* QuizView.swift */; };
+		064E94440D66512C43116011 /* DialoguaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 294E8E62DB49A72A50E974CB /* DialoguaTests.swift */; };
+		09755B1C9071424604FAE5A8 /* MissingWordQuizViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 251AE3732814AF085886614D /* MissingWordQuizViewModel.swift */; };
+		0CA44F88FD8DFAA5C1F51229 /* SelectAnswerQuizViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFB2250D891FEDBFA493BB01 /* SelectAnswerQuizViewModel.swift */; };
+		12310A0BE839A871111B8FB9 /* SelectDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A4AB03E48B8ADCC8092C735 /* SelectDialog.swift */; };
+		18276A33BDBA3EA647533B9C /* SelectDialogQuiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91CAE3DC881B895A263ED99 /* SelectDialogQuiz.swift */; };
+		1C486D0EB70527FF30826FD7 /* GeminiClientService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0529311597AD25AFBB5E58E7 /* GeminiClientService.swift */; };
+		1E0FCD43C09DD740F6C3D2D1 /* QuizSuccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5199ADDA1039BFBC6DB3B997 /* QuizSuccess.swift */; };
+		28DA8AA63E78815568D7E5CC /* TalkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16D3AFBD44C7B315D20C3A6B /* TalkView.swift */; };
+		2D6C70B638F6417E7E5FB65A /* MissingWord.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1FC54907EDC31E47D789D04 /* MissingWord.swift */; };
+		2FE97954A988F8BF9D02EE7D /* SelectAnswerQuiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 635F382663C9C8DD7E6080D9 /* SelectAnswerQuiz.swift */; };
+		37AE8CBCE3247B66607E8964 /* MatchItemQuiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = C57DDABEF5DFCE692399BDB0 /* MatchItemQuiz.swift */; };
+		449FE58C9847F36B4E0120DB /* SpeechRecognizerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECA74A1632EBC4CBEE0C0C12 /* SpeechRecognizerService.swift */; };
+		5031BB1DA1A9C309FD577C60 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 35E6C5F48B6F756AE9E8654E /* Assets.xcassets */; };
+		58481907B3DD28DAC4DC2579 /* SpeechRecognitionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 427A1A34444FC1C79F9F5177 /* SpeechRecognitionView.swift */; };
+		5EE67E05AE28B31FBA9B54E6 /* DialoguaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DE7752DDE7A876D8AC5C326 /* DialoguaApp.swift */; };
+		5FFA6380680145EBC5899141 /* RegisterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4A218D5126485C272536BC4 /* RegisterView.swift */; };
+		608DD9CFF71286C23DC5C1F3 /* SelectDialogQuizViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C22C8AD470B9BC01FF473B5D /* SelectDialogQuizViewModel.swift */; };
+		7F6A1F4E5AF6565ED1859D73 /* CardLevel.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACCB63987015D72CC70A87C5 /* CardLevel.swift */; };
+		9582CB79E149080A1747C758 /* AuthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B850A8FC4D0B8ED97A06531B /* AuthViewModel.swift */; };
+		9A24BF792E7207E2003FC715 /* HomeHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A24BF782E7207DE003FC715 /* HomeHeader.swift */; };
+		9A24BF7B2E720A45003FC715 /* HomeListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A24BF7A2E720A41003FC715 /* HomeListView.swift */; };
+		9A24BF7D2E72A88B003FC715 /* LevelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A24BF7C2E72A883003FC715 /* LevelView.swift */; };
+		9A24BF812E72D536003FC715 /* Alert.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A24BF802E72D533003FC715 /* Alert.swift */; };
+		9A24BF832E73F5C7003FC715 /* Level2View.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A24BF822E73F5C2003FC715 /* Level2View.swift */; };
+		9AE14C532E77C2D90062CD17 /* CompletedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AE14C522E77C2D40062CD17 /* CompletedView.swift */; };
+		AD1E00822A264B42A0130B9F /* ImageToAnswerPair.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3464B5A0006EC54FF6E0872B /* ImageToAnswerPair.swift */; };
+		AED83523D541771C384C8B0D /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FB4D0B5ADF1945299A58A27 /* HomeView.swift */; };
+		B351817DC0572CE7FB1DF510 /* SelectAnswer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9884C7A0CDB53E851D61EB1 /* SelectAnswer.swift */; };
+		B5EE02AFD3302B3D9723F59D /* DialoguaUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCFE0F88C6B2C93FCCC9A43B /* DialoguaUITests.swift */; };
+		BBCECF4D94BCD8B17D194BAC /* SpeakerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F6402B584A9E0D1D2F78B2E /* SpeakerService.swift */; };
+		BDA90280AD0B0D6466727698 /* MatchQuizViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AB828E4CFC1F9A64CD66464 /* MatchQuizViewModel.swift */; };
+		D189E9344BE04B708087FFD4 /* MissingWordQuiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17E76F452A2D8267869AE818 /* MissingWordQuiz.swift */; };
+		D3253A3A57FC2BF2917EB15E /* HomeView 2.swift in Sources */ = {isa = PBXBuildFile; fileRef = 21F87FD2106BCE482BA9248D /* HomeView 2.swift */; };
+		DD9C624E80DFCC87C5285A14 /* ProgressBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1101B476D7F327415E03A115 /* ProgressBar.swift */; };
+		DF43F0CF601451C89CD56CAE /* ConvoViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05E4276A8DE765244B03CA34 /* ConvoViewModel.swift */; };
+		EB6AE004FEC72CBBAF711EB5 /* DialoguaUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F77C942111F02A8EEDCEBD7 /* DialoguaUITestsLaunchTests.swift */; };
+		EC9E06585FFEF1E15635E3FB /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 6707E4A77F947AF35720D3FF /* Alamofire */; };
+		EE9555166BA8E91005C129B0 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38B14D310E88B79F81C5B6AB /* AuthService.swift */; };
+		F60568EE0189D77A61C930C6 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BF2278C6FC6828E0287BC90 /* ContentView.swift */; };
+		FD0F7BA1009F8AC375EE5CC2 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15EFD2D913FCDB6DB30410B9 /* LoginView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		50555E142E706401007CD083 /* PBXContainerItemProxy */ = {
+		2E4172DE9BDA9DE222005773 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 50555DFE2E706400007CD083 /* Project object */;
+			containerPortal = F0E8CFF5B88185422B8E4FA4 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 50555E052E706400007CD083;
+			remoteGlobalIDString = 5314721BD6DA78B5C4136EA5;
 			remoteInfo = Dialogua;
 		};
-		50555E1E2E706401007CD083 /* PBXContainerItemProxy */ = {
+		41D8FF6C07DEB14A705FB305 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 50555DFE2E706400007CD083 /* Project object */;
+			containerPortal = F0E8CFF5B88185422B8E4FA4 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 50555E052E706400007CD083;
+			remoteGlobalIDString = 5314721BD6DA78B5C4136EA5;
 			remoteInfo = Dialogua;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		50555E062E706400007CD083 /* Dialogua.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Dialogua.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		50555E132E706401007CD083 /* DialoguaTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DialoguaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		50555E1D2E706401007CD083 /* DialoguaUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DialoguaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		0529311597AD25AFBB5E58E7 /* GeminiClientService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeminiClientService.swift; sourceTree = "<group>"; };
+		05E4276A8DE765244B03CA34 /* ConvoViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConvoViewModel.swift; sourceTree = "<group>"; };
+		0773CF34D843D312846731AD /* DialoguaUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = DialoguaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		09806512D84408F0E6266ECE /* Dialogua.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Dialogua.entitlements; sourceTree = "<group>"; };
+		0F77C942111F02A8EEDCEBD7 /* DialoguaUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialoguaUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		1101B476D7F327415E03A115 /* ProgressBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressBar.swift; sourceTree = "<group>"; };
+		15EFD2D913FCDB6DB30410B9 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		16D3AFBD44C7B315D20C3A6B /* TalkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TalkView.swift; sourceTree = "<group>"; };
+		17E76F452A2D8267869AE818 /* MissingWordQuiz.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MissingWordQuiz.swift; sourceTree = "<group>"; };
+		1A65DDCFE0D817A46D1A20D8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		1FB4D0B5ADF1945299A58A27 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		21F87FD2106BCE482BA9248D /* HomeView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HomeView 2.swift"; sourceTree = "<group>"; };
+		251AE3732814AF085886614D /* MissingWordQuizViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MissingWordQuizViewModel.swift; sourceTree = "<group>"; };
+		294E8E62DB49A72A50E974CB /* DialoguaTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialoguaTests.swift; sourceTree = "<group>"; };
+		3464B5A0006EC54FF6E0872B /* ImageToAnswerPair.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageToAnswerPair.swift; sourceTree = "<group>"; };
+		35E6C5F48B6F756AE9E8654E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		38B14D310E88B79F81C5B6AB /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
+		3A4AB03E48B8ADCC8092C735 /* SelectDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectDialog.swift; sourceTree = "<group>"; };
+		3DE7752DDE7A876D8AC5C326 /* DialoguaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialoguaApp.swift; sourceTree = "<group>"; };
+		427A1A34444FC1C79F9F5177 /* SpeechRecognitionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechRecognitionView.swift; sourceTree = "<group>"; };
+		4F6402B584A9E0D1D2F78B2E /* SpeakerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeakerService.swift; sourceTree = "<group>"; };
+		5199ADDA1039BFBC6DB3B997 /* QuizSuccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizSuccess.swift; sourceTree = "<group>"; };
+		5AB828E4CFC1F9A64CD66464 /* MatchQuizViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchQuizViewModel.swift; sourceTree = "<group>"; };
+		5D0DA0771B232DEEA1085C25 /* QuizView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizView.swift; sourceTree = "<group>"; };
+		635F382663C9C8DD7E6080D9 /* SelectAnswerQuiz.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectAnswerQuiz.swift; sourceTree = "<group>"; };
+		7BF2278C6FC6828E0287BC90 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		9A24BF782E7207DE003FC715 /* HomeHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeHeader.swift; sourceTree = "<group>"; };
+		9A24BF7A2E720A41003FC715 /* HomeListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeListView.swift; sourceTree = "<group>"; };
+		9A24BF7C2E72A883003FC715 /* LevelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelView.swift; sourceTree = "<group>"; };
+		9A24BF802E72D533003FC715 /* Alert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Alert.swift; sourceTree = "<group>"; };
+		9A24BF822E73F5C2003FC715 /* Level2View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Level2View.swift; sourceTree = "<group>"; };
+		9AE14C522E77C2D40062CD17 /* CompletedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompletedView.swift; sourceTree = "<group>"; };
+		A1FC54907EDC31E47D789D04 /* MissingWord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MissingWord.swift; sourceTree = "<group>"; };
+		A9884C7A0CDB53E851D61EB1 /* SelectAnswer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectAnswer.swift; sourceTree = "<group>"; };
+		ACCB63987015D72CC70A87C5 /* CardLevel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardLevel.swift; sourceTree = "<group>"; };
+		AFB2250D891FEDBFA493BB01 /* SelectAnswerQuizViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectAnswerQuizViewModel.swift; sourceTree = "<group>"; };
+		B850A8FC4D0B8ED97A06531B /* AuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViewModel.swift; sourceTree = "<group>"; };
+		C22C8AD470B9BC01FF473B5D /* SelectDialogQuizViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectDialogQuizViewModel.swift; sourceTree = "<group>"; };
+		C57DDABEF5DFCE692399BDB0 /* MatchItemQuiz.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchItemQuiz.swift; sourceTree = "<group>"; };
+		CCFE0F88C6B2C93FCCC9A43B /* DialoguaUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialoguaUITests.swift; sourceTree = "<group>"; };
+		D9456796C8645FB61C63689B /* Dialogua.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Dialogua.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E4A218D5126485C272536BC4 /* RegisterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterView.swift; sourceTree = "<group>"; };
+		E91CAE3DC881B895A263ED99 /* SelectDialogQuiz.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectDialogQuiz.swift; sourceTree = "<group>"; };
+		ECA74A1632EBC4CBEE0C0C12 /* SpeechRecognizerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechRecognizerService.swift; sourceTree = "<group>"; };
+		EFE27C7D308B7017DA2B2C5A /* DialoguaTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = DialoguaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		50555E082E706400007CD083 /* Dialogua */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Dialogua;
-			sourceTree = "<group>";
-		};
-		50555E162E706401007CD083 /* DialoguaTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = DialoguaTests;
-			sourceTree = "<group>";
-		};
-		50555E202E706401007CD083 /* DialoguaUITests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = DialoguaUITests;
-			sourceTree = "<group>";
-		};
-/* End PBXFileSystemSynchronizedRootGroup section */
-
 /* Begin PBXFrameworksBuildPhase section */
-		50555E032E706400007CD083 /* Frameworks */ = {
+		6CA1A7ECE7903FCA5D2CBDD1 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				50555E532E707151007CD083 /* GoogleGenerativeAI in Frameworks */,
-				50555EA42E7163F2007CD083 /* Alamofire in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		50555E102E706401007CD083 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		50555E1A2E706401007CD083 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
+				EC9E06585FFEF1E15635E3FB /* Alamofire in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		50555DFD2E706400007CD083 = {
+		0EEF3CA5079AAA434941E496 /* Quiz */ = {
 			isa = PBXGroup;
 			children = (
-				50555E082E706400007CD083 /* Dialogua */,
-				50555E162E706401007CD083 /* DialoguaTests */,
-				50555E202E706401007CD083 /* DialoguaUITests */,
-				50555E072E706400007CD083 /* Products */,
+				C57DDABEF5DFCE692399BDB0 /* MatchItemQuiz.swift */,
+				17E76F452A2D8267869AE818 /* MissingWordQuiz.swift */,
+				5199ADDA1039BFBC6DB3B997 /* QuizSuccess.swift */,
+				5D0DA0771B232DEEA1085C25 /* QuizView.swift */,
+				635F382663C9C8DD7E6080D9 /* SelectAnswerQuiz.swift */,
+				E91CAE3DC881B895A263ED99 /* SelectDialogQuiz.swift */,
+			);
+			path = Quiz;
+			sourceTree = "<group>";
+		};
+		3CE6845F842EE8B105975C78 /* DialoguaUITests */ = {
+			isa = PBXGroup;
+			children = (
+				CCFE0F88C6B2C93FCCC9A43B /* DialoguaUITests.swift */,
+				0F77C942111F02A8EEDCEBD7 /* DialoguaUITestsLaunchTests.swift */,
+			);
+			path = DialoguaUITests;
+			sourceTree = "<group>";
+		};
+		53A9AA5B1A4A2A62E74DAE8C /* Service */ = {
+			isa = PBXGroup;
+			children = (
+				38B14D310E88B79F81C5B6AB /* AuthService.swift */,
+				0529311597AD25AFBB5E58E7 /* GeminiClientService.swift */,
+				4F6402B584A9E0D1D2F78B2E /* SpeakerService.swift */,
+				ECA74A1632EBC4CBEE0C0C12 /* SpeechRecognizerService.swift */,
+			);
+			path = Service;
+			sourceTree = "<group>";
+		};
+		8123507F05B9B7A55BBDB8CD /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D9456796C8645FB61C63689B /* Dialogua.app */,
+				EFE27C7D308B7017DA2B2C5A /* DialoguaTests.xctest */,
+				0773CF34D843D312846731AD /* DialoguaUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8458B864F97F9D58693982A8 = {
+			isa = PBXGroup;
+			children = (
+				9CE7FF191D6D3A704EC2ECD7 /* Dialogua */,
+				878E51289770BFEB0D062761 /* DialoguaTests */,
+				3CE6845F842EE8B105975C78 /* DialoguaUITests */,
+				8123507F05B9B7A55BBDB8CD /* Products */,
 			);
 			sourceTree = "<group>";
 		};
-		50555E072E706400007CD083 /* Products */ = {
+		878E51289770BFEB0D062761 /* DialoguaTests */ = {
 			isa = PBXGroup;
 			children = (
-				50555E062E706400007CD083 /* Dialogua.app */,
-				50555E132E706401007CD083 /* DialoguaTests.xctest */,
-				50555E1D2E706401007CD083 /* DialoguaUITests.xctest */,
+				294E8E62DB49A72A50E974CB /* DialoguaTests.swift */,
 			);
-			name = Products;
+			path = DialoguaTests;
+			sourceTree = "<group>";
+		};
+		9CE7FF191D6D3A704EC2ECD7 /* Dialogua */ = {
+			isa = PBXGroup;
+			children = (
+				35E6C5F48B6F756AE9E8654E /* Assets.xcassets */,
+				7BF2278C6FC6828E0287BC90 /* ContentView.swift */,
+				09806512D84408F0E6266ECE /* Dialogua.entitlements */,
+				3DE7752DDE7A876D8AC5C326 /* DialoguaApp.swift */,
+				A6644DCACDE21CB2B8F4A867 /* Model */,
+				D8F387BE6E57A3B9E75C1280 /* Resources */,
+				53A9AA5B1A4A2A62E74DAE8C /* Service */,
+				F8CAACF0E8B699F2E5CD4886 /* View */,
+				DC5385F5AEF71BA3ECAF3F62 /* ViewModel */,
+			);
+			path = Dialogua;
+			sourceTree = "<group>";
+		};
+		A57A7F7448CF7666D6A47800 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				9A24BF802E72D533003FC715 /* Alert.swift */,
+				9A24BF7A2E720A41003FC715 /* HomeListView.swift */,
+				9A24BF782E7207DE003FC715 /* HomeHeader.swift */,
+				ACCB63987015D72CC70A87C5 /* CardLevel.swift */,
+				1101B476D7F327415E03A115 /* ProgressBar.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		A6644DCACDE21CB2B8F4A867 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				3464B5A0006EC54FF6E0872B /* ImageToAnswerPair.swift */,
+				A1FC54907EDC31E47D789D04 /* MissingWord.swift */,
+				A9884C7A0CDB53E851D61EB1 /* SelectAnswer.swift */,
+				3A4AB03E48B8ADCC8092C735 /* SelectDialog.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		D8F387BE6E57A3B9E75C1280 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				1A65DDCFE0D817A46D1A20D8 /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		DC5385F5AEF71BA3ECAF3F62 /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				B850A8FC4D0B8ED97A06531B /* AuthViewModel.swift */,
+				05E4276A8DE765244B03CA34 /* ConvoViewModel.swift */,
+				DF8854E55AB70F84FDCE6998 /* Quiz */,
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		DF8854E55AB70F84FDCE6998 /* Quiz */ = {
+			isa = PBXGroup;
+			children = (
+				5AB828E4CFC1F9A64CD66464 /* MatchQuizViewModel.swift */,
+				251AE3732814AF085886614D /* MissingWordQuizViewModel.swift */,
+				AFB2250D891FEDBFA493BB01 /* SelectAnswerQuizViewModel.swift */,
+				C22C8AD470B9BC01FF473B5D /* SelectDialogQuizViewModel.swift */,
+			);
+			path = Quiz;
+			sourceTree = "<group>";
+		};
+		F8CAACF0E8B699F2E5CD4886 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				9AE14C522E77C2D40062CD17 /* CompletedView.swift */,
+				9A24BF822E73F5C2003FC715 /* Level2View.swift */,
+				9A24BF7C2E72A883003FC715 /* LevelView.swift */,
+				21F87FD2106BCE482BA9248D /* HomeView 2.swift */,
+				1FB4D0B5ADF1945299A58A27 /* HomeView.swift */,
+				15EFD2D913FCDB6DB30410B9 /* LoginView.swift */,
+				E4A218D5126485C272536BC4 /* RegisterView.swift */,
+				427A1A34444FC1C79F9F5177 /* SpeechRecognitionView.swift */,
+				16D3AFBD44C7B315D20C3A6B /* TalkView.swift */,
+				A57A7F7448CF7666D6A47800 /* Components */,
+				0EEF3CA5079AAA434941E496 /* Quiz */,
+			);
+			path = View;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		50555E052E706400007CD083 /* Dialogua */ = {
+		5314721BD6DA78B5C4136EA5 /* Dialogua */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 50555E272E706401007CD083 /* Build configuration list for PBXNativeTarget "Dialogua" */;
+			buildConfigurationList = EE0010C09A8FAFED01F5C756 /* Build configuration list for PBXNativeTarget "Dialogua" */;
 			buildPhases = (
-				50555E022E706400007CD083 /* Sources */,
-				50555E032E706400007CD083 /* Frameworks */,
-				50555E042E706400007CD083 /* Resources */,
+				BA1D5F43030F74D8267228A7 /* Sources */,
+				03B4E1A09BF4F6728C43F331 /* Resources */,
+				6CA1A7ECE7903FCA5D2CBDD1 /* Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				50555E082E706400007CD083 /* Dialogua */,
 			);
 			name = Dialogua;
 			packageProductDependencies = (
-				50555E522E707151007CD083 /* GoogleGenerativeAI */,
-				50555EA32E7163F2007CD083 /* Alamofire */,
+				6707E4A77F947AF35720D3FF /* Alamofire */,
 			);
 			productName = Dialogua;
-			productReference = 50555E062E706400007CD083 /* Dialogua.app */;
+			productReference = D9456796C8645FB61C63689B /* Dialogua.app */;
 			productType = "com.apple.product-type.application";
 		};
-		50555E122E706401007CD083 /* DialoguaTests */ = {
+		E42CBB3B8C5AB4375FE28C59 /* DialoguaUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 50555E2A2E706401007CD083 /* Build configuration list for PBXNativeTarget "DialoguaTests" */;
+			buildConfigurationList = 3D431B80FD41CDA44F6D817B /* Build configuration list for PBXNativeTarget "DialoguaUITests" */;
 			buildPhases = (
-				50555E0F2E706401007CD083 /* Sources */,
-				50555E102E706401007CD083 /* Frameworks */,
-				50555E112E706401007CD083 /* Resources */,
+				9EF80A4592D44C8FBBCA1983 /* Sources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				50555E152E706401007CD083 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				50555E162E706401007CD083 /* DialoguaTests */,
-			);
-			name = DialoguaTests;
-			packageProductDependencies = (
-			);
-			productName = DialoguaTests;
-			productReference = 50555E132E706401007CD083 /* DialoguaTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
-		};
-		50555E1C2E706401007CD083 /* DialoguaUITests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 50555E2D2E706401007CD083 /* Build configuration list for PBXNativeTarget "DialoguaUITests" */;
-			buildPhases = (
-				50555E192E706401007CD083 /* Sources */,
-				50555E1A2E706401007CD083 /* Frameworks */,
-				50555E1B2E706401007CD083 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				50555E1F2E706401007CD083 /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				50555E202E706401007CD083 /* DialoguaUITests */,
+				E7653D625E351F1083CFFB3B /* PBXTargetDependency */,
 			);
 			name = DialoguaUITests;
 			packageProductDependencies = (
 			);
 			productName = DialoguaUITests;
-			productReference = 50555E1D2E706401007CD083 /* DialoguaUITests.xctest */;
+			productReference = 0773CF34D843D312846731AD /* DialoguaUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		FB6778DD074B0D6C3EE8D3BB /* DialoguaTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6A2F51B4DFB000D4F25CECA5 /* Build configuration list for PBXNativeTarget "DialoguaTests" */;
+			buildPhases = (
+				D7CAA9B7416B734FBCFECD57 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C6F313A73E4ABC82AC34EC7B /* PBXTargetDependency */,
+			);
+			name = DialoguaTests;
+			packageProductDependencies = (
+			);
+			productName = DialoguaTests;
+			productReference = EFE27C7D308B7017DA2B2C5A /* DialoguaTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		50555DFE2E706400007CD083 /* Project object */ = {
+		F0E8CFF5B88185422B8E4FA4 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1640;
-				LastUpgradeCheck = 1640;
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
 				TargetAttributes = {
-					50555E052E706400007CD083 = {
-						CreatedOnToolsVersion = 16.4;
+					5314721BD6DA78B5C4136EA5 = {
+						DevelopmentTeam = V5CA498GBP;
+						ProvisioningStyle = Automatic;
 					};
-					50555E122E706401007CD083 = {
-						CreatedOnToolsVersion = 16.4;
-						TestTargetID = 50555E052E706400007CD083;
+					E42CBB3B8C5AB4375FE28C59 = {
+						DevelopmentTeam = RR3T853788;
+						TestTargetID = 5314721BD6DA78B5C4136EA5;
 					};
-					50555E1C2E706401007CD083 = {
-						CreatedOnToolsVersion = 16.4;
-						TestTargetID = 50555E052E706400007CD083;
+					FB6778DD074B0D6C3EE8D3BB = {
+						DevelopmentTeam = RR3T853788;
 					};
 				};
 			};
-			buildConfigurationList = 50555E012E706400007CD083 /* Build configuration list for PBXProject "Dialogua" */;
+			buildConfigurationList = 120BC805AF749713F07EC826 /* Build configuration list for PBXProject "Dialogua" */;
+			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
-				en,
 				Base,
+				en,
 			);
-			mainGroup = 50555DFD2E706400007CD083;
+			mainGroup = 8458B864F97F9D58693982A8;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				50555E512E707151007CD083 /* XCRemoteSwiftPackageReference "generative-ai-swift" */,
-				50555EA22E716323007CD083 /* XCRemoteSwiftPackageReference "Alamofire" */,
+				34EA3470B4DE74D085D3CBB3 /* XCRemoteSwiftPackageReference "Alamofire" */,
 			);
-			preferredProjectObjectVersion = 77;
-			productRefGroup = 50555E072E706400007CD083 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				50555E052E706400007CD083 /* Dialogua */,
-				50555E122E706401007CD083 /* DialoguaTests */,
-				50555E1C2E706401007CD083 /* DialoguaUITests */,
+				5314721BD6DA78B5C4136EA5 /* Dialogua */,
+				FB6778DD074B0D6C3EE8D3BB /* DialoguaTests */,
+				E42CBB3B8C5AB4375FE28C59 /* DialoguaUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		50555E042E706400007CD083 /* Resources */ = {
+		03B4E1A09BF4F6728C43F331 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		50555E112E706401007CD083 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		50555E1B2E706401007CD083 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
+				5031BB1DA1A9C309FD577C60 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		50555E022E706400007CD083 /* Sources */ = {
+		9EF80A4592D44C8FBBCA1983 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B5EE02AFD3302B3D9723F59D /* DialoguaUITests.swift in Sources */,
+				EB6AE004FEC72CBBAF711EB5 /* DialoguaUITestsLaunchTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		50555E0F2E706401007CD083 /* Sources */ = {
+		BA1D5F43030F74D8267228A7 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EE9555166BA8E91005C129B0 /* AuthService.swift in Sources */,
+				9582CB79E149080A1747C758 /* AuthViewModel.swift in Sources */,
+				7F6A1F4E5AF6565ED1859D73 /* CardLevel.swift in Sources */,
+				F60568EE0189D77A61C930C6 /* ContentView.swift in Sources */,
+				DF43F0CF601451C89CD56CAE /* ConvoViewModel.swift in Sources */,
+				5EE67E05AE28B31FBA9B54E6 /* DialoguaApp.swift in Sources */,
+				1C486D0EB70527FF30826FD7 /* GeminiClientService.swift in Sources */,
+				9A24BF792E7207E2003FC715 /* HomeHeader.swift in Sources */,
+				D3253A3A57FC2BF2917EB15E /* HomeView 2.swift in Sources */,
+				AED83523D541771C384C8B0D /* HomeView.swift in Sources */,
+				9A24BF832E73F5C7003FC715 /* Level2View.swift in Sources */,
+				AD1E00822A264B42A0130B9F /* ImageToAnswerPair.swift in Sources */,
+				FD0F7BA1009F8AC375EE5CC2 /* LoginView.swift in Sources */,
+				37AE8CBCE3247B66607E8964 /* MatchItemQuiz.swift in Sources */,
+				9AE14C532E77C2D90062CD17 /* CompletedView.swift in Sources */,
+				9A24BF7B2E720A45003FC715 /* HomeListView.swift in Sources */,
+				BDA90280AD0B0D6466727698 /* MatchQuizViewModel.swift in Sources */,
+				9A24BF812E72D536003FC715 /* Alert.swift in Sources */,
+				2D6C70B638F6417E7E5FB65A /* MissingWord.swift in Sources */,
+				9A24BF7D2E72A88B003FC715 /* LevelView.swift in Sources */,
+				D189E9344BE04B708087FFD4 /* MissingWordQuiz.swift in Sources */,
+				09755B1C9071424604FAE5A8 /* MissingWordQuizViewModel.swift in Sources */,
+				DD9C624E80DFCC87C5285A14 /* ProgressBar.swift in Sources */,
+				1E0FCD43C09DD740F6C3D2D1 /* QuizSuccess.swift in Sources */,
+				001ACFA8C01F5FAFA11A85FC /* QuizView.swift in Sources */,
+				5FFA6380680145EBC5899141 /* RegisterView.swift in Sources */,
+				B351817DC0572CE7FB1DF510 /* SelectAnswer.swift in Sources */,
+				2FE97954A988F8BF9D02EE7D /* SelectAnswerQuiz.swift in Sources */,
+				0CA44F88FD8DFAA5C1F51229 /* SelectAnswerQuizViewModel.swift in Sources */,
+				12310A0BE839A871111B8FB9 /* SelectDialog.swift in Sources */,
+				18276A33BDBA3EA647533B9C /* SelectDialogQuiz.swift in Sources */,
+				608DD9CFF71286C23DC5C1F3 /* SelectDialogQuizViewModel.swift in Sources */,
+				BBCECF4D94BCD8B17D194BAC /* SpeakerService.swift in Sources */,
+				58481907B3DD28DAC4DC2579 /* SpeechRecognitionView.swift in Sources */,
+				449FE58C9847F36B4E0120DB /* SpeechRecognizerService.swift in Sources */,
+				28DA8AA63E78815568D7E5CC /* TalkView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		50555E192E706401007CD083 /* Sources */ = {
+		D7CAA9B7416B734FBCFECD57 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				064E94440D66512C43116011 /* DialoguaTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		50555E152E706401007CD083 /* PBXTargetDependency */ = {
+		C6F313A73E4ABC82AC34EC7B /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 50555E052E706400007CD083 /* Dialogua */;
-			targetProxy = 50555E142E706401007CD083 /* PBXContainerItemProxy */;
+			target = 5314721BD6DA78B5C4136EA5 /* Dialogua */;
+			targetProxy = 41D8FF6C07DEB14A705FB305 /* PBXContainerItemProxy */;
 		};
-		50555E1F2E706401007CD083 /* PBXTargetDependency */ = {
+		E7653D625E351F1083CFFB3B /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 50555E052E706400007CD083 /* Dialogua */;
-			targetProxy = 50555E1E2E706401007CD083 /* PBXContainerItemProxy */;
+			target = 5314721BD6DA78B5C4136EA5 /* Dialogua */;
+			targetProxy = 2E4172DE9BDA9DE222005773 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		50555E252E706401007CD083 /* Debug */ = {
+		1140A159321EA321E7B80887 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
-				CLANG_ANALYZER_NONNULL = YES;
-				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
-				CLANG_WARN_BOOL_CONVERSION = YES;
-				CLANG_WARN_COMMA = YES;
-				CLANG_WARN_CONSTANT_CONVERSION = YES;
-				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
-				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
-				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
-				CLANG_WARN_EMPTY_BODY = YES;
-				CLANG_WARN_ENUM_CONVERSION = YES;
-				CLANG_WARN_INFINITE_RECURSION = YES;
-				CLANG_WARN_INT_CONVERSION = YES;
-				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
-				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
-				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
-				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
-				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
-				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
-				CLANG_WARN_STRICT_PROTOTYPES = YES;
-				CLANG_WARN_SUSPICIOUS_MOVE = YES;
-				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
-				CLANG_WARN_UNREACHABLE_CODE = YES;
-				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = dwarf;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = RR3T853788;
-				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_TESTABILITY = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_NO_COMMON_BLOCKS = YES;
-				GCC_OPTIMIZATION_LEVEL = 0;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
-					"$(inherited)",
-				);
-				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
-				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
-				GCC_WARN_UNDECLARED_SELECTOR = YES;
-				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
-				GCC_WARN_UNUSED_FUNCTION = YES;
-				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
-				MTL_FAST_MATH = YES;
-				ONLY_ACTIVE_ARCH = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = prammmoe.DialoguaTests;
 				SDKROOT = iphoneos;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
-				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Dialogua.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Dialogua";
 			};
 			name = Debug;
 		};
-		50555E262E706401007CD083 /* Release */ = {
+		15B68C4B0D45B5AAAE12F881 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Dialogua/Dialogua.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = V5CA498GBP;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Dialogua/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.filza.dialogua;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		15D5E3E040E8E741DD2B8F85 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = RR3T853788;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = prammmoe.DialoguaUITests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Dialogua;
+			};
+			name = Release;
+		};
+		1B3BD3C178CF0343D634D640 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = RR3T853788;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = prammmoe.DialoguaUITests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = Dialogua;
+			};
+			name = Debug;
+		};
+		29158246B512F9C95C3A9234 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = RR3T853788;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = prammmoe.DialoguaTests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Dialogua.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Dialogua";
+			};
+			name = Release;
+		};
+		2DAD2BE526123118C63AC494 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
-				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
 				CLANG_ENABLE_OBJC_WEAK = YES;
@@ -381,11 +610,9 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = RR3T853788;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
@@ -393,205 +620,150 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
-				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
-				VALIDATE_PRODUCT = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
 		};
-		50555E282E706401007CD083 /* Debug */ = {
+		51FE6D5D54879F77EB3CC5BE /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Dialogua/Dialogua.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = RR3T853788;
+				DEVELOPMENT_TEAM = V5CA498GBP;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Gimme access bro";
-				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Gimme access bro";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 18.4;
+				INFOPLIST_FILE = Dialogua/Resources/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = prammmoe.Dialogua;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.filza.dialogua;
+				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
-			name = Debug;
+			name = Release;
 		};
-		50555E292E706401007CD083 /* Release */ = {
+		8D35B7F88AC9AB8DA1A14112 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = Dialogua/Dialogua.entitlements;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = RR3T853788;
-				ENABLE_PREVIEWS = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Gimme access bro";
-				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Gimme access bro";
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 18.4;
-				LD_RUNPATH_SEARCH_PATHS = (
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
-					"@executable_path/Frameworks",
+					"DEBUG=1",
 				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = prammmoe.Dialogua;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Release;
-		};
-		50555E2B2E706401007CD083 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = RR3T853788;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = prammmoe.DialoguaTests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Dialogua.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Dialogua";
 			};
 			name = Debug;
-		};
-		50555E2C2E706401007CD083 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = RR3T853788;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = prammmoe.DialoguaTests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Dialogua.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Dialogua";
-			};
-			name = Release;
-		};
-		50555E2E2E706401007CD083 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = RR3T853788;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = prammmoe.DialoguaUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = Dialogua;
-			};
-			name = Debug;
-		};
-		50555E2F2E706401007CD083 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = RR3T853788;
-				GENERATE_INFOPLIST_FILE = YES;
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = prammmoe.DialoguaUITests;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = Dialogua;
-			};
-			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		50555E012E706400007CD083 /* Build configuration list for PBXProject "Dialogua" */ = {
+		120BC805AF749713F07EC826 /* Build configuration list for PBXProject "Dialogua" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				50555E252E706401007CD083 /* Debug */,
-				50555E262E706401007CD083 /* Release */,
+				8D35B7F88AC9AB8DA1A14112 /* Debug */,
+				2DAD2BE526123118C63AC494 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
-		50555E272E706401007CD083 /* Build configuration list for PBXNativeTarget "Dialogua" */ = {
+		3D431B80FD41CDA44F6D817B /* Build configuration list for PBXNativeTarget "DialoguaUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				50555E282E706401007CD083 /* Debug */,
-				50555E292E706401007CD083 /* Release */,
+				1B3BD3C178CF0343D634D640 /* Debug */,
+				15D5E3E040E8E741DD2B8F85 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
-		50555E2A2E706401007CD083 /* Build configuration list for PBXNativeTarget "DialoguaTests" */ = {
+		6A2F51B4DFB000D4F25CECA5 /* Build configuration list for PBXNativeTarget "DialoguaTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				50555E2B2E706401007CD083 /* Debug */,
-				50555E2C2E706401007CD083 /* Release */,
+				1140A159321EA321E7B80887 /* Debug */,
+				29158246B512F9C95C3A9234 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
-		50555E2D2E706401007CD083 /* Build configuration list for PBXNativeTarget "DialoguaUITests" */ = {
+		EE0010C09A8FAFED01F5C756 /* Build configuration list for PBXNativeTarget "Dialogua" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				50555E2E2E706401007CD083 /* Debug */,
-				50555E2F2E706401007CD083 /* Release */,
+				15B68C4B0D45B5AAAE12F881 /* Debug */,
+				51FE6D5D54879F77EB3CC5BE /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		50555E512E707151007CD083 /* XCRemoteSwiftPackageReference "generative-ai-swift" */ = {
+		34EA3470B4DE74D085D3CBB3 /* XCRemoteSwiftPackageReference "Alamofire" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/google/generative-ai-swift";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 0.5.6;
-			};
-		};
-		50555EA22E716323007CD083 /* XCRemoteSwiftPackageReference "Alamofire" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/Alamofire/Alamofire";
+			repositoryURL = "https://github.com/Alamofire/Alamofire.git";
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 5.10.2;
@@ -600,17 +772,12 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		50555E522E707151007CD083 /* GoogleGenerativeAI */ = {
+		6707E4A77F947AF35720D3FF /* Alamofire */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 50555E512E707151007CD083 /* XCRemoteSwiftPackageReference "generative-ai-swift" */;
-			productName = GoogleGenerativeAI;
-		};
-		50555EA32E7163F2007CD083 /* Alamofire */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 50555EA22E716323007CD083 /* XCRemoteSwiftPackageReference "Alamofire" */;
+			package = 34EA3470B4DE74D085D3CBB3 /* XCRemoteSwiftPackageReference "Alamofire" */;
 			productName = Alamofire;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
-	rootObject = 50555DFE2E706400007CD083 /* Project object */;
+	rootObject = F0E8CFF5B88185422B8E4FA4 /* Project object */;
 }

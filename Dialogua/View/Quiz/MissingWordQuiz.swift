@@ -62,7 +62,7 @@ struct MissingWordQuiz: View {
                     vm.next()
                 }
                 .frame(maxWidth: .infinity, maxHeight: 50)
-                .background(.purplePrimary)
+//                .background(.purplePrimary)
                 .foregroundStyle(.white)
                 .cornerRadius(16)
                 .disabled(!vm.isLocked)
