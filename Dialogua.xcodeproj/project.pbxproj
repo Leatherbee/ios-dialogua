@@ -10,9 +10,9 @@
 		064E94440D66512C43116011 /* DialoguaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 294E8E62DB49A72A50E974CB /* DialoguaTests.swift */; };
 		12310A0BE839A871111B8FB9 /* SelectDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A4AB03E48B8ADCC8092C735 /* SelectDialog.swift */; };
 		297766291BB8FB4F7A09D32A /* SpeechRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30395E153315EC2F35549BFF /* SpeechRecognizer.swift */; };
-		2D6C70B638F6417E7E5FB65A /* MultipleChoiceWithImageModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1FC54907EDC31E47D789D04 /* MultipleChoiceWithImageModel.swift */; };
 		449FE58C9847F36B4E0120DB /* SpeechRecognizerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECA74A1632EBC4CBEE0C0C12 /* SpeechRecognizerService.swift */; };
 		5031BB1DA1A9C309FD577C60 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 35E6C5F48B6F756AE9E8654E /* Assets.xcassets */; };
+		50884C782E7A22690024E4B3 /* level1part2.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 50884C732E7A1FA90024E4B3 /* level1part2.mp4 */; };
 		5EE67E05AE28B31FBA9B54E6 /* DialoguaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DE7752DDE7A876D8AC5C326 /* DialoguaApp.swift */; };
 		914A2A8566D4ABC7102BDCC7 /* APIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C3453BACF4502DB66D99D29 /* APIService.swift */; };
 		AD1E00822A264B42A0130B9F /* ImageToAnswerPair.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3464B5A0006EC54FF6E0872B /* ImageToAnswerPair.swift */; };
@@ -57,9 +57,9 @@
 		3A4AB03E48B8ADCC8092C735 /* SelectDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectDialog.swift; sourceTree = "<group>"; };
 		3DE7752DDE7A876D8AC5C326 /* DialoguaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialoguaApp.swift; sourceTree = "<group>"; };
 		4F6402B584A9E0D1D2F78B2E /* SpeakerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeakerService.swift; sourceTree = "<group>"; };
+		50884C732E7A1FA90024E4B3 /* level1part2.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = level1part2.mp4; sourceTree = "<group>"; };
 		6C3453BACF4502DB66D99D29 /* APIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIService.swift; sourceTree = "<group>"; };
 		7BF2278C6FC6828E0287BC90 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		A1FC54907EDC31E47D789D04 /* MultipleChoiceWithImageModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipleChoiceWithImageModel.swift; sourceTree = "<group>"; };
 		A9884C7A0CDB53E851D61EB1 /* SelectAnswer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectAnswer.swift; sourceTree = "<group>"; };
 		CCFE0F88C6B2C93FCCC9A43B /* DialoguaUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialoguaUITests.swift; sourceTree = "<group>"; };
 		D9456796C8645FB61C63689B /* Dialogua.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Dialogua.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -69,6 +69,8 @@
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		50884C3C2E79A25B0024E4B3 /* Modules */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Modules; sourceTree = "<group>"; };
+		50884C742E7A1FFB0024E4B3 /* Manager */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Manager; sourceTree = "<group>"; };
+		50884C792E7A262F0024E4B3 /* Navigation */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Navigation; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -136,6 +138,8 @@
 		9CE7FF191D6D3A704EC2ECD7 /* Dialogua */ = {
 			isa = PBXGroup;
 			children = (
+				50884C792E7A262F0024E4B3 /* Navigation */,
+				50884C742E7A1FFB0024E4B3 /* Manager */,
 				50884C3C2E79A25B0024E4B3 /* Modules */,
 				35E6C5F48B6F756AE9E8654E /* Assets.xcassets */,
 				7BF2278C6FC6828E0287BC90 /* ContentView.swift */,
@@ -152,7 +156,6 @@
 			isa = PBXGroup;
 			children = (
 				3464B5A0006EC54FF6E0872B /* ImageToAnswerPair.swift */,
-				A1FC54907EDC31E47D789D04 /* MultipleChoiceWithImageModel.swift */,
 				A9884C7A0CDB53E851D61EB1 /* SelectAnswer.swift */,
 				3A4AB03E48B8ADCC8092C735 /* SelectDialog.swift */,
 			);
@@ -162,6 +165,7 @@
 		D8F387BE6E57A3B9E75C1280 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				50884C732E7A1FA90024E4B3 /* level1part2.mp4 */,
 				1A65DDCFE0D817A46D1A20D8 /* Info.plist */,
 			);
 			path = Resources;
@@ -184,6 +188,8 @@
 			);
 			fileSystemSynchronizedGroups = (
 				50884C3C2E79A25B0024E4B3 /* Modules */,
+				50884C742E7A1FFB0024E4B3 /* Manager */,
+				50884C792E7A262F0024E4B3 /* Navigation */,
 			);
 			name = Dialogua;
 			packageProductDependencies = (
@@ -278,6 +284,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				50884C782E7A22690024E4B3 /* level1part2.mp4 in Resources */,
 				5031BB1DA1A9C309FD577C60 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -304,7 +311,6 @@
 				F60568EE0189D77A61C930C6 /* ContentView.swift in Sources */,
 				5EE67E05AE28B31FBA9B54E6 /* DialoguaApp.swift in Sources */,
 				AD1E00822A264B42A0130B9F /* ImageToAnswerPair.swift in Sources */,
-				2D6C70B638F6417E7E5FB65A /* MultipleChoiceWithImageModel.swift in Sources */,
 				B351817DC0572CE7FB1DF510 /* SelectAnswer.swift in Sources */,
 				12310A0BE839A871111B8FB9 /* SelectDialog.swift in Sources */,
 				BBCECF4D94BCD8B17D194BAC /* SpeakerService.swift in Sources */,

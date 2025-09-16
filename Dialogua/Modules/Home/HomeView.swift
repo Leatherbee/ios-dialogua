@@ -12,16 +12,16 @@ struct HomeView: View {
         VStack(spacing: 32){
             HomeHeader(showFullHeader: !(yOffset > 0))
             ScrollView{
-                HomeListView() 
+                HomeListView()
             }
             .scrollIndicators(.hidden)
             .onScrollGeometryChange(for: Double.self) { geo in
-                            geo.contentOffset.y
-                        } action: { oldValue, newValue in
-                            print(newValue)
-                            yOffset = newValue
-                        }
-                
+                geo.contentOffset.y
+            } action: { oldValue, newValue in
+                print(newValue)
+                yOffset = newValue
+            }
+            
         }
         .padding()
     }

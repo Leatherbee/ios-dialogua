@@ -7,7 +7,9 @@
 
 import SwiftUI
 
-struct AlertSucces: View {
+struct AlertSuccess: View {
+    var onNext: () -> Void
+    
     var body: some View {
         VStack{
             HStack{
@@ -17,7 +19,9 @@ struct AlertSucces: View {
                     .foregroundColor(Color(.greenBold))
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            Button{} label: {
+            Button{
+                onNext()
+            } label: {
                 Text("Next")
                     .font(.system(size: 17, weight: .semibold))
                     .foregroundColor(.white)
@@ -38,6 +42,8 @@ struct AlertSucces: View {
 }
 
 struct AlertFailed: View {
+    var onRetry: () -> Void
+    
     var body: some View {
         VStack{
             HStack{
@@ -50,7 +56,9 @@ struct AlertFailed: View {
                     .foregroundColor(Color(.textWrong))
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            Button{} label: {
+            Button{
+                onRetry()
+            } label: {
                 Text("Try Again")
                     .font(.system(size: 17, weight: .semibold))
                     .foregroundColor(Color(.white))
@@ -71,5 +79,5 @@ struct AlertFailed: View {
 }
 
 #Preview {
-    AlertFailed()
+    AlertFailed(onRetry: {})
 }

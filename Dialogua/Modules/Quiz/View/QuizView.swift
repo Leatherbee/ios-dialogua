@@ -1,18 +1,36 @@
+////
+////  QuizView.swift
+////  Spech
+////
+////  Created by Pramuditha Muhammad Ikhwan on 09/09/25.
+////
 //
-//  QuizView.swift
-//  Spech
+//import SwiftUI
 //
-//  Created by Pramuditha Muhammad Ikhwan on 09/09/25.
+//struct QuizView: View {
+//    @StateObject private var navigationCoordinator = QuizNavigationCoordinator()
+//    
+//    var body: some View {
+//        NavigationStack(path: $navigationCoordinator.path) {
+//            LevelOnePartOneQuiz()
+//                .environmentObject(navigationCoordinator)
+//                .navigationDestination(for: QuizRoute.self) { route in
+//                    switch route {
+//                    case .partOne:
+//                        LevelOnePartOneQuiz()
+//                            .environmentObject(navigationCoordinator)
+//                    case .partTwo:
+//                        LevelOnePartTwoQuiz()
+//                            .environmentObject(navigationCoordinator)
+//                    case .partThree:
+//                        LevelOnePartThreeQuiz()
+//                            .environmentObject(navigationCoordinator)
+//                    }
+//                }
+//        }
+//    }
+//}
 //
-
-import SwiftUI
-
-struct QuizView: View {
-    var body: some View {
-        MatchItemQuiz()
-    }
-}
-
-#Preview {
-    QuizView()
-}
+//#Preview {
+//    QuizView()
+//}
