@@ -29,4 +29,7 @@ final class HomeViewModel: ObservableObject{
     func getOddLevels() -> [GetLevelsResponse] {
         return levels.filter { $0.level % 2 != 0 }
     }
+    func getEvenLevels() -> [GetLevelsResponse] {
+        return levels.filter { $0.level % 2 == 0 }
+    }
 }

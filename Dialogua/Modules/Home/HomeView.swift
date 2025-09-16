@@ -27,10 +27,11 @@ struct HomeView: View {
                         
                     }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                     LazyVGrid(columns: columns1, spacing: 82) {
-//                        HomeCardLevel()
-//                        HomeCardLevel()
-//                        HomeCardLevel()
-                    }
+                        ForEach(viewModel.getEvenLevels(), id: \.id) { level in
+                            HomeCardLevel(level: GetLevelsResponse(id: level.id, level: level.level, type: level.type, banner: level.banner))
+                        }
+                        
+                    }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                     .padding(.top, 84)
                 }
                 .task {
