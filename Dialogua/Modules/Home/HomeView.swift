@@ -7,47 +7,45 @@
 import SwiftUI
 
 struct HomeView: View {
-    @State private var yOffset = 0.0
+    @StateObject private var viewModel = HomeViewModel()
+    let columns = [
+        GridItem(.flexible()),
+        GridItem(.flexible())
+    ]
+    let columns1 = [
+        GridItem(.flexible())
+    ]
     var body: some View {
-        VStack(spacing: 32){
-            HomeHeader(showFullHeader: !(yOffset > 0))
-            ScrollView{
-                HomeListView() 
-            }
-            .scrollIndicators(.hidden)
-            .onScrollGeometryChange(for: Double.self) { geo in
-                            geo.contentOffset.y
-                        } action: { oldValue, newValue in
-                            print(newValue)
-                            yOffset = newValue
+        VStack(spacing: 16){
+            HomeHeader()
+            ScrollView {
+                LazyVGrid(columns: columns, alignment: .leading, spacing: 16){
+                    LazyVGrid(columns: columns1, spacing: 82) {
+                        ForEach(viewModel.getOddLevels(), id: \.id) { level in
+                            HomeCardLevel(level: GetLevelsResponse(id: level.id, level: level.level, type: level.type, banner: level.banner))
                         }
-                
-        }
-        .padding()
+                        
+                    }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                    LazyVGrid(columns: columns1, spacing: 82) {
+//                        HomeCardLevel()
+//                        HomeCardLevel()
+//                        HomeCardLevel()
+                    }
+                    .padding(.top, 84)
+                }
+                .task {
+                    await viewModel.getLevels()
+                }
+            }.shadow(color: .black.opacity(0.03), radius: 6, x: -4, y: 3)
+                .shadow(color: .black.opacity(0.03), radius: 11, x: -16, y: 14)
+                .shadow(color: .black.opacity(0.02), radius: 14.5, x: -37, y: 31)
+                .shadow(color: .black.opacity(0), radius: 17, x: -66, y: 56)
+                .shadow(color: .black.opacity(0), radius: 19, x: -103, y: 87)
+        }.padding()
+        
     }
 }
 
-struct ScrollOffsetPreferenceKey: PreferenceKey {
-    static var defaultValue: CGFloat = 0
-    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
-        value = nextValue()
-    }
-}
-
-extension View {
-    func paddingHorizontalResponsive(iPhone: CGFloat, iPad: CGFloat) -> some View {
-        let padding = UIDevice.current.userInterfaceIdiom == .pad ? iPad : iPhone
-        return self.padding(.horizontal, padding)
-    }
-    func paddingVerticalResponsive(iPhone: CGFloat, iPad: CGFloat) -> some View {
-        let padding = UIDevice.current.userInterfaceIdiom == .pad ? iPad : iPhone
-        return self.padding(.vertical, padding)
-    }
-    func geoDivide() -> Double {
-        let dividen = UIDevice.current.userInterfaceIdiom == .pad ? 4.5 : 8
-        return Double(dividen)
-    }
-}
 
 #Preview{
     HomeView()
