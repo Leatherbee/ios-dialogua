@@ -7,11 +7,17 @@
 
 import Foundation
 
-struct ImageHelper {
+struct ImageFetch {
     private static let config = AppConfig()
-     
+    private static let bannerPath = "/uploads/levels/banners/"
+    
     static func bannerURL(from fileName: String) -> URL? {
-        return config.apiURL.appendingPathComponent(fileName)
+        print(config.apiURL
+            .appendingPathComponent(bannerPath)
+            .appendingPathComponent(fileName))
+        return config.apiURL
+            .appendingPathComponent(bannerPath)
+            .appendingPathComponent(fileName)
     }
 }
 

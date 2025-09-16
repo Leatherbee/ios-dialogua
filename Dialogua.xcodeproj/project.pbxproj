@@ -3,27 +3,59 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 70;
+	objectVersion = 63;
 	objects = {
 
 /* Begin PBXBuildFile section */
 		064E94440D66512C43116011 /* DialoguaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 294E8E62DB49A72A50E974CB /* DialoguaTests.swift */; };
 		12310A0BE839A871111B8FB9 /* SelectDialog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A4AB03E48B8ADCC8092C735 /* SelectDialog.swift */; };
+		14A062C8C9CF59952D5D3376 /* MatchItemQuiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70BBDE340270362B8B5FFF08 /* MatchItemQuiz.swift */; };
+		270A12A54D0C74DA024316E4 /* HomeCardLevel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F18525B44141B18F452AB163 /* HomeCardLevel.swift */; };
+		27E05E442B6B523036D394E0 /* HomeListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E79BE5035ADD2A1D4569E9D /* HomeListView.swift */; };
 		297766291BB8FB4F7A09D32A /* SpeechRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30395E153315EC2F35549BFF /* SpeechRecognizer.swift */; };
-		2D6C70B638F6417E7E5FB65A /* MultipleChoiceWithImageModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1FC54907EDC31E47D789D04 /* MultipleChoiceWithImageModel.swift */; };
+		30FA79D291D4D3C46F2C98A5 /* Alert.swift in Sources */ = {isa = PBXBuildFile; fileRef = 822F062529B2BA736A3C5D67 /* Alert.swift */; };
+		43E35A7227CEE3D00B8AF79B /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5637D7C24B955E563F94408 /* HomeView.swift */; };
 		449FE58C9847F36B4E0120DB /* SpeechRecognizerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECA74A1632EBC4CBEE0C0C12 /* SpeechRecognizerService.swift */; };
+		44EFFAFFFDC1CAD52398C2D6 /* ImageFetch.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7B57651A287A68EED5365B9 /* ImageFetch.swift */; };
+		450F3E012520F4176576BCC3 /* SelectAnswerQuiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E8E4680822F3B5589630CB1 /* SelectAnswerQuiz.swift */; };
+		4BB69C5748E860F3B3EBD418 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 191190E2A5BFBB1E7F164BC0 /* LoginView.swift */; };
+		4D983B949C79F135CECB10BD /* MultipleChoiceQuiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92E1394122C5EAE87C32528D /* MultipleChoiceQuiz.swift */; };
 		5031BB1DA1A9C309FD577C60 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 35E6C5F48B6F756AE9E8654E /* Assets.xcassets */; };
+		5A811C8FA2871390DDD50E4C /* ProgressBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A388B4A4B70D8DCAC532180 /* ProgressBar.swift */; };
 		5EE67E05AE28B31FBA9B54E6 /* DialoguaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DE7752DDE7A876D8AC5C326 /* DialoguaApp.swift */; };
+		65C2129364C391D858A59CCE /* ConversationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DCF8E1A4106D6F1D11AB3A6 /* ConversationViewModel.swift */; };
+		70107709C74CBA51C149BBD2 /* MultipleChoiceWithImageModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60F6449C7FA730CA484AA272 /* MultipleChoiceWithImageModel.swift */; };
+		7693818F95B333781F138F2B /* apiConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA5711E691867190A46AB1D5 /* apiConfig.swift */; };
+		7D24D7E02E120A096F02DCC8 /* SelectDialogQuiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0D60D5A82538AD423F508F /* SelectDialogQuiz.swift */; };
+		855561A89337E3A593547877 /* HomeHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 961ECD515A53CA17EE9E7228 /* HomeHeader.swift */; };
 		914A2A8566D4ABC7102BDCC7 /* APIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C3453BACF4502DB66D99D29 /* APIService.swift */; };
+		9F5F7B90E2E2F6716A68E63A /* AuthViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90E44389C3592C2F3E1A29E2 /* AuthViewModel.swift */; };
+		A6EB603E4F8AF6D3C4D53199 /* LevelsRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0464E2530369C11801E0F2B5 /* LevelsRepository.swift */; };
+		A7193096F0AF788DF6EBFD73 /* config.swift in Sources */ = {isa = PBXBuildFile; fileRef = 470D19799BE0A8BF988F9162 /* config.swift */; };
 		AD1E00822A264B42A0130B9F /* ImageToAnswerPair.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3464B5A0006EC54FF6E0872B /* ImageToAnswerPair.swift */; };
+		B102D6FE150CA88D61F16B4D /* CompletedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD778B47AE80A9CADB1FFDD8 /* CompletedView.swift */; };
 		B351817DC0572CE7FB1DF510 /* SelectAnswer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9884C7A0CDB53E851D61EB1 /* SelectAnswer.swift */; };
+		B4950B5325AC4EE6038A3FE7 /* MultipleChoiceQuizViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB6670100376191E0A816911 /* MultipleChoiceQuizViewModel.swift */; };
+		B5508AE93127DA45F9F21D9D /* MatchQuizViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07255100E0022B61F5E2727E /* MatchQuizViewModel.swift */; };
 		B5EE02AFD3302B3D9723F59D /* DialoguaUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCFE0F88C6B2C93FCCC9A43B /* DialoguaUITests.swift */; };
+		B891B8C25E53CB556F1A59E0 /* CharacterProfileRounded.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAB15DFBC6623E0E48A43789 /* CharacterProfileRounded.swift */; };
 		BBCECF4D94BCD8B17D194BAC /* SpeakerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F6402B584A9E0D1D2F78B2E /* SpeakerService.swift */; };
+		C1ACB6F3D7778B9233625E0B /* SelectAnswerQuizViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F1F7B8183BDF072E3A95F39 /* SelectAnswerQuizViewModel.swift */; };
+		C5C1F7FF679C8316E265CA67 /* QuizSuccess.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9327BE96D0CBEE68A24899A2 /* QuizSuccess.swift */; };
+		CA902F2145626C506D531F75 /* RegisterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 096BBE3F3A22E60B413519E8 /* RegisterView.swift */; };
 		D33A96ADCAA07742743F75A8 /* AudioStreamPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A85042EBEA331A5A79B3A48 /* AudioStreamPlayer.swift */; };
+		D7972FAE8E966B8173A76CC1 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDEE1AF33FAAED1925369BB1 /* HomeViewModel.swift */; };
+		DBED98F841EFA39B6D7989A2 /* Levels.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1618D09839E57624D539650 /* Levels.swift */; };
+		E5BFAE298AAA4E947A3B6A91 /* LevelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 697A2BCD7774D1322E06EB30 /* LevelView.swift */; };
 		EB6AE004FEC72CBBAF711EB5 /* DialoguaUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F77C942111F02A8EEDCEBD7 /* DialoguaUITestsLaunchTests.swift */; };
 		EC9E06585FFEF1E15635E3FB /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 6707E4A77F947AF35720D3FF /* Alamofire */; };
+		ECAF6465895B32BE45E150A4 /* SelectDialogQuizViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 127EC2631B04422193A905D0 /* SelectDialogQuizViewModel.swift */; };
 		EE9555166BA8E91005C129B0 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38B14D310E88B79F81C5B6AB /* AuthService.swift */; };
+		EF72160E5C63F2B9BE375CD2 /* QuizView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBB01673FF88813D5EE0F47C /* QuizView.swift */; };
 		F60568EE0189D77A61C930C6 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BF2278C6FC6828E0287BC90 /* ContentView.swift */; };
+		F9E6B26260999DEB5469E1CD /* TalkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C41F62EC0FD0A40829465F7 /* TalkView.swift */; };
+		FA68EA7DA683BD77F5273316 /* Level2View.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6A30EBFC7C6ADC394CCDCF7 /* Level2View.swift */; };
+		FB0B8B045A6A3D751FF17B70 /* CardLevel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4840695C1579D31A68220AA /* CardLevel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -44,32 +76,60 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		0464E2530369C11801E0F2B5 /* LevelsRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelsRepository.swift; sourceTree = "<group>"; };
+		07255100E0022B61F5E2727E /* MatchQuizViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchQuizViewModel.swift; sourceTree = "<group>"; };
 		0773CF34D843D312846731AD /* DialoguaUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = DialoguaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		096BBE3F3A22E60B413519E8 /* RegisterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterView.swift; sourceTree = "<group>"; };
 		09806512D84408F0E6266ECE /* Dialogua.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Dialogua.entitlements; sourceTree = "<group>"; };
 		0F77C942111F02A8EEDCEBD7 /* DialoguaUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialoguaUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		127EC2631B04422193A905D0 /* SelectDialogQuizViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectDialogQuizViewModel.swift; sourceTree = "<group>"; };
+		191190E2A5BFBB1E7F164BC0 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
 		1A65DDCFE0D817A46D1A20D8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		1A85042EBEA331A5A79B3A48 /* AudioStreamPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioStreamPlayer.swift; sourceTree = "<group>"; };
 		294E8E62DB49A72A50E974CB /* DialoguaTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialoguaTests.swift; sourceTree = "<group>"; };
+		2A388B4A4B70D8DCAC532180 /* ProgressBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressBar.swift; sourceTree = "<group>"; };
 		30395E153315EC2F35549BFF /* SpeechRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechRecognizer.swift; sourceTree = "<group>"; };
 		3464B5A0006EC54FF6E0872B /* ImageToAnswerPair.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageToAnswerPair.swift; sourceTree = "<group>"; };
 		35E6C5F48B6F756AE9E8654E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		38B14D310E88B79F81C5B6AB /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
 		3A4AB03E48B8ADCC8092C735 /* SelectDialog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectDialog.swift; sourceTree = "<group>"; };
 		3DE7752DDE7A876D8AC5C326 /* DialoguaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialoguaApp.swift; sourceTree = "<group>"; };
+		470D19799BE0A8BF988F9162 /* config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = config.swift; sourceTree = "<group>"; };
+		4E79BE5035ADD2A1D4569E9D /* HomeListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeListView.swift; sourceTree = "<group>"; };
 		4F6402B584A9E0D1D2F78B2E /* SpeakerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeakerService.swift; sourceTree = "<group>"; };
+		5F1F7B8183BDF072E3A95F39 /* SelectAnswerQuizViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectAnswerQuizViewModel.swift; sourceTree = "<group>"; };
+		60F6449C7FA730CA484AA272 /* MultipleChoiceWithImageModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipleChoiceWithImageModel.swift; sourceTree = "<group>"; };
+		697A2BCD7774D1322E06EB30 /* LevelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelView.swift; sourceTree = "<group>"; };
 		6C3453BACF4502DB66D99D29 /* APIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIService.swift; sourceTree = "<group>"; };
+		6DCF8E1A4106D6F1D11AB3A6 /* ConversationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConversationViewModel.swift; sourceTree = "<group>"; };
+		70BBDE340270362B8B5FFF08 /* MatchItemQuiz.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchItemQuiz.swift; sourceTree = "<group>"; };
 		7BF2278C6FC6828E0287BC90 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		A1FC54907EDC31E47D789D04 /* MultipleChoiceWithImageModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipleChoiceWithImageModel.swift; sourceTree = "<group>"; };
+		7E8E4680822F3B5589630CB1 /* SelectAnswerQuiz.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectAnswerQuiz.swift; sourceTree = "<group>"; };
+		822F062529B2BA736A3C5D67 /* Alert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Alert.swift; sourceTree = "<group>"; };
+		8C41F62EC0FD0A40829465F7 /* TalkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TalkView.swift; sourceTree = "<group>"; };
+		90E44389C3592C2F3E1A29E2 /* AuthViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthViewModel.swift; sourceTree = "<group>"; };
+		92E1394122C5EAE87C32528D /* MultipleChoiceQuiz.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipleChoiceQuiz.swift; sourceTree = "<group>"; };
+		9327BE96D0CBEE68A24899A2 /* QuizSuccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizSuccess.swift; sourceTree = "<group>"; };
+		961ECD515A53CA17EE9E7228 /* HomeHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeHeader.swift; sourceTree = "<group>"; };
+		A4840695C1579D31A68220AA /* CardLevel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardLevel.swift; sourceTree = "<group>"; };
 		A9884C7A0CDB53E851D61EB1 /* SelectAnswer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectAnswer.swift; sourceTree = "<group>"; };
+		AA0D60D5A82538AD423F508F /* SelectDialogQuiz.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectDialogQuiz.swift; sourceTree = "<group>"; };
+		AA5711E691867190A46AB1D5 /* apiConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = apiConfig.swift; sourceTree = "<group>"; };
+		B1618D09839E57624D539650 /* Levels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Levels.swift; sourceTree = "<group>"; };
+		BD778B47AE80A9CADB1FFDD8 /* CompletedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompletedView.swift; sourceTree = "<group>"; };
+		C6A30EBFC7C6ADC394CCDCF7 /* Level2View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Level2View.swift; sourceTree = "<group>"; };
+		CB6670100376191E0A816911 /* MultipleChoiceQuizViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipleChoiceQuizViewModel.swift; sourceTree = "<group>"; };
 		CCFE0F88C6B2C93FCCC9A43B /* DialoguaUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DialoguaUITests.swift; sourceTree = "<group>"; };
-		D9456796C8645FB61C63689B /* Dialogua.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Dialogua.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CDEE1AF33FAAED1925369BB1 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
+		D7B57651A287A68EED5365B9 /* ImageFetch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageFetch.swift; sourceTree = "<group>"; };
+		D9456796C8645FB61C63689B /* Dialogua.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Dialogua.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DAB15DFBC6623E0E48A43789 /* CharacterProfileRounded.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CharacterProfileRounded.swift; sourceTree = "<group>"; };
+		DBB01673FF88813D5EE0F47C /* QuizView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizView.swift; sourceTree = "<group>"; };
+		E5637D7C24B955E563F94408 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		ECA74A1632EBC4CBEE0C0C12 /* SpeechRecognizerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechRecognizerService.swift; sourceTree = "<group>"; };
 		EFE27C7D308B7017DA2B2C5A /* DialoguaTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = DialoguaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F18525B44141B18F452AB163 /* HomeCardLevel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeCardLevel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedRootGroup section */
-		50884C3C2E79A25B0024E4B3 /* Modules */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Modules; sourceTree = "<group>"; };
-/* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		6CA1A7ECE7903FCA5D2CBDD1 /* Frameworks */ = {
@@ -83,6 +143,37 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		0A53130C47151A0625F9C20E /* View */ = {
+			isa = PBXGroup;
+			children = (
+				191190E2A5BFBB1E7F164BC0 /* LoginView.swift */,
+				096BBE3F3A22E60B413519E8 /* RegisterView.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		174C9DC798DA1B0B8BC53B4F /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				0A53130C47151A0625F9C20E /* View */,
+				60F6380047C0578AF990B7F4 /* ViewModel */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		39D8C3E3BC424035D71EB3CF /* View */ = {
+			isa = PBXGroup;
+			children = (
+				70BBDE340270362B8B5FFF08 /* MatchItemQuiz.swift */,
+				92E1394122C5EAE87C32528D /* MultipleChoiceQuiz.swift */,
+				9327BE96D0CBEE68A24899A2 /* QuizSuccess.swift */,
+				DBB01673FF88813D5EE0F47C /* QuizView.swift */,
+				7E8E4680822F3B5589630CB1 /* SelectAnswerQuiz.swift */,
+				AA0D60D5A82538AD423F508F /* SelectDialogQuiz.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
 		3CE6845F842EE8B105975C78 /* DialoguaUITests */ = {
 			isa = PBXGroup;
 			children = (
@@ -90,6 +181,34 @@
 				0F77C942111F02A8EEDCEBD7 /* DialoguaUITestsLaunchTests.swift */,
 			);
 			path = DialoguaUITests;
+			sourceTree = "<group>";
+		};
+		3D1FBC0BF76F4B4474D58A33 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				F18525B44141B18F452AB163 /* HomeCardLevel.swift */,
+				961ECD515A53CA17EE9E7228 /* HomeHeader.swift */,
+				E5637D7C24B955E563F94408 /* HomeView.swift */,
+				CDEE1AF33FAAED1925369BB1 /* HomeViewModel.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		50C969A747ED65F8D95B60A0 /* Repository */ = {
+			isa = PBXGroup;
+			children = (
+				0464E2530369C11801E0F2B5 /* LevelsRepository.swift */,
+			);
+			path = Repository;
+			sourceTree = "<group>";
+		};
+		534C991F60D453632B894DB1 /* Quiz */ = {
+			isa = PBXGroup;
+			children = (
+				39D8C3E3BC424035D71EB3CF /* View */,
+				76C32F3356EAD4E88AC2F456 /* ViewModel */,
+			);
+			path = Quiz;
 			sourceTree = "<group>";
 		};
 		53A9AA5B1A4A2A62E74DAE8C /* Service */ = {
@@ -103,6 +222,33 @@
 				ECA74A1632EBC4CBEE0C0C12 /* SpeechRecognizerService.swift */,
 			);
 			path = Service;
+			sourceTree = "<group>";
+		};
+		60F6380047C0578AF990B7F4 /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				90E44389C3592C2F3E1A29E2 /* AuthViewModel.swift */,
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		6D1023579C4ECE72F6C98F99 /* Libs */ = {
+			isa = PBXGroup;
+			children = (
+				D7B57651A287A68EED5365B9 /* ImageFetch.swift */,
+			);
+			path = Libs;
+			sourceTree = "<group>";
+		};
+		76C32F3356EAD4E88AC2F456 /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				07255100E0022B61F5E2727E /* MatchQuizViewModel.swift */,
+				CB6670100376191E0A816911 /* MultipleChoiceQuizViewModel.swift */,
+				5F1F7B8183BDF072E3A95F39 /* SelectAnswerQuizViewModel.swift */,
+				127EC2631B04422193A905D0 /* SelectDialogQuizViewModel.swift */,
+			);
+			path = ViewModel;
 			sourceTree = "<group>";
 		};
 		8123507F05B9B7A55BBDB8CD /* Products */ = {
@@ -125,6 +271,19 @@
 			);
 			sourceTree = "<group>";
 		};
+		8644CC94034F091B85DE802C /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				822F062529B2BA736A3C5D67 /* Alert.swift */,
+				A4840695C1579D31A68220AA /* CardLevel.swift */,
+				DAB15DFBC6623E0E48A43789 /* CharacterProfileRounded.swift */,
+				BD778B47AE80A9CADB1FFDD8 /* CompletedView.swift */,
+				4E79BE5035ADD2A1D4569E9D /* HomeListView.swift */,
+				2A388B4A4B70D8DCAC532180 /* ProgressBar.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
 		878E51289770BFEB0D062761 /* DialoguaTests */ = {
 			isa = PBXGroup;
 			children = (
@@ -133,30 +292,69 @@
 			path = DialoguaTests;
 			sourceTree = "<group>";
 		};
+		8F2441FE65EE398B2F7F4EDA /* Level */ = {
+			isa = PBXGroup;
+			children = (
+				C6A30EBFC7C6ADC394CCDCF7 /* Level2View.swift */,
+				697A2BCD7774D1322E06EB30 /* LevelView.swift */,
+			);
+			path = Level;
+			sourceTree = "<group>";
+		};
 		9CE7FF191D6D3A704EC2ECD7 /* Dialogua */ = {
 			isa = PBXGroup;
 			children = (
-				50884C3C2E79A25B0024E4B3 /* Modules */,
 				35E6C5F48B6F756AE9E8654E /* Assets.xcassets */,
 				7BF2278C6FC6828E0287BC90 /* ContentView.swift */,
 				09806512D84408F0E6266ECE /* Dialogua.entitlements */,
 				3DE7752DDE7A876D8AC5C326 /* DialoguaApp.swift */,
+				9F07A17A010BF9C9F00DC3D5 /* Config */,
+				C7A1A56A5F4FB1092BAA9D4B /* Entity */,
+				6D1023579C4ECE72F6C98F99 /* Libs */,
 				A6644DCACDE21CB2B8F4A867 /* Model */,
+				F1EAFD54E14C57132AE98AF0 /* Modules */,
+				50C969A747ED65F8D95B60A0 /* Repository */,
 				D8F387BE6E57A3B9E75C1280 /* Resources */,
 				53A9AA5B1A4A2A62E74DAE8C /* Service */,
 			);
 			path = Dialogua;
 			sourceTree = "<group>";
 		};
+		9F07A17A010BF9C9F00DC3D5 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				AA5711E691867190A46AB1D5 /* apiConfig.swift */,
+				470D19799BE0A8BF988F9162 /* config.swift */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		A504026B806258EC54C8B78F /* Conversation */ = {
+			isa = PBXGroup;
+			children = (
+				6DCF8E1A4106D6F1D11AB3A6 /* ConversationViewModel.swift */,
+				8C41F62EC0FD0A40829465F7 /* TalkView.swift */,
+			);
+			path = Conversation;
+			sourceTree = "<group>";
+		};
 		A6644DCACDE21CB2B8F4A867 /* Model */ = {
 			isa = PBXGroup;
 			children = (
 				3464B5A0006EC54FF6E0872B /* ImageToAnswerPair.swift */,
-				A1FC54907EDC31E47D789D04 /* MultipleChoiceWithImageModel.swift */,
+				60F6449C7FA730CA484AA272 /* MultipleChoiceWithImageModel.swift */,
 				A9884C7A0CDB53E851D61EB1 /* SelectAnswer.swift */,
 				3A4AB03E48B8ADCC8092C735 /* SelectDialog.swift */,
 			);
 			path = Model;
+			sourceTree = "<group>";
+		};
+		C7A1A56A5F4FB1092BAA9D4B /* Entity */ = {
+			isa = PBXGroup;
+			children = (
+				B1618D09839E57624D539650 /* Levels.swift */,
+			);
+			path = Entity;
 			sourceTree = "<group>";
 		};
 		D8F387BE6E57A3B9E75C1280 /* Resources */ = {
@@ -165,6 +363,19 @@
 				1A65DDCFE0D817A46D1A20D8 /* Info.plist */,
 			);
 			path = Resources;
+			sourceTree = "<group>";
+		};
+		F1EAFD54E14C57132AE98AF0 /* Modules */ = {
+			isa = PBXGroup;
+			children = (
+				174C9DC798DA1B0B8BC53B4F /* Auth */,
+				8644CC94034F091B85DE802C /* Components */,
+				A504026B806258EC54C8B78F /* Conversation */,
+				3D1FBC0BF76F4B4474D58A33 /* Home */,
+				8F2441FE65EE398B2F7F4EDA /* Level */,
+				534C991F60D453632B894DB1 /* Quiz */,
+			);
+			path = Modules;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -181,9 +392,6 @@
 			buildRules = (
 			);
 			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				50884C3C2E79A25B0024E4B3 /* Modules */,
 			);
 			name = Dialogua;
 			packageProductDependencies = (
@@ -239,6 +447,7 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					5314721BD6DA78B5C4136EA5 = {
+						DevelopmentTeam = V5CA498GBP;
 						ProvisioningStyle = Automatic;
 					};
 					E42CBB3B8C5AB4375FE28C59 = {
@@ -299,17 +508,49 @@
 			buildActionMask = 2147483647;
 			files = (
 				914A2A8566D4ABC7102BDCC7 /* APIService.swift in Sources */,
+				30FA79D291D4D3C46F2C98A5 /* Alert.swift in Sources */,
 				D33A96ADCAA07742743F75A8 /* AudioStreamPlayer.swift in Sources */,
 				EE9555166BA8E91005C129B0 /* AuthService.swift in Sources */,
+				9F5F7B90E2E2F6716A68E63A /* AuthViewModel.swift in Sources */,
+				FB0B8B045A6A3D751FF17B70 /* CardLevel.swift in Sources */,
+				B891B8C25E53CB556F1A59E0 /* CharacterProfileRounded.swift in Sources */,
+				B102D6FE150CA88D61F16B4D /* CompletedView.swift in Sources */,
 				F60568EE0189D77A61C930C6 /* ContentView.swift in Sources */,
+				65C2129364C391D858A59CCE /* ConversationViewModel.swift in Sources */,
 				5EE67E05AE28B31FBA9B54E6 /* DialoguaApp.swift in Sources */,
+				270A12A54D0C74DA024316E4 /* HomeCardLevel.swift in Sources */,
+				855561A89337E3A593547877 /* HomeHeader.swift in Sources */,
+				27E05E442B6B523036D394E0 /* HomeListView.swift in Sources */,
+				43E35A7227CEE3D00B8AF79B /* HomeView.swift in Sources */,
+				D7972FAE8E966B8173A76CC1 /* HomeViewModel.swift in Sources */,
+				44EFFAFFFDC1CAD52398C2D6 /* ImageFetch.swift in Sources */,
 				AD1E00822A264B42A0130B9F /* ImageToAnswerPair.swift in Sources */,
-				2D6C70B638F6417E7E5FB65A /* MultipleChoiceWithImageModel.swift in Sources */,
+				FA68EA7DA683BD77F5273316 /* Level2View.swift in Sources */,
+				E5BFAE298AAA4E947A3B6A91 /* LevelView.swift in Sources */,
+				A6EB603E4F8AF6D3C4D53199 /* LevelsRepository.swift in Sources */,
+				DBED98F841EFA39B6D7989A2 /* Levels.swift in Sources */,
+				4BB69C5748E860F3B3EBD418 /* LoginView.swift in Sources */,
+				14A062C8C9CF59952D5D3376 /* MatchItemQuiz.swift in Sources */,
+				B5508AE93127DA45F9F21D9D /* MatchQuizViewModel.swift in Sources */,
+				4D983B949C79F135CECB10BD /* MultipleChoiceQuiz.swift in Sources */,
+				B4950B5325AC4EE6038A3FE7 /* MultipleChoiceQuizViewModel.swift in Sources */,
+				70107709C74CBA51C149BBD2 /* MultipleChoiceWithImageModel.swift in Sources */,
+				5A811C8FA2871390DDD50E4C /* ProgressBar.swift in Sources */,
+				C5C1F7FF679C8316E265CA67 /* QuizSuccess.swift in Sources */,
+				EF72160E5C63F2B9BE375CD2 /* QuizView.swift in Sources */,
+				CA902F2145626C506D531F75 /* RegisterView.swift in Sources */,
 				B351817DC0572CE7FB1DF510 /* SelectAnswer.swift in Sources */,
+				450F3E012520F4176576BCC3 /* SelectAnswerQuiz.swift in Sources */,
+				C1ACB6F3D7778B9233625E0B /* SelectAnswerQuizViewModel.swift in Sources */,
 				12310A0BE839A871111B8FB9 /* SelectDialog.swift in Sources */,
+				7D24D7E02E120A096F02DCC8 /* SelectDialogQuiz.swift in Sources */,
+				ECAF6465895B32BE45E150A4 /* SelectDialogQuizViewModel.swift in Sources */,
 				BBCECF4D94BCD8B17D194BAC /* SpeakerService.swift in Sources */,
 				297766291BB8FB4F7A09D32A /* SpeechRecognizer.swift in Sources */,
 				449FE58C9847F36B4E0120DB /* SpeechRecognizerService.swift in Sources */,
+				F9E6B26260999DEB5469E1CD /* TalkView.swift in Sources */,
+				7693818F95B333781F138F2B /* apiConfig.swift in Sources */,
+				A7193096F0AF788DF6EBFD73 /* config.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -367,7 +608,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = RR3T853788;
+				DEVELOPMENT_TEAM = V5CA498GBP;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Dialogua/Resources/Info.plist;
@@ -511,7 +752,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = RR3T853788;
+				DEVELOPMENT_TEAM = V5CA498GBP;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Dialogua/Resources/Info.plist;
