@@ -34,10 +34,6 @@ struct ScrollOffsetPreferenceKey: PreferenceKey {
     }
 }
 
-#Preview{
-    HomeView()
-}
-
 extension View {
     func paddingHorizontalResponsive(iPhone: CGFloat, iPad: CGFloat) -> some View {
         let padding = UIDevice.current.userInterfaceIdiom == .pad ? iPad : iPhone
@@ -51,4 +47,8 @@ extension View {
         let dividen = UIDevice.current.userInterfaceIdiom == .pad ? 4.5 : 8
         return Double(dividen)
     }
+}
+
+#Preview{
+    HomeView()
 }

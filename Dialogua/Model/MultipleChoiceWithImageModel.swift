@@ -7,28 +7,30 @@
 
 import Foundation
 
-struct Option: Identifiable {
+struct MultipleChoiceWithImageOption: Identifiable {
     let id: UUID = UUID()
     let text: String
 }
 
-struct Question: Identifiable {
+struct MultipleChoiceWithImageQuestion: Identifiable {
     let id: UUID = UUID()
+    let imageName: String
     let prompt: String
-    let options: [Option]
+    let options: [MultipleChoiceWithImageOption]
     let correctOptionId: UUID
 }
 
-extension Question {
-    static var dummyQuestions: [Question] {
+extension MultipleChoiceWithImageQuestion {
+    static var dummyQuestions: [MultipleChoiceWithImageQuestion] {
         let options1 = [
-            Option(text: "Apa"),
-            Option(text: "Di mana"),
-            Option(text: "Siapa"),
-            Option(text: "Ke mana")
+            MultipleChoiceWithImageOption(text: "Selamat pagi"),
+            MultipleChoiceWithImageOption(text: "Selamat siang"),
+            MultipleChoiceWithImageOption(text: "Selamat sore"),
+            MultipleChoiceWithImageOption(text: "Selamat malam")
         ]
-        let q1 = Question(
-            prompt: "Selamat datang di Indonesia. Nama saya Yudha. Nama kamu _____?.",
+        let q1 = MultipleChoiceWithImageQuestion(
+            imageName: "mc-quiz-assetone",
+            prompt: "Pilih sapaaan yang tepat",
             options: options1,
             correctOptionId: options1[0].id
         )
