@@ -6,119 +6,80 @@
 //
 import SwiftUI
 struct HomeHeader: View {
-    var showFullHeader: Bool = false
-
+    @State private var progressFraction: CGFloat = 0.25
     var body: some View {
-        VStack(spacing: showFullHeader ? 16 : 0) {
-             
-            VStack(spacing: 6) {
-                HStack() {
-                    Text("Hi, Pramudita Harahap")
-                        .font(.system(size: 20, weight: .semibold))
-                        .foregroundColor(.white)
-                    Spacer()
-                    HStack(alignment: .center, spacing: 4) {
-                        Image("tier")
-                            .resizable()
-                            .frame(width: 20, height: 20)
-                        Text("BIPA 1")
-                            .font(.system(size: 15, weight: .semibold))
-                            .foregroundColor(Color(.white))
-                        Image(systemName: "chevron.right")
-                            .frame(width: 16, height: 16)
-                            .foregroundColor(Color(.white))
-                    }
-                    .padding(8)
-                    .background(.white.opacity(0.1))
-                    .cornerRadius(20)
-                }
-                
-                HStack(){
-                    Text("You must complete challenges to advance to the next BIPA")
-                        .font(.system(size: 12))
-                        .foregroundColor(.white)
-                        .frame(maxWidth: UIScreen.main.bounds.width * 0.5, alignment: .leading)
-                    Spacer()
-                }
-                .frame(maxWidth: .infinity)
-            }
-            .opacity(showFullHeader ? 1 : 0)
-            .frame(height: showFullHeader ? nil : 0)
-            .animation(.easeInOut(duration: 0.25), value: showFullHeader)
-             
-            HStack(alignment: .top, spacing: 4) {
-                HStack {
-                    Image(systemName: "trophy.fill")
-                        .resizable()
-                        .frame(width: 16, height: 16)
-                        .foregroundStyle(
-                            LinearGradient(
-                                gradient: Gradient(colors: [Color("OrangePrimary"),
-                                                            Color("OrangeThird")]),
-                                startPoint: .topLeading,
-                                endPoint: .bottomTrailing
-                            )
-                        )
-                    Text("Trophy: 0")
-                        .foregroundColor(Color(.white))
+        VStack(spacing: 18){
+            HStack{
+                VStack{
+                    Text("Hello")
                         .font(.system(size: 15, weight: .semibold))
-                    Image(systemName: "chevron.right")
-                        .resizable()
-                        .frame(width: 4, height: 8)
-                        .foregroundColor(Color(.white))
-                }.padding(.horizontal, 16)
-                    .padding(.vertical, 8)
-                    .background(.white.opacity(0.1))
-                    .cornerRadius(20)
-                
+                        .multilineTextAlignment(.leading)
+                        .foregroundColor(Color(.black))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Text("Pramudita Harahap")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundColor(Color(.black))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }.frame(maxWidth: .infinity)
                 Spacer()
-                
-                HStack {
+                HStack(spacing: 4){
                     Image("fire")
-                        .resizable()
-                        .frame(width: 12, height: 16)
-                    Text("0")
-                        .foregroundColor(Color(.white))
-                        .font(.system(size: 15, weight: .semibold))
+                    Text("1")
+                        .font(.system(size: 16, weight: .semibold))
                     Image(systemName: "chevron.right")
-                        .resizable()
-                        .frame(width: 4, height: 8)
-                        .foregroundColor(Color(.white))
-                }.padding(.horizontal, 16)
-                    .padding(.vertical, 8)
-                    .background(.white.opacity(0.1))
-                    .cornerRadius(20)
-                
-                Spacer()
-                
-                HStack {
-                    Image("lightning")
-                        .resizable()
-                        .frame(width: 12, height: 17)
-                    Text("0")
-                        .foregroundColor(Color(.white))
-                        .font(.system(size: 15, weight: .semibold))
-                    Image(systemName: "chevron.right")
-                        .resizable()
-                        .frame(width: 4, height: 8)
-                        .foregroundColor(Color(.white))
-                }.padding(.horizontal, 16)
-                    .padding(.vertical, 8)
-                    .background(.white.opacity(0.1))
-                    .cornerRadius(20)
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundColor(Color(.black))
+                        .cornerRadius(20)
+                }
+                .padding(8)
+                .background(Color(red: 0.96, green: 0.96, blue: 0.96))
+                .cornerRadius(20)
             }
+            .frame(maxWidth: .infinity)
+            HStack(spacing: 8){
+                HStack(spacing: 8){
+                    Image("level-1")
+                        .resizable()
+                        .frame(width: 18, height: 18)
+                    Text("A1")
+                        .font(.system(size: 15, weight: .semibold))
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundColor(Color(.greyThird))
+                        .cornerRadius(20)
+                }.padding(8)
+                    .background(Color(red: 0.96, green: 0.96, blue: 0.96))
+                    .cornerRadius(20)
+                
+                VStack(spacing: 8){
+                    Text("You are now in Chapter 1, level 2")
+                        .font(.system(size: 13))
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    GeometryReader{ geo in
+                        ZStack(alignment: .leading){
+                            RoundedRectangle(cornerRadius: 20)
+                                .fill(Color(red: 0.96, green: 0.96, blue: 0.96))
+                                .frame(height: 9)
+                            RoundedRectangle(cornerRadius: 20)
+                                .fill(Color(red: 0.95, green: 0.78, blue: 0.44))
+                                .frame(width: geo.size.width * progressFraction, height: 9)
+                        }.frame(maxWidth: .infinity)
+                    }.frame( height: 9)
+
+                }.frame(maxWidth: .infinity)
+                
+            }
+            
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, showFullHeader ? 32 : 16) 
-        .background(
-            LinearGradient(stops: [
-                Gradient.Stop(color: Color("purplePrimary"), location: 0.08),
-                Gradient.Stop(color: Color("purpleSecondary"), location: 1.00)
-            ], startPoint: UnitPoint(x: 0.6, y: 1.16),
-               endPoint: UnitPoint(x: 1.02, y: -0.25))
-        )
+        .padding(16)
+        .background(Color(.white))
+        .frame(maxWidth: .infinity)
         .cornerRadius(16)
-        .animation(.easeInOut(duration: 0.25), value: showFullHeader)
+        .shadow(color: .black.opacity(0.03), radius: 6, x: -4, y: 3)
+        .shadow(color: .black.opacity(0.03), radius: 11, x: -16, y: 14)
+        .shadow(color: .black.opacity(0.02), radius: 14.5, x: -37, y: 31)
+        .shadow(color: .black.opacity(0), radius: 17, x: -66, y: 56)
+        .shadow(color: .black.opacity(0), radius: 19, x: -103, y: 87)
     }
 }
 

@@ -8,30 +8,42 @@
 import SwiftUI
 
 struct CardLevel: View {
-    @State var progress: String
-    @State var level: Int
-    private var img: String {
-        switch progress {
-        case "Done":
-            return "circle-succes"
-        case "Progress":
-            return "circle-progress"
-        default:
-            return "circle-locked"
-        }
-    }
     var body: some View {
-        ZStack {
-            Image(img)
-                .resizable()
-                .frame(width: 87, height: 87)
-            Image("level\(level)")
-                .resizable()
-                .frame(width: 33.25, height: 32.25)
-        }.frame(width: 87, height: 87)
+        VStack {
+            Rectangle()
+            .foregroundColor(.clear)
+            .frame(maxWidth: .infinity,  minHeight: 95, maxHeight: 95)
+            .background(Color(red: 0.9, green: 0.87, blue: 1))
+            .cornerRadius(14)
+            HStack{
+                VStack{
+                    Text("Level 2")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .font(.system(size: 17, weight: .semibold))
+                    Text("Roleplay AI")
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .font(.system(size: 13))
+                        .foregroundColor(Color(red: 0.6, green: 0.6, blue: 0.6))
+                }
+                Spacer()
+                VStack{
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundColor(Color(.white))
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 16)
+                .padding(.vertical, 0)
+                .background(Color(red: 0.68, green: 0.59, blue: 1))
+                .cornerRadius(16)
+            }
+        }.padding(8)
+            .background(Color(.white))
+            .frame(maxWidth: .infinity)
+            .cornerRadius(20)
     }
 }
 
 #Preview {
-    CardLevel(progress: "Done", level: 1)
+    CardLevel()
 }
