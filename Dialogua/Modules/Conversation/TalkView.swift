@@ -84,7 +84,7 @@ struct TalkView: View {
                 .clipped()
                 ZStack {
                     Rectangle()
-                        .fill(.purplePrimary)
+                        .fill(.purple)
                         .frame(width: 500, height: 100)
                     
                     Button {
@@ -105,7 +105,7 @@ struct TalkView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(.purpleSecondary)
+        .background(.purple)
         .ignoresSafeArea()
         
         // Start recording when view appears
