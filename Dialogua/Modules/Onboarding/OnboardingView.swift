@@ -55,7 +55,7 @@ struct OnboardingView: View {
                     .overlay {
                         RoundedRectangle(cornerRadius: 16)
                             .inset(by: 0.5)
-                            .stroke(Color(.grey), lineWidth: 1)
+                            .stroke(Color(.grey200), lineWidth: 1)
                     }                    .background(.white)
                     .cornerRadius(16)
                 }

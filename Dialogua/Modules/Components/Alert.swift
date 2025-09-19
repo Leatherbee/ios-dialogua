@@ -14,7 +14,7 @@ struct AlertSucces: View {
                 Image("Success")
                 Text("You're Great!")
                     .font(.system(size: 17, weight: .semibold))
-                    .foregroundColor(Color(.greenBold))
+                    .foregroundColor(Color(.correct600))
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             Button{} label: {
@@ -25,14 +25,14 @@ struct AlertSucces: View {
             .padding(.horizontal, 20)
             .frame(maxWidth: .infinity, minHeight: 50)
             .background(
-                Color(.greenSecondary)
+                Color(.correct400)
             )
             .cornerRadius(16)
         }
         .padding()
         .frame(height: 174, alignment: .leading)
         .background(
-            Color(.greenThird)
+            Color(.correct600)
         )
     }
 }
@@ -44,10 +44,10 @@ struct AlertFailed: View {
                 Image(systemName: "xmark")
                     .resizable()
                     .frame(width: 17, height: 17)
-                    .foregroundColor(Color(.textWrong))
+                    .foregroundColor(Color(.wrong400))
                 Text("Wrong answer!")
                     .font(.system(size: 17, weight: .semibold))
-                    .foregroundColor(Color(.textWrong))
+                    .foregroundColor(Color(.wrong300))
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             Button{} label: {
@@ -58,14 +58,14 @@ struct AlertFailed: View {
             .padding(.horizontal, 20)
             .frame(maxWidth: .infinity, minHeight: 50)
             .background(
-                Color(.buttonWrong)
+                Color(.wrong300)
             )
             .cornerRadius(16)
         }
         .padding()
         .frame(height: 174, alignment: .leading)
         .background(
-            Color(.redWrong)
+            Color(.wrong400)
         )
     }
 }

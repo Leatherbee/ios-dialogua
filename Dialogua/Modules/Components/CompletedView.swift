@@ -10,7 +10,7 @@ import SwiftUI
 struct CompletedView: View {
     var body: some View {
         ZStack{
-            Color(.purpleFourth).ignoresSafeArea()
+//            Color(.purpleFourth).ignoresSafeArea()
             VStack{
                 Image("accent-bg")
                     .resizable()
@@ -51,7 +51,7 @@ struct CompletedView: View {
                 } label: {
                     Text("Got It")
                         .font(.system(size: 17, weight: .semibold))
-                        .foregroundColor(Color(.purpleFourth))
+                        .foregroundColor(Color(.white))
                 }
                 .padding(.vertical, 14)
                 .frame(maxWidth: .infinity)

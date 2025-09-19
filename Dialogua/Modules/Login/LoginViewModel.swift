@@ -17,7 +17,7 @@ class LoginViewModel: ObservableObject {
     
     private let repository = AuthRespository()
     
-    func loginAtempt() async {
+    func loginAtempt(authManager: AuthManager) async {
         errorMessage = nil
         isLoading = true
         await withCheckedContinuation { continuation in
@@ -32,6 +32,7 @@ class LoginViewModel: ObservableObject {
                 switch result {
                 case .success(let response):
                     self.authToken = response.access_token
+                    authManager.login(with: authToken!)
                     print("✅ Register sukses, token: \(response.access_token ?? "No token")")
                     
                 case .failure(let error):
@@ -43,5 +44,34 @@ class LoginViewModel: ObservableObject {
             }
         }
     }
+    
+    func loginWithApple(identityToken: String, authManager: AuthManager) async {
+        errorMessage = nil
+        isLoading = true
+        await withCheckedContinuation { continuation in
+            repository.LoginWithApple(LoginAppleRequest(identiytoken: identityToken)) { [weak self] result in
+                guard let self = self else {
+                    continuation.resume()
+                    return
+                }
+                
+                self.isLoading = false
+                
+                switch result {
+                case .success(let response):
+                    self.authToken = response.access_token
+                    authManager.login(with: authToken!)
+                    print("✅ Login sukses, token: \(response.access_token ?? "No token")")
+                    
+                case .failure(let error):
+                    self.errorMessage = error.localizedDescription
+                    print("❌ Login gagal: \(error)")
+                }
+                
+                continuation.resume()
+            }
+        }
+    }
+
 }
 

@@ -13,7 +13,7 @@ struct HomeHeader: View {
             HStack{
                 VStack{
                     Text("Hello")
-                        .font(.system(size: 15, weight: .semibold))
+                        .font(.subheadline)
                         .multilineTextAlignment(.leading)
                         .foregroundColor(Color(.black))
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -26,15 +26,14 @@ struct HomeHeader: View {
                 HStack(spacing: 4){
                     Image("fire")
                     Text("1")
-                        .font(.system(size: 16, weight: .semibold))
+                        .font(.title3)
                     Image(systemName: "chevron.right")
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundColor(Color(.black))
                         .cornerRadius(20)
                 }
                 .padding(8)
-                .background(Color(red: 0.96, green: 0.96, blue: 0.96))
-                .cornerRadius(20)
+                .background(.white.opacity(0.5))               .cornerRadius(20)
             }
             .frame(maxWidth: .infinity)
             HStack(spacing: 8){
@@ -46,10 +45,10 @@ struct HomeHeader: View {
                         .font(.system(size: 15, weight: .semibold))
                     Image(systemName: "chevron.right")
                         .font(.system(size: 16, weight: .semibold))
-                        .foregroundColor(Color(.greyThird))
+                        .foregroundColor(Color(.grey300))
                         .cornerRadius(20)
                 }.padding(8)
-                    .background(Color(red: 0.96, green: 0.96, blue: 0.96))
+                    .background(Color.white.opacity(0.5))
                     .cornerRadius(20)
                 
                 VStack(spacing: 8){
@@ -62,18 +61,25 @@ struct HomeHeader: View {
                                 .fill(Color(red: 0.96, green: 0.96, blue: 0.96))
                                 .frame(height: 9)
                             RoundedRectangle(cornerRadius: 20)
-                                .fill(Color(red: 0.95, green: 0.78, blue: 0.44))
+                                .fill(LinearGradient(
+                                    stops: [
+                                        Gradient.Stop(color: Color(red: 0.98, green: 0.65, blue: 0.13), location: 0.00),
+                                        Gradient.Stop(color: Color(red: 1, green: 0.84, blue: 0.4), location: 1.00),
+                                    ],
+                                    startPoint: UnitPoint(x: 0.5, y: 0),
+                                    endPoint: UnitPoint(x: 0.5, y: 1)
+                                ))
                                 .frame(width: geo.size.width * progressFraction, height: 9)
                         }.frame(maxWidth: .infinity)
                     }.frame( height: 9)
-
+                    
                 }.frame(maxWidth: .infinity)
                 
             }
             
         }
         .padding(16)
-        .background(Color(.white))
+        .background(Color(red: 0.91, green: 0.96, blue: 0.92))
         .frame(maxWidth: .infinity)
         .cornerRadius(16)
         .shadow(color: .black.opacity(0.03), radius: 6, x: -4, y: 3)

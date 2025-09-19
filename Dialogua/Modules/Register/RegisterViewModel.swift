@@ -17,12 +17,12 @@ class RegisterViewModel: ObservableObject {
     
     private let repository = AuthRespository()
     
-    func registerAtempt() async {
+    func registerAtempt(authManager: AuthManager) async {
         errorMessage = nil
         isLoading = true
         
         await withCheckedContinuation { continuation in
-            repository.Register(RegisterEntity) { [weak self] result in
+            repository.Register(RegisterEntity) { [weak self]result in
                 guard let self = self else {
                     continuation.resume()
                     return
@@ -33,6 +33,7 @@ class RegisterViewModel: ObservableObject {
                 switch result {
                 case .success(let response):
                     self.authToken = response.access_token
+                    authManager.login(with: authToken!)
                     print("✅ Register sukses, token: \(response.access_token ?? "No token")")
                     
                 case .failure(let error):
@@ -44,4 +45,36 @@ class RegisterViewModel: ObservableObject {
             }
         }
     }
+    func registerWithApple(identityToken: String, authManager: AuthManager) async {
+        errorMessage = nil
+        isLoading = true
+        await withCheckedContinuation { continuation in
+            repository.LoginWithApple(LoginAppleRequest(identiytoken: identityToken)) { [weak self] result in
+                guard let self = self else {
+                    continuation.resume()
+                    return
+                }
+                
+                self.isLoading = false
+                
+                switch result {
+                case .success(let response):
+                    self.authToken = response.access_token
+                    authManager.login(with: authToken!)
+                    print("✅ Register sukses, token: \(response.access_token ?? "No token")")
+                    
+                case .failure(let error):
+                    self.errorMessage = error.localizedDescription
+                    print("❌ Register gagal: \(error)")
+                }
+                
+                continuation.resume()
+            }
+        }
+    }
+    
+    func goToLogin(router: NavigationRouter){
+        router.navigate(to: .login)
+    }
+    
 }
