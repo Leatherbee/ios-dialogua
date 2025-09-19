@@ -1,0 +1,49 @@
+//
+//  HomeAlert.swift
+//  Dialogua
+//
+//  Created by Filza Rizki Ramadhan on 19/09/25.
+//
+
+import SwiftUI
+
+struct HomeAlert: View {
+    var body: some View {
+        VStack {
+            Image("home-alert")
+                .resizable()
+                .frame(maxWidth: 255, maxHeight: 146)
+            VStack {
+                Text("Welcome to Dialogua")
+                    .font(.body)
+                    .fontWeight(.bold)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .foregroundColor(Color.black)
+                Text("Start your journey by answering quizzes. The more you complete, the higher your level will be! 🚀")
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .font(.caption)
+                    .fontWeight(.regular)
+                    .foregroundColor(Color.grey300)
+                    
+                Button {
+                    UserSession.shared.justLoggedIn = false
+                } label: {
+                    Text("Got it")
+                        .multilineTextAlignment(.center)
+                        .font(.body)
+                        .fontWeight(.bold)
+                        .foregroundColor(.white)
+                }
+                .padding(.vertical, 14)
+                .frame(maxWidth: .infinity)
+                .background(Color.primary500)
+                .cornerRadius(16)
+            }
+        }
+    }
+}
+
+#Preview {
+    HomeAlert()
+}

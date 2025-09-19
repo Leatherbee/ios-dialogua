@@ -6,63 +6,128 @@
 //
 
 import SwiftUI
-
+enum Status {
+    case completed
+    case onProgress
+    case locked
+}
 struct HomeCardLevel: View {
     @State var level: GetLevelsResponse
+    @State var status: Status
+    @State var actionButton: () -> Void
+    
+    @ViewBuilder
+    private var backgroundView: some View {
+        switch status {
+        case .onProgress:
+            LinearGradient(
+                stops: [
+                    .init(color: Color(red: 0.91, green: 0.64, blue: 0.07), location: 0.00),
+                    .init(color: Color(red: 1, green: 0.85, blue: 0.45), location: 1.00),
+                ],
+                startPoint: .bottomLeading,
+                endPoint: .topTrailing
+            )
+        case .completed:
+            Color.primary300
+        case .locked:
+            Color.grey100
+        }
+    }
+    
     var body: some View {
-        VStack {
-            AsyncImage(url: ImageFetch.bannerURL(from: level.banner)) { phase in
-                switch phase {
-                case .empty:
-                    ProgressView().frame(height: 150)
-                case .success(let image):
-                    image
-                        .resizable()
-                        .scaledToFill()
-                        .frame(maxWidth: .infinity,  minHeight: 95, maxHeight: 95)                        .cornerRadius(14)
-                case .failure:
-                    Rectangle()
-                        .foregroundColor(.clear)
-                        .frame(maxWidth: .infinity,  minHeight: 95, maxHeight: 95)
-                        .background(Color(red: 0.9, green: 0.87, blue: 1))
-                        .cornerRadius(14)
-                @unknown default:
-                    Rectangle()
-                        .foregroundColor(.clear)
-                        .frame(maxWidth: .infinity,  minHeight: 95, maxHeight: 95)
-                        .background(Color(red: 0.9, green: 0.87, blue: 1))
-                        .cornerRadius(14)
+        VStack(spacing: 8){
+            HStack {
+                VStack {
+                    if level.type == "Quiz" && status == .onProgress {
+                        Image("icon-do-1")
+                    }
+                    else if level.type == "Quiz" && status == .completed {
+                        Image("icon-done-1")
+                    }
+                    else if level.type == "Roleplay" && status == .onProgress {
+                        Image("icon-roleplay-do")
+                    }
+                    else if level.type == "Roleplay" && status == .completed {
+                        Image("icon-roleplay-done")
+                    }
+                    else {
+                        Image("locked-1")
+                    }
                 }
-            }
-            HStack{
-                VStack{
-                    Text("Level \(level.level)")
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .font(.system(size: 17, weight: .semibold))
-                    Text("\(level.type)")
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .font(.system(size: 13))
-                        .foregroundColor(Color(red: 0.6, green: 0.6, blue: 0.6))
+                .frame(width: 45, height: 45)
+                .background {
+                    if status == .completed {
+                        LinearGradient(
+                            stops: [
+                                .init(color: Color(red: 0.91, green: 0.64, blue: 0.07), location: 0.00),
+                                .init(color: Color(red: 1, green: 0.85, blue: 0.45), location: 1.00),
+                            ],
+                            startPoint: .bottomLeading,
+                            endPoint: .topTrailing
+                        )
+                    } else {
+                        Color.secondary500
+                    }
                 }
+                
+                .cornerRadius(14)
                 Spacer()
                 VStack{
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 17, weight: .semibold))
-                        .foregroundColor(Color(.white))
+                    if status == .completed {
+                        Image(systemName: "checkmark.circle.fill")
+                            .font(.system(size: 15))
+                            .foregroundColor(Color(.correct500))
+                    }
+                    else {
+                        Circle()
+                            .frame(width: 15, height: 15)
+                            .foregroundColor(Color.secondary500)
+                    }
+                   
+                    Spacer()
                 }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 16)
-                .padding(.vertical, 0)
-                .background(Color(red: 0.68, green: 0.59, blue: 1))
-                .cornerRadius(16)
+            }.frame(maxWidth: .infinity, alignment: .top)
+            VStack(spacing: 0) {
+                Text("Level 1")
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundColor(.black)
+                (
+                    Text("Quiz ")
+                        .font(.system(size: 12, weight: .bold))
+                        .foregroundColor(.grey300) +
+                    Text("- Lorem ipsum dolor sit amet ")
+                        .font(.system(size: 12))
+                        .foregroundColor(.grey300)
+                ).frame(maxWidth: .infinity, alignment: .leading)
             }
-        }.padding(8)
-            .background(Color(.white))
+            Button {
+                actionButton()
+            } label: {
+                Text("Completed")
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundColor(.white)
+            }
+            .padding(.vertical, 16)
             .frame(maxWidth: .infinity)
-            .cornerRadius(20)
+            .background(backgroundView)
+            .cornerRadius(26)
+            .disabled(status == .locked)
+            
+        }
+        .padding(16)
+        .background(Color(.white))
+        .cornerRadius(20)
+        .overlay(
+            RoundedRectangle(cornerRadius: 20)
+                .inset(by: 0.5)
+                .stroke(Color(red: 0.96, green: 0.96, blue: 0.96), lineWidth: 1)
+            
+        )
     }
 }
 
 #Preview {
-    HomeCardLevel(level: GetLevelsResponse(id: "dsf", level: 1, type: "Match", banner: "a"))
+    HomeCardLevel(level: GetLevelsResponse(id: "ds", level: 1, type: "asd", banner: "ads"), status: .completed, actionButton: {})
 }

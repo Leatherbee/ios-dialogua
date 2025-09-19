@@ -82,7 +82,7 @@
       <EnvironmentVariables>
          <EnvironmentVariable
             key = "API_URL"
-            value = "https://6100f545bc10.ngrok-free.app"
+            value = "http://10.63.54.147:7575"
             isEnabled = "YES">
          </EnvironmentVariable>
       </EnvironmentVariables>
