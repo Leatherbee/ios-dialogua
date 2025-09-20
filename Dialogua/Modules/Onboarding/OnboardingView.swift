@@ -21,8 +21,6 @@ struct OnboardingView: View {
                     .resizable()
                     .frame(maxWidth: 178, maxHeight: 322)
                     .cornerRadius(24)
-            
-                
             }
             Spacer()
             VStack(spacing: 32){
@@ -36,17 +34,30 @@ struct OnboardingView: View {
                         .font(.body)
                 }
                 VStack(spacing: 10) {
-                    Button("Get Started") {
+                    Button{
                         vm.goToRegister(router: router)
+                    } label: {
+                        Text("Get Started")
+                            .multilineTextAlignment(.center)
+                            .font(.system(size: 17, weight: .semibold))
+                            .foregroundColor(Color.white)
+                            .frame(maxWidth: .infinity, alignment: .center)
                     }
                     .padding(.vertical, 18)
                     .font(.system(size: 17, weight: .semibold))
                     .foregroundColor(Color(.white))
                     .frame(maxWidth: .infinity)
                     .background(Color(red: 0.04, green: 0.24, blue: 0.25))
+                    .contentShape(Rectangle())
                     .cornerRadius(16)
-                    Button("I already have an account") {
+                    Button{
                         vm.goToLogin(router: router)
+                    } label: {
+                        Text("I already have an account")
+                            .multilineTextAlignment(.center)
+                            .font(.system(size: 17, weight: .semibold))
+                            .foregroundColor(Color.black)
+                            .frame(maxWidth: .infinity, alignment: .center)
                     }
                     .padding(.vertical, 18)
                     .font(.system(size: 17, weight: .semibold))
@@ -58,6 +69,7 @@ struct OnboardingView: View {
                             .stroke(Color(.grey200), lineWidth: 1)
                     }                    .background(.white)
                     .cornerRadius(16)
+                    .contentShape(Rectangle())
                 }
                
             }

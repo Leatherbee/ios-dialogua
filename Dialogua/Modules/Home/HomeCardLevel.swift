@@ -11,11 +11,12 @@ enum Status {
     case onProgress
     case locked
 }
+
+
 struct HomeCardLevel: View {
     @State var level: GetLevelsResponse
     @State var status: Status
-    @State var actionButton: () -> Void
-    
+    @State var actionButton: () -> Void    
     @ViewBuilder
     private var backgroundView: some View {
         switch status {
@@ -105,7 +106,16 @@ struct HomeCardLevel: View {
             Button {
                 actionButton()
             } label: {
-                Text("Completed")
+                Text({
+                    switch status {
+                    case .completed:
+                        return "Completed"
+                    case .onProgress:
+                        return "Choose"
+                    case .locked:
+                        return "Locked"
+                    }
+                }())
                     .font(.system(size: 17, weight: .semibold))
                     .foregroundColor(.white)
             }
@@ -129,5 +139,5 @@ struct HomeCardLevel: View {
 }
 
 #Preview {
-    HomeCardLevel(level: GetLevelsResponse(id: "ds", level: 1, type: "asd", banner: "ads"), status: .completed, actionButton: {})
+    HomeCardLevel(level: GetLevelsResponse(id: "ds", level: 1, type: "asd", banner: "ads", description: "dsfds"), status: .completed, actionButton: {})
 }

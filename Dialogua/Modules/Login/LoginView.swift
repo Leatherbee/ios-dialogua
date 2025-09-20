@@ -41,9 +41,11 @@ struct LoginView: View {
                     if isPasswordVisible {
                         TextField("Password", text: $vm.LoginEntity.password)
                             .textContentType(.newPassword)
+                            .font(.caption)
                     } else {
                         SecureField("Password", text: $vm.LoginEntity.password)
                             .textContentType(.newPassword)
+                            .font(.caption)
                     }
                     
                     Button(action: {
@@ -72,19 +74,24 @@ struct LoginView: View {
             }
             .frame(maxWidth: .infinity, alignment: .trailing)
             VStack(spacing: 16){
-                Button("Continue") {
+                Button{
                     Task {
                         await vm.loginAtempt(authManager: AuthManager)
                         router.clearNavigate()
                     }
+                }label: {
+                    Text("Continue")
+                        .font(.body)
+                        .fontWeight(.semibold)
+                        .foregroundColor(vm.LoginEntity.email.isEmpty || vm.LoginEntity.password.isEmpty ? .black : .white)
+                        .frame(maxWidth: .infinity)
                 }
-                .font(.body)
-                .fontWeight(.semibold)
-                .foregroundColor(vm.LoginEntity.email.isEmpty || vm.LoginEntity.password.isEmpty ? .black : .white)
+                
                 .padding(.vertical, 18)
                 .frame(maxWidth: .infinity)
                 .background(vm.LoginEntity.email.isEmpty || vm.LoginEntity.password.isEmpty ? Color(red: 0.9, green: 0.9, blue: 0.9) : Color(red: 0.04, green: 0.24, blue: 0.25))
                 .cornerRadius(16)
+                .contentShape(Rectangle())
                 .disabled(vm.isLoading || vm.LoginEntity.email.isEmpty || vm.LoginEntity.password.isEmpty)
                 
                 Text("Or")
@@ -120,13 +127,16 @@ struct LoginView: View {
                 Text("Don’t have an account?")
                     .font(.system(size: 13))
                     .foregroundColor(Color(red: 0.6, green: 0.6, blue: 0.6))
-                Button("Sign Up"){}
+                Button("Sign Up"){
+                    vm.goToRegister(router: router)
+                }
                     .font(.system(size: 13, weight: .bold))
                     .foregroundColor(.black)
             }.frame(maxWidth: .infinity, alignment: .center)
             
             
         }.padding()
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             .navigationTitle("Login")
     }
 }

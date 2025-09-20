@@ -33,7 +33,8 @@ struct HomeHeader: View {
                         .cornerRadius(20)
                 }
                 .padding(8)
-                .background(.white.opacity(0.5))               .cornerRadius(20)
+                .background(.white.opacity(0.5))
+                .cornerRadius(20)
             }
             .frame(maxWidth: .infinity)
             HStack(spacing: 8){

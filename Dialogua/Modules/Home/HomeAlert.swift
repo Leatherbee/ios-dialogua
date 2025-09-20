@@ -34,6 +34,7 @@ struct HomeAlert: View {
                         .font(.body)
                         .fontWeight(.bold)
                         .foregroundColor(.white)
+                        .frame(maxWidth: .infinity, alignment: .center)
                 }
                 .padding(.vertical, 14)
                 .frame(maxWidth: .infinity)
