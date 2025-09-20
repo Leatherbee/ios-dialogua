@@ -8,10 +8,13 @@ import Foundation
 
 struct GetLevelsResponse: Codable, Identifiable {
     let id: String
-    let level: Int
-    let type: String
-    let banner: String
+    var levelNumber: Int
+    var contentType: ContentType
+    var title: String
+    var levelDescription: String
+    var unit: Int
+    
     enum CodingKeys: String, CodingKey {
-        case id, level, type, banner
+        case id, levelNumber, contentType, title, levelDescription, unit
     }
 }

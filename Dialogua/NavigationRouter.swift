@@ -7,12 +7,16 @@
 
 import SwiftUI
 
-enum Route: Hashable {
+enum Route: Hashable, Identifiable {
+    var id: String { String(describing: self) }
     case login
     case register
     case home
     case levelDetail
     case profile
+    case comingSoon
+    case badge
+    case streak
 }
 
 class NavigationRouter: ObservableObject {
@@ -58,6 +62,12 @@ class NavigationRouter: ObservableObject {
             LevelView()
         case .profile:
             ProfileView()
+        case .comingSoon:
+            ComingSoonView()
+        case .badge:
+            BadgesView()
+        case .streak:
+            StreakView()
         }
     }
 }

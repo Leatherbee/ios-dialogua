@@ -20,6 +20,7 @@ struct RegisterView: View {
             VStack(spacing: 16) {
                 TextField("First name*", text: $vm.RegisterEntity.first_name)
                     .padding(16)
+                    .font(.caption)
                     .background(Color(.white))
                     .cornerRadius(8)
                     .overlay {
@@ -29,6 +30,7 @@ struct RegisterView: View {
                     }
                 TextField("Last name*", text: $vm.RegisterEntity.last_name)
                     .padding(16)
+                    .font(.caption)
                     .background(Color(.white))
                     .cornerRadius(8)
                     .overlay {
@@ -39,6 +41,7 @@ struct RegisterView: View {
                 TextField("Email address*", text: $vm.RegisterEntity.email)
                     .padding(16)
                     .keyboardType(.emailAddress)
+                    .font(.caption)
                     .textContentType(.emailAddress)
                     .background(Color(.white))
                     .cornerRadius(8)
@@ -51,9 +54,11 @@ struct RegisterView: View {
                     if isPasswordVisible {
                         TextField("Password (8+ character)", text: $vm.RegisterEntity.password)
                             .textContentType(.newPassword)
+                            .font(.caption)
                     } else {
                         SecureField("Password (8+ character)", text: $vm.RegisterEntity.password)
                             .textContentType(.newPassword)
+                            .font(.caption)
                     }
                     
                     Button(action: {
@@ -77,8 +82,8 @@ struct RegisterView: View {
                 Button("Continue") {
                     Task {
                         await vm.registerAtempt(authManager: AuthManager)
-                        if vm.errorMessage != nil {
-                            UserSession.shared.justLoggedIn = false
+                        if vm.errorMessage == nil {
+                            UserSession.shared.justLoggedIn = true
                             router.clearNavigate()
                         }
                     }

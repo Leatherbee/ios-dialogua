@@ -40,7 +40,7 @@ class LoginViewModel: ObservableObject {
                     print("❌ Register gagal: \(error)")
                 }
                 
-                continuation.resume() // biar fungsi async selesai
+                continuation.resume()
             }
         }
     }
@@ -72,6 +72,10 @@ class LoginViewModel: ObservableObject {
             }
         }
     }
+    func goToRegister(router: NavigationRouter){
+        router.navigate(to: .register)
+    }
+
 
 }
 

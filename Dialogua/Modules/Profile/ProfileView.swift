@@ -8,215 +8,219 @@
 import SwiftUI
 
 struct ProfileView: View {
+    @StateObject private var vm = ProfileViewModel()
+    @EnvironmentObject private var router: NavigationRouter
     var body: some View {
-        VStack(spacing: 16){
-            ZStack {
-                Circle()
-                    .frame(maxWidth: 73, maxHeight: 73)
-                    .foregroundColor(Color.grey100)
-            }
-            Text("Pramudita Harahap")
-                .multilineTextAlignment(.center)
-                .font(.title2)
-                .fontWeight(.medium)
-                .frame(maxWidth: .infinity, alignment: .center)
-            VStack(spacing: 16) {
-                VStack{
-                    Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore")
-                        
-                        .multilineTextAlignment(.leading)
-                        .font(.caption)
-                        .fontWeight(.regular)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                            .lineLimit(nil) 
-                            .fixedSize(horizontal: false, vertical: true)
+        ScrollView{
+            VStack(spacing: 16){
+                ZStack {
+                    Circle()
+                        .frame(maxWidth: 73, maxHeight: 73)
+                        .foregroundColor(Color.grey100)
                 }
-                .padding(.bottom, 16)
-                .overlay(
-                    Rectangle()
-                        .frame(height: 1)
-                        .foregroundColor(Color.grey300),
-                    alignment: .bottom
-                )
-                HStack(spacing: 8) {
-                    HStack(spacing: 8){
-                        Image("level-2")
-                            .resizable()
-                            .frame(width: 20, height: 20)
-                        Text("A2")
-                            .font(.subheadline.bold())
-                            .foregroundColor(Color.black)
+                Text("Pramudita Harahap")
+                    .multilineTextAlignment(.center)
+                    .font(.title2)
+                    .fontWeight(.medium)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                VStack(spacing: 16) {
+                    VStack{
+                        Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore")
+                            
+                            .multilineTextAlignment(.leading)
+                            .font(.caption)
+                            .fontWeight(.regular)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                                .lineLimit(nil)
+                                .fixedSize(horizontal: false, vertical: true)
                     }
-                    VStack(spacing: 8){
-                        GeometryReader{ geo in
-                            ZStack(alignment: .leading){
-                                RoundedRectangle(cornerRadius: 20)
-                                    .fill(Color(red: 0.96, green: 0.96, blue: 0.96))
-                                    .frame(height: 9)
-                                RoundedRectangle(cornerRadius: 20)
-                                    .fill(LinearGradient(
-                                        stops: [
-                                            Gradient.Stop(color: Color(red: 0.98, green: 0.65, blue: 0.13), location: 0.00),
-                                            Gradient.Stop(color: Color(red: 1, green: 0.84, blue: 0.4), location: 1.00),
-                                        ],
-                                        startPoint: UnitPoint(x: 0.5, y: 0),
-                                        endPoint: UnitPoint(x: 0.5, y: 1)
-                                    ))
-                                    .frame(width: geo.size.width * 0.25, height: 9)
-                            }.frame(maxWidth: .infinity)
-                        }.frame( height: 9)
-                        
-                    }.frame(maxWidth: .infinity)
-                    Text("20%")
-                        .font(.footnote)
-                        .fontWeight(.semibold)
-                        .foregroundColor(Color.primary500)
+                    .padding(.bottom, 16)
+                    .overlay(
+                        Rectangle()
+                            .frame(height: 1)
+                            .foregroundColor(Color.grey300),
+                        alignment: .bottom
+                    )
+                    HStack(spacing: 8) {
+                        HStack(spacing: 8){
+                            Image("level-2")
+                                .resizable()
+                                .frame(width: 20, height: 20)
+                            Text("A2")
+                                .font(.subheadline.bold())
+                                .foregroundColor(Color.black)
+                        }
+                        VStack(spacing: 8){
+                            GeometryReader{ geo in
+                                ZStack(alignment: .leading){
+                                    RoundedRectangle(cornerRadius: 20)
+                                        .fill(Color(red: 0.96, green: 0.96, blue: 0.96))
+                                        .frame(height: 9)
+                                    RoundedRectangle(cornerRadius: 20)
+                                        .fill(LinearGradient(
+                                            stops: [
+                                                Gradient.Stop(color: Color(red: 0.98, green: 0.65, blue: 0.13), location: 0.00),
+                                                Gradient.Stop(color: Color(red: 1, green: 0.84, blue: 0.4), location: 1.00),
+                                            ],
+                                            startPoint: UnitPoint(x: 0.5, y: 0),
+                                            endPoint: UnitPoint(x: 0.5, y: 1)
+                                        ))
+                                        .frame(width: geo.size.width * 0.25, height: 9)
+                                }.frame(maxWidth: .infinity)
+                            }.frame( height: 9)
+                            
+                        }.frame(maxWidth: .infinity)
+                        Text("20%")
+                            .font(.footnote)
+                            .fontWeight(.semibold)
+                            .foregroundColor(Color.primary500)
+                    }
                 }
-            }
-            .padding()
-            .background(Color(red: 0.91, green: 0.96, blue: 0.92))
-            .cornerRadius(16)
-            .shadow(color: .black.opacity(0.03), radius: 6, x: -4, y: 3)
-            .shadow(color: .black.opacity(0.03), radius: 11, x: -16, y: 14)
-            .shadow(color: .black.opacity(0.02), radius: 14.5, x: -37, y: 31)
-            .shadow(color: .black.opacity(0), radius: 17, x: -66, y: 56)
-            .shadow(color: .black.opacity(0), radius: 19, x: -103, y: 87)
-            VStack (spacing: 16){
-                HStack {
-                    Text("Badge")
-                        .font(.body)
-                        .fontWeight(.semibold)
-                    Spacer()
-                    Button {
-                        
-                    } label: {
-                        HStack {
-                            Text("View All")
-                                .font(.system(size: 13))
+                .padding()
+                .background(Color(red: 0.91, green: 0.96, blue: 0.92))
+                .cornerRadius(16)
+                .shadow(color: .black.opacity(0.03), radius: 6, x: -4, y: 3)
+                .shadow(color: .black.opacity(0.03), radius: 11, x: -16, y: 14)
+                .shadow(color: .black.opacity(0.02), radius: 14.5, x: -37, y: 31)
+                .shadow(color: .black.opacity(0), radius: 17, x: -66, y: 56)
+                .shadow(color: .black.opacity(0), radius: 19, x: -103, y: 87)
+                VStack (spacing: 16){
+                    HStack {
+                        Text("Badge")
+                            .font(.body)
+                            .fontWeight(.semibold)
+                        Spacer()
+                        Button{
+                            router.navigate(to: .badge)
+                        }
+                        label:{
+                            HStack {
+                                Text("View All")
+                                    .font(.system(size: 13))
+                                    .foregroundColor(Color.grey300)
+                                Image(systemName: "chevron.right")
+                                    .font(.system(size: 13))
+                                    .foregroundColor(Color.grey300)
+                            }
+                        }
+                    }
+                    HStack {
+                        VStack {
+                            Image("level-1")
+                                .resizable()
+                                .frame(width: 75, height: 75)
+                            Text("A1")
+                                .font(.caption)
+                                .fontWeight(.semibold)
+                        }
+                        Spacer()
+                        VStack {
+                            Image("level-2")
+                                .resizable()
+                                .frame(width: 75, height: 75)
+                            Text("A2")
+                                .font(.caption)
+                                .fontWeight(.semibold)
+                        }
+                        Spacer()
+                        VStack {
+                            Image("level-locked")
+                                .resizable()
+                                .frame(width: 75, height: 75)
+                            Text("Locked")
+                                .font(.caption)
+                                .fontWeight(.semibold)
+                                .foregroundColor(Color.grey300)
+                        }
+                        Spacer()
+                        VStack {
+                            Image("level-locked")
+                                .resizable()
+                                .frame(width: 75, height: 75)
+                            Text("Locked")
+                                .font(.caption)
+                                .fontWeight(.semibold)
+                                .foregroundColor(Color.grey300)
+                        }
+                    }
+                    
+                    Rectangle()
+                        .frame(maxWidth: .infinity, maxHeight: 1)
+                        .foregroundColor(Color.grey300)
+                    
+                    HStack {
+                        HStack(spacing: 10){
+                            Image("fire")
+                                .resizable()
+                                .frame(width: 26, height: 28)
+                            HStack{
+                                Text("1 ")
+                                    .font(.system(size: 17, weight: .bold))
+                                Text("Streak days")
+                                    .font(.system(size: 17, weight: .regular))
+                            }
+                        }
+                        Spacer()
+                        NavigationLink(value: Route.streak) {
+                            Text("Detail")
+                                .font(.system(size: 17, weight: .regular))
                                 .foregroundColor(Color.grey300)
                             Image(systemName: "chevron.right")
-                                .font(.system(size: 13))
+                                .font(.system(size: 17, weight: .regular))
                                 .foregroundColor(Color.grey300)
                         }
                     }
-                }
-                HStack {
-                    VStack {
-                        Image("level-1")
-                            .resizable()
-                            .frame(width: 75, height: 75)
-                        Text("A1")
-                            .font(.caption)
-                            .fontWeight(.semibold)
-                    }
-                    Spacer()
-                    VStack {
-                        Image("level-2")
-                            .resizable()
-                            .frame(width: 75, height: 75)
-                        Text("A2")
-                            .font(.caption)
-                            .fontWeight(.semibold)
-                    }
-                    Spacer()
-                    VStack {
-                        Image("level-locked")
-                            .resizable()
-                            .frame(width: 75, height: 75)
-                        Text("Locked")
-                            .font(.caption)
-                            .fontWeight(.semibold)
-                            .foregroundColor(Color.grey300)
-                    }
-                    Spacer()
-                    VStack {
-                        Image("level-locked")
-                            .resizable()
-                            .frame(width: 75, height: 75)
-                        Text("Locked")
-                            .font(.caption)
-                            .fontWeight(.semibold)
-                            .foregroundColor(Color.grey300)
-                    }
-                }
-                
-                Rectangle()
-                    .frame(maxWidth: .infinity, maxHeight: 1)
-                    .foregroundColor(Color.grey300)
-                
-                HStack {
-                    HStack(spacing: 10){
-                        Image("fire")
-                            .resizable()
-                            .frame(width: 26, height: 28)
-                        HStack{
-                            Text("1 ")
-                                .font(.system(size: 17, weight: .bold))
-                            Text("Streak days")
-                                .font(.system(size: 17, weight: .regular))
-                        }
-                    }
-                    Spacer()
-                    Button(action: {}) {
-                        Text("Detail")
-                            .font(.system(size: 17, weight: .regular))
-                            .foregroundColor(Color.grey300)
+                }.padding()
+                    .background(Color.white)
+                    .cornerRadius(16)
+                VStack(spacing: 16){
+                    HStack {
+                        Text("Account")
+                            .font(.system(size: 13))
+                        Spacer()
                         Image(systemName: "chevron.right")
-                            .font(.system(size: 17, weight: .regular))
-                            .foregroundColor(Color.grey300)
+                            .font(.system(size: 18))
+                    }
+                    HStack {
+                        Text("Setting")
+                            .font(.system(size: 13))
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                            .font(.system(size: 18))
+                    }
+                    HStack {
+                        Text("Support")
+                            .font(.system(size: 13))
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                            .font(.system(size: 18))
+                    }
+                    HStack {
+                        Text("About")
+                            .font(.system(size: 13))
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                            .font(.system(size: 18))
                     }
                 }
-            }.padding()
+                .padding()
+                .frame(maxWidth: .infinity)
                 .background(Color.white)
                 .cornerRadius(16)
-            VStack(spacing: 16){
-                HStack {
-                    Text("Account")
-                        .font(.system(size: 13))
-                    Spacer()
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 18))
+                Button(action: {}) {
+                    Text("Logout")
+                        .font(.system(size: 15, weight: .semibold))
+                        .foregroundColor(Color.black)
                 }
-                HStack {
-                    Text("Setting")
-                        .font(.system(size: 13))
-                    Spacer()
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 18))
-                }
-                HStack {
-                    Text("Support")
-                        .font(.system(size: 13))
-                    Spacer()
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 18))
-                }
-                HStack {
-                    Text("About")
-                        .font(.system(size: 13))
-                    Spacer()
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 18))
-                }
-            }
-            .padding()
-            .frame(maxWidth: .infinity)
-            .background(Color.white)
-            .cornerRadius(16)
-            Button(action: {}) {
-                Text("Logout")
-                    .font(.system(size: 15, weight: .semibold))
-                    .foregroundColor(Color.black)
-            }
-            .padding()
-            .frame(maxWidth: .infinity)
-            .background(Color.white)
-            .cornerRadius(16)
-        }.padding(16)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color.background)
-        
-        
+                .padding()
+                .frame(maxWidth: .infinity)
+                .background(Color.white)
+                .cornerRadius(16)
+            }.padding(16)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Color.background)
+        }
+        .background(Color.background)
         
     }
 }
