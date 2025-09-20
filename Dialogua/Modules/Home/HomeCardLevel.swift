@@ -1,10 +1,10 @@
+////
+////  HomeCardLevel.swift
+////  Dialogua
+////
+////  Created by Filza Rizki Ramadhan on 16/09/25.
+////
 //
-//  HomeCardLevel.swift
-//  Dialogua
-//
-//  Created by Filza Rizki Ramadhan on 16/09/25.
-//
-
 import SwiftUI
 enum Status {
     case completed
@@ -14,7 +14,7 @@ enum Status {
 
 
 struct HomeCardLevel: View {
-    @State var level: GetLevelsResponse
+    @State var level: Level
     @State var status: Status
     @State var actionButton: () -> Void    
     @ViewBuilder
@@ -40,16 +40,16 @@ struct HomeCardLevel: View {
         VStack(spacing: 8){
             HStack {
                 VStack {
-                    if level.type == "Quiz" && status == .onProgress {
+                    if level.contentType == .quiz && status == .onProgress {
                         Image("icon-do-1")
                     }
-                    else if level.type == "Quiz" && status == .completed {
+                    else if level.contentType == .quiz && status == .completed {
                         Image("icon-done-1")
                     }
-                    else if level.type == "Roleplay" && status == .onProgress {
+                    else if level.contentType == .roleplay && status == .onProgress {
                         Image("icon-roleplay-do")
                     }
-                    else if level.type == "Roleplay" && status == .completed {
+                    else if level.contentType == .roleplay && status == .completed {
                         Image("icon-roleplay-done")
                     }
                     else {
@@ -137,7 +137,7 @@ struct HomeCardLevel: View {
         )
     }
 }
-
-#Preview {
-    HomeCardLevel(level: GetLevelsResponse(id: "ds", level: 1, type: "asd", banner: "ads", description: "dsfds"), status: .completed, actionButton: {})
-}
+//
+//#Preview {
+//    HomeCardLevel(level: GetLevelsResponse(id: "ds", level: 1, type: "asd", banner: "ads", description: "dsfds"), status: .completed, actionButton: {})
+//}

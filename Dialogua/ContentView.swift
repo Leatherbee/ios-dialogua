@@ -6,34 +6,78 @@
 //
 
 import SwiftUI
-import AuthenticationServices
 struct ContentView: View {
+    @StateObject private var router = NavigationRouter()
+    @StateObject private var authManager = AuthManager()
+    @State private var token = TokenConfig()
+    @State private var fetchData = FetchData()
+    @Environment(\.modelContext) private var modelContext
+    @State private var showSplash = true
     
-    @State private var token: String? = nil
-    @State private var error: String? = nil
+    @AppStorage("hasFetchedData") private var hasFetchedData: Bool = false
     var body: some View {
-        VStack {
-            SignInWithAppleButton(.signIn){ request in
-                request.requestedScopes = [.email, .fullName]
-            }onCompletion: { result in
-                switch result {
-                case .success(let auth):
-                    if let credential = auth.credential as? ASAuthorizationAppleIDCredential,
-                       let tokenData = credential.identityToken,
-                       let tokenStr = String(data: tokenData, encoding: .utf8) {
-                        print("tokenStr: \(tokenStr)")
-                    } else {
-                        self.error = "Missing Apple identity token"
-                    }
-                case .failure(let error):
-                    self.error = error.localizedDescription
+        NavigationStack(path: $router.path) {
+            ZStack {
+                if showSplash {
+                    SplashView()
+                        .transition(.opacity)
+                } else {
+                    mainTabView
+                        .transition(.opacity)
                 }
             }
+            .onAppear{
+                Task{
+                    await fetchData.fetchLevel(modelContext: modelContext)
+                    hasFetchedData = true
+                }
+            }
+            .navigationDestination(for: Route.self) { route in
+                router.view(for: route)
+            }
         }
-        .padding()
+        .sheet(item: $router.presentedSheet) { route in
+            router.view(for: route)
+        }
+        .animation(.easeOut(duration: 0.5), value: showSplash)
+        .onAppear {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+                showSplash = false
+            }
+        }
+        .environmentObject(router)
+        .environmentObject(authManager)
+    }
+    private var mainTabView: some View {
+        TabView {
+            HomeView()
+                .tabItem {
+                    VStack {
+                        Image("home")
+                            .renderingMode(.template)
+                        Text("Home")
+                    }
+                }
+            CallWithAiView()
+                .tabItem {
+                    VStack {
+                        Image("talk-with-ai")
+                            .renderingMode(.template)
+                        Text("Talk With AI")
+                    }
+                }
+            ProfileView()
+                .tabItem {
+                    VStack {
+                        Image("profile")
+                            .renderingMode(.template)
+                        Text("Profile")
+                    }
+                }
+        }
+        .tint(Color.primary500)
     }
 }
-
 #Preview {
     ContentView()
 }

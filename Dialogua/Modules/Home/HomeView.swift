@@ -9,6 +9,7 @@ import SwiftUI
 struct HomeView: View {
     @StateObject private var viewModel = HomeViewModel()
     @State private var showSheet = false
+    @Environment(\.modelContext) private var modelContext
     let columns = [
         GridItem(.flexible()),
         GridItem(.flexible())
@@ -23,27 +24,22 @@ struct HomeView: View {
                 ScrollView {
                     LazyVGrid(columns: columns, alignment: .leading, spacing: 16){
                         LazyVGrid(columns: columns1, spacing: 44) {
-                            HomeCardLevel(level: GetLevelsResponse(id: "ds", level: 1, type: "Quiz", banner: "ads", description: "sdfsf"), status: .onProgress, actionButton: {
-                                showSheet = true
-                            })
                             
-                            //                        ForEach(viewModel.getOddLevels(), id: \.id) { level in
-                            //                            HomeCardLevel(level: level)
-                            //                        }
-                            //
+                            ForEach(viewModel.getOddLevels(), id: \.id) { level in
+                                HomeCardLevel(level: level, status: .completed, actionButton: {})
+                            }
+                            
                         }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                         LazyVGrid(columns: columns1, spacing: 82) {
-                           
-                            
-                            //                        ForEach(viewModel.getEvenLevels(), id: \.id) { level in
-                            //                            HomeCardLevel(level: level)
-                            //                        }
+                            ForEach(viewModel.getEvenLevels(), id: \.id) { level in
+                                HomeCardLevel(level: level, status: .completed, actionButton: {})
+                            }
                             
                         }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                             .padding(.top, 44)
                     }
                     .task {
-                        await viewModel.getLevels()
+                        await viewModel.getLevels(context: modelContext)
                     }
                 }.shadow(color: .black.opacity(0.03), radius: 6, x: -4, y: 3)
                     .shadow(color: .black.opacity(0.03), radius: 11, x: -16, y: 14)

@@ -82,7 +82,7 @@
       <EnvironmentVariables>
          <EnvironmentVariable
             key = "API_URL"
-            value = "http://dialogua.site"
+            value = "https://dialogua.site"
             isEnabled = "YES">
          </EnvironmentVariable>
       </EnvironmentVariables>
