@@ -27,7 +27,22 @@ class LevelService: LevelServiceProtocol {
     }
     
     func create(level: Level) async throws {
-        context.insert(level)
+        let descriptor: FetchDescriptor<Level> = FetchDescriptor(
+            predicate: nil, sortBy: []
+        )
+        
+        let existingLevels: [Level] = try context.fetch(descriptor)
+        
+        if let existing = existingLevels.first(where: { $0.id == level.id }) {
+            existing.levelNumber = level.levelNumber
+            existing.contentType = level.contentType
+            existing.title = level.title
+            existing.levelDescription = level.levelDescription
+            existing.unit = level.unit
+        } else {
+            context.insert(level)
+        }
+        
         try context.save()
     }
     

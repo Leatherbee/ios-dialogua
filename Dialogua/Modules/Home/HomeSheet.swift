@@ -8,10 +8,11 @@
 import SwiftUI
 
 struct HomeSheet: View {
+    @State var level: Level
     var body: some View {
         VStack(spacing: 32) {
             ZStack {
-                Text("Level 1")
+                Text("Level \(level.levelNumber)")
                     .font(.system(size: 17, weight: .semibold))
                     .foregroundColor(Color.grey300)
                     .frame(maxWidth: .infinity, alignment: .center)
@@ -20,7 +21,7 @@ struct HomeSheet: View {
                     .foregroundColor(Color.grey300)
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
-            Text("Recognize and choose greetings that are appropriate to the time context.")
+            Text("\(level.levelDescription)")
                 .font(.body)
                 .fontWeight(.regular)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -40,5 +41,5 @@ struct HomeSheet: View {
 }
 
 #Preview {
-    HomeSheet()
+//    HomeSheet()
 }

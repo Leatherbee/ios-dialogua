@@ -29,6 +29,8 @@
 		7D24D7E02E120A096F02DCC8 /* SelectDialogQuiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0D60D5A82538AD423F508F /* SelectDialogQuiz.swift */; };
 		855561A89337E3A593547877 /* HomeHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 961ECD515A53CA17EE9E7228 /* HomeHeader.swift */; };
 		914A2A8566D4ABC7102BDCC7 /* APIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C3453BACF4502DB66D99D29 /* APIService.swift */; };
+		9A365A702E7FBD9300EFFE17 /* Quizz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A365A6F2E7FBD9100EFFE17 /* Quizz.swift */; };
+		9A365A722E7FBE1800EFFE17 /* Roleplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A365A712E7FBE1400EFFE17 /* Roleplay.swift */; };
 		9A65DCF92E7CF71E00E54D31 /* Color.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A65DCF82E7CF71C00E54D31 /* Color.swift */; };
 		9A65DCFD2E7D34AF00E54D31 /* HomeAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A65DCFC2E7D34AC00E54D31 /* HomeAlert.swift */; };
 		9A65DD022E7D3D1200E54D31 /* HomeSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A65DD012E7D3D0F00E54D31 /* HomeSheet.swift */; };
@@ -42,7 +44,7 @@
 		9A65DD9A2E7DD93A00E54D31 /* StreakView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A65DD992E7DD93700E54D31 /* StreakView.swift */; };
 		9A65DE192E7EF88300E54D31 /* Levels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A65DE182E7EF88100E54D31 /* Levels.swift */; };
 		9A65DE1D2E7EFA8800E54D31 /* Programs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A65DE1C2E7EFA8500E54D31 /* Programs.swift */; };
-		9A65DE1F2E7EFB9200E54D31 /* Quizzes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A65DE1E2E7EFB5A00E54D31 /* Quizzes.swift */; };
+		9A65DE1F2E7EFB9200E54D31 /* Quiz.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A65DE1E2E7EFB5A00E54D31 /* Quiz.swift */; };
 		9A65DE212E7EFFB000E54D31 /* LevelService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A65DE202E7EFFA700E54D31 /* LevelService.swift */; };
 		9AF0FB302E7B267D008D6153 /* AuthRespository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AF0FB2F2E7B2677008D6153 /* AuthRespository.swift */; };
 		9AF0FB322E7B2699008D6153 /* AuthEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AF0FB312E7B268F008D6153 /* AuthEntity.swift */; };
@@ -133,6 +135,8 @@
 		92E1394122C5EAE87C32528D /* MultipleChoiceQuiz.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipleChoiceQuiz.swift; sourceTree = "<group>"; };
 		9327BE96D0CBEE68A24899A2 /* QuizSuccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizSuccess.swift; sourceTree = "<group>"; };
 		961ECD515A53CA17EE9E7228 /* HomeHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeHeader.swift; sourceTree = "<group>"; };
+		9A365A6F2E7FBD9100EFFE17 /* Quizz.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Quizz.swift; sourceTree = "<group>"; };
+		9A365A712E7FBE1400EFFE17 /* Roleplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Roleplay.swift; sourceTree = "<group>"; };
 		9A65DCF82E7CF71C00E54D31 /* Color.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Color.swift; sourceTree = "<group>"; };
 		9A65DCFC2E7D34AC00E54D31 /* HomeAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeAlert.swift; sourceTree = "<group>"; };
 		9A65DD012E7D3D0F00E54D31 /* HomeSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeSheet.swift; sourceTree = "<group>"; };
@@ -146,7 +150,7 @@
 		9A65DD992E7DD93700E54D31 /* StreakView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreakView.swift; sourceTree = "<group>"; };
 		9A65DE182E7EF88100E54D31 /* Levels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Levels.swift; sourceTree = "<group>"; };
 		9A65DE1C2E7EFA8500E54D31 /* Programs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Programs.swift; sourceTree = "<group>"; };
-		9A65DE1E2E7EFB5A00E54D31 /* Quizzes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Quizzes.swift; sourceTree = "<group>"; };
+		9A65DE1E2E7EFB5A00E54D31 /* Quiz.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Quiz.swift; sourceTree = "<group>"; };
 		9A65DE202E7EFFA700E54D31 /* LevelService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelService.swift; sourceTree = "<group>"; };
 		9AF0FB2F2E7B2677008D6153 /* AuthRespository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthRespository.swift; sourceTree = "<group>"; };
 		9AF0FB312E7B268F008D6153 /* AuthEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthEntity.swift; sourceTree = "<group>"; };
@@ -443,7 +447,9 @@
 		A6644DCACDE21CB2B8F4A867 /* Model */ = {
 			isa = PBXGroup;
 			children = (
-				9A65DE1E2E7EFB5A00E54D31 /* Quizzes.swift */,
+				9A365A712E7FBE1400EFFE17 /* Roleplay.swift */,
+				9A365A6F2E7FBD9100EFFE17 /* Quizz.swift */,
+				9A65DE1E2E7EFB5A00E54D31 /* Quiz.swift */,
 				9A65DE1C2E7EFA8500E54D31 /* Programs.swift */,
 				9A65DE182E7EF88100E54D31 /* Levels.swift */,
 				3464B5A0006EC54FF6E0872B /* ImageToAnswerPair.swift */,
@@ -670,7 +676,8 @@
 				C5C1F7FF679C8316E265CA67 /* QuizSuccess.swift in Sources */,
 				9AF0FB3D2E7BFF04008D6153 /* NavigationRouter.swift in Sources */,
 				9AF0FBA42E7C05DE008D6153 /* OnboardingViewModel.swift in Sources */,
-				9A65DE1F2E7EFB9200E54D31 /* Quizzes.swift in Sources */,
+				9A65DE1F2E7EFB9200E54D31 /* Quiz.swift in Sources */,
+				9A365A702E7FBD9300EFFE17 /* Quizz.swift in Sources */,
 				9A65DD952E7DD27D00E54D31 /* BadgesView.swift in Sources */,
 				EF72160E5C63F2B9BE375CD2 /* QuizView.swift in Sources */,
 				CA902F2145626C506D531F75 /* RegisterView.swift in Sources */,
@@ -685,6 +692,7 @@
 				BBCECF4D94BCD8B17D194BAC /* SpeakerService.swift in Sources */,
 				297766291BB8FB4F7A09D32A /* SpeechRecognizer.swift in Sources */,
 				9A65DCFD2E7D34AF00E54D31 /* HomeAlert.swift in Sources */,
+				9A365A722E7FBE1800EFFE17 /* Roleplay.swift in Sources */,
 				9A65DD902E7DCAC700E54D31 /* CallWithAiViewModel.swift in Sources */,
 				449FE58C9847F36B4E0120DB /* SpeechRecognizerService.swift in Sources */,
 				F9E6B26260999DEB5469E1CD /* TalkView.swift in Sources */,

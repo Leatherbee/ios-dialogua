@@ -8,7 +8,6 @@ import SwiftUI
 
 struct HomeView: View {
     @StateObject private var viewModel = HomeViewModel()
-    @State private var showSheet = false
     @Environment(\.modelContext) private var modelContext
     let columns = [
         GridItem(.flexible()),
@@ -26,13 +25,17 @@ struct HomeView: View {
                         LazyVGrid(columns: columns1, spacing: 44) {
                             
                             ForEach(viewModel.getOddLevels(), id: \.id) { level in
-                                HomeCardLevel(level: level, status: .completed, actionButton: {})
+                                HomeCardLevel(level: level, status: .completed, actionButton: {viewModel.showSheets(level: level)})
+                                ForEach(level.quizzes, id: \.id) { quizz in
+                                    Text("\(quizz.question)")
+                                    
+                                }
                             }
                             
                         }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                         LazyVGrid(columns: columns1, spacing: 82) {
                             ForEach(viewModel.getEvenLevels(), id: \.id) { level in
-                                HomeCardLevel(level: level, status: .completed, actionButton: {})
+                                HomeCardLevel(level: level, status: .completed, actionButton: {viewModel.showSheets(level: level)})
                             }
                             
                         }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -66,8 +69,8 @@ struct HomeView: View {
                 .cornerRadius(16)
             }
         }
-        .sheet(isPresented: $showSheet) {
-            HomeSheet()
+        .sheet(isPresented: $viewModel.showSheet) {
+            HomeSheet(level: viewModel.selectedLevel!)
                 .presentationDetents([.height(200)])
                 .presentationDragIndicator(.visible)
         }

@@ -21,16 +21,24 @@ class Level {
     var title: String
     var levelDescription: String
     var unit: Int
-//    var program: Programs
+    @Relationship(deleteRule: .cascade) var quizzes: [Quizzes] = []
+    @Relationship(deleteRule: .cascade) var roleplays: [Roleplay] = []
     
-    init(id: UUID ,levelNumber: Int, contentType: ContentType, title: String, levelDescription: String, unit: Int) {
+    init(id: UUID,
+        levelNumber: Int,
+         contentType: ContentType,
+         title: String,
+         levelDescription: String,
+         unit: Int,
+         quizzes: [Quizzes] = [],
+         roleplays: [Roleplay] = []) {
         self.id = id
         self.levelNumber = levelNumber
         self.contentType = contentType
         self.title = title
         self.levelDescription = levelDescription
         self.unit = unit
-//        self.program = program
+        self.quizzes = quizzes
+        self.roleplays = roleplays
     }
 }
-

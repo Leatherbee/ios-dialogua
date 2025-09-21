@@ -27,3 +27,5 @@ class Quizz {
         self.quizType = quizType
     }
 }
+
+

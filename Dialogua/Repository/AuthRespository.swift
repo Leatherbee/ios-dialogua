@@ -11,7 +11,7 @@ import Alamofire
 class AuthRespository {
     func Login(_ LoginRequest: LoginRequest,completion: @escaping (Result<LoginResponse, AFError>) -> Void) {
         APIBuilder()
-            .setPath("api/v1/auth/login")
+            .setPath("auth/login")
             .setMethod(.post)
             .setJSONEncoding()
             .addHeader(key: "Content-Type", value: "application/json")
@@ -22,7 +22,7 @@ class AuthRespository {
     
     func Register(_ RegisterRequest: RegisterRequest, completion: @escaping (Result<RegisterResponse, AFError>) -> Void){
         APIBuilder()
-            .setPath("api/v1/auth/register")
+            .setPath("auth/register")
             .setMethod(.post)
             .setJSONEncoding()
             .addHeader(key: "Content-Type", value: "application/json")
@@ -35,7 +35,7 @@ class AuthRespository {
     
     func LoginWithApple(_ LoginAppleRequest: LoginAppleRequest, completion: @escaping (Result<LoginAppleResponse, AFError>) -> Void) {
         APIBuilder()
-            .setPath("api/v1/auth/login/apple")
+            .setPath("auth/login/apple")
             .setMethod(.post)
             .setJSONEncoding()
             .addHeader(key: "Content-Type", value: "application/json")

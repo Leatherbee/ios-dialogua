@@ -9,6 +9,7 @@ import SwiftUI
 struct ContentView: View {
     @StateObject private var router = NavigationRouter()
     @StateObject private var authManager = AuthManager()
+    @StateObject private var userData = UserData.shared
     @State private var token = TokenConfig()
     @State private var fetchData = FetchData()
     @Environment(\.modelContext) private var modelContext
@@ -22,8 +23,14 @@ struct ContentView: View {
                     SplashView()
                         .transition(.opacity)
                 } else {
-                    mainTabView
-                        .transition(.opacity)
+                    if authManager.isLoggedIn {
+                        mainTabView
+                            .transition(.opacity)
+                    } else {
+                        OnboardingView()
+                            .transition(.opacity)
+                    }
+                   
                 }
             }
             .onAppear{
@@ -47,6 +54,7 @@ struct ContentView: View {
         }
         .environmentObject(router)
         .environmentObject(authManager)
+        .environmentObject(userData)
     }
     private var mainTabView: some View {
         TabView {

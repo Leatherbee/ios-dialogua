@@ -8,6 +8,7 @@
 import SwiftUI
 struct HomeHeader: View {
     @State private var progressFraction: CGFloat = 0.25
+    @ObservedObject private var user = UserData.shared
     var body: some View {
         VStack(spacing: 18){
             HStack{
@@ -17,7 +18,7 @@ struct HomeHeader: View {
                         .multilineTextAlignment(.leading)
                         .foregroundColor(Color(.black))
                         .frame(maxWidth: .infinity, alignment: .leading)
-                    Text("Pramudita Harahap")
+                    Text("\(user.first_name)")
                         .font(.system(size: 15, weight: .semibold))
                         .foregroundColor(Color(.black))
                         .frame(maxWidth: .infinity, alignment: .leading)
