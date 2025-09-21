@@ -41,6 +41,8 @@
 		50A022532E80137A0032B489 /* QuizViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50A022522E8013770032B489 /* QuizViewModel.swift */; };
 		50A022552E8016620032B489 /* MultipleChoiceQuizView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50A022542E80165C0032B489 /* MultipleChoiceQuizView.swift */; };
 		50A022572E80167E0032B489 /* MatchingPairsQuizView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50A022562E80167A0032B489 /* MatchingPairsQuizView.swift */; };
+		50A0225B2E8045020032B489 /* QuizCompleteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50A0225A2E8045020032B489 /* QuizCompleteView.swift */; };
+		50A0225D2E8046FB0032B489 /* QuizProgressComponent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50A0225C2E8046F10032B489 /* QuizProgressComponent.swift */; };
 		51E4A7D12BD3C113FE70BBA2 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3791361CECFD1F18B6381565 /* ProfileView.swift */; };
 		5A811C8FA2871390DDD50E4C /* ProgressBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A388B4A4B70D8DCAC532180 /* ProgressBar.swift */; };
 		5EE67E05AE28B31FBA9B54E6 /* DialoguaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DE7752DDE7A876D8AC5C326 /* DialoguaApp.swift */; };
@@ -158,6 +160,8 @@
 		50A022522E8013770032B489 /* QuizViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizViewModel.swift; sourceTree = "<group>"; };
 		50A022542E80165C0032B489 /* MultipleChoiceQuizView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultipleChoiceQuizView.swift; sourceTree = "<group>"; };
 		50A022562E80167A0032B489 /* MatchingPairsQuizView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MatchingPairsQuizView.swift; sourceTree = "<group>"; };
+		50A0225A2E8045020032B489 /* QuizCompleteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizCompleteView.swift; sourceTree = "<group>"; };
+		50A0225C2E8046F10032B489 /* QuizProgressComponent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizProgressComponent.swift; sourceTree = "<group>"; };
 		5197EEACED9EACFE221C4982 /* Units.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Units.swift; sourceTree = "<group>"; };
 		51D7D5AA62F73CC7D7A4493B /* AuthRespository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthRespository.swift; sourceTree = "<group>"; };
 		5305961FBC6AB799BE55712A /* LevelsEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelsEntity.swift; sourceTree = "<group>"; };
@@ -266,6 +270,7 @@
 		39D8C3E3BC424035D71EB3CF /* View */ = {
 			isa = PBXGroup;
 			children = (
+				50A0225C2E8046F10032B489 /* QuizProgressComponent.swift */,
 				50A022562E80167A0032B489 /* MatchingPairsQuizView.swift */,
 				50A022542E80165C0032B489 /* MultipleChoiceQuizView.swift */,
 				70BBDE340270362B8B5FFF08 /* MatchItemQuiz.swift */,
@@ -274,6 +279,7 @@
 				DBB01673FF88813D5EE0F47C /* QuizView.swift */,
 				7E8E4680822F3B5589630CB1 /* SelectAnswerQuiz.swift */,
 				AA0D60D5A82538AD423F508F /* SelectDialogQuiz.swift */,
+				50A0225A2E8045020032B489 /* QuizCompleteView.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -713,6 +719,7 @@
 				50A022512E8005A40032B489 /* MultipleChoiceViewModel.swift in Sources */,
 				D33A96ADCAA07742743F75A8 /* AudioStreamPlayer.swift in Sources */,
 				0FB0E19308AB3B4A20CE48F2 /* AuthEntity.swift in Sources */,
+				50A0225B2E8045020032B489 /* QuizCompleteView.swift in Sources */,
 				63CBB27A5A0D5A8BC6739EDD /* AuthManager.swift in Sources */,
 				2383EE91559AFCE856CA5F08 /* AuthRespository.swift in Sources */,
 				EE9555166BA8E91005C129B0 /* AuthService.swift in Sources */,
@@ -772,6 +779,7 @@
 				079DB5B282FFE37C0F493AA2 /* RegisterView.swift in Sources */,
 				3C4919A71EC8C7AA304EBE8A /* RegisterViewModel.swift in Sources */,
 				CA7F436FD0F48064066095ED /* Roleplay.swift in Sources */,
+				50A0225D2E8046FB0032B489 /* QuizProgressComponent.swift in Sources */,
 				B351817DC0572CE7FB1DF510 /* SelectAnswer.swift in Sources */,
 				450F3E012520F4176576BCC3 /* SelectAnswerQuiz.swift in Sources */,
 				C1ACB6F3D7778B9233625E0B /* SelectAnswerQuizViewModel.swift in Sources */,
@@ -855,6 +863,8 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Dialogua/Resources/Info.plist;
+				INFOPLIST_KEY_NSAppleMusicUsageDescription = "Please allow";
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -999,6 +1009,8 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Dialogua/Resources/Info.plist;
+				INFOPLIST_KEY_NSAppleMusicUsageDescription = "Please allow";
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

@@ -10,10 +10,9 @@ import SwiftUI
 struct MatchingPairsQuizView: View {
     let quiz: Quizzes
     @ObservedObject var orchestrator: QuizViewModel
-    @State private var leftItems: [MatchingPairs] = [] // Questions (drop zones)
-    @State private var rightItems: [MatchingPairs] = [] // Answers (draggable pills)
-    @State private var matchedPairs: [UUID: UUID] = [:] // leftId: rightId
-    @State private var draggedItem: MatchingPairs?
+    @State private var leftItems: [MatchingPairs] = [] // Questions (form slots)
+    @State private var rightItems: [MatchingPairs] = [] // Available answers (pills)
+    @State private var selectedAnswers: [MatchingPairs?] = [] // Ordered answers in form slots
     @State private var isCompleted: Bool = false
     
     var body: some View {
@@ -25,22 +24,23 @@ struct MatchingPairsQuizView: View {
                 .multilineTextAlignment(.center)
                 .padding(.horizontal)
             
-            // Drag and Drop Area
+            // Form Area with Slots
             VStack(spacing: 20) {
-                // Drop Zones (Questions/Labels)
+                // Form Slots (Top Area)
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("Pasangkan dengan jawaban yang tepat:")
+                    Text("Urutan jawaban:")
                         .font(.caption)
                         .foregroundColor(.secondary)
                         .padding(.horizontal)
                     
                     LazyVStack(spacing: 12) {
-                        ForEach(leftItems, id: \.id) { item in
-                            DropZone(
-                                item: item,
-                                matchedRightItem: getMatchedRightItem(for: item.id),
-                                onDrop: { droppedItem in
-                                    handleDrop(droppedItem: droppedItem, targetItem: item)
+                        ForEach(Array(leftItems.enumerated()), id: \.element.id) { index, item in
+                            FormSlot(
+                                question: item,
+                                selectedAnswer: selectedAnswers[safe: index] ?? nil,
+                                slotNumber: index + 1,
+                                onTap: {
+                                    removeAnswerFromSlot(at: index)
                                 }
                             )
                         }
@@ -48,9 +48,9 @@ struct MatchingPairsQuizView: View {
                     .padding(.horizontal)
                 }
                 
-                // Draggable Pills (Answers)
+                // Available Pills (Bottom Area)
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("Drag jawaban dari sini:")
+                    Text("Pilih jawaban:")
                         .font(.caption)
                         .foregroundColor(.secondary)
                         .padding(.horizontal)
@@ -59,11 +59,12 @@ struct MatchingPairsQuizView: View {
                         GridItem(.flexible()),
                         GridItem(.flexible())
                     ], spacing: 12) {
-                        ForEach(rightItems, id: \.id) { item in
-                            DraggablePill(
+                        ForEach(availablePills, id: \.id) { item in
+                            TappablePill(
                                 item: item,
-                                isMatched: matchedPairs.values.contains(item.id),
-                                draggedItem: $draggedItem
+                                onTap: {
+                                    selectAnswer(item)
+                                }
                             )
                         }
                     }
@@ -77,13 +78,13 @@ struct MatchingPairsQuizView: View {
             Button(action: checkAnswers) {
                 Text("Submit Answer")
                     .font(.system(size: 17, weight: .semibold))
-                    .foregroundColor(isAllMatched ? .white : .black)
+                    .foregroundColor(isAllSlotsFilled ? .white : .black)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 18)
-                    .background(isAllMatched ? Color.primary500 : Color.grey100)
+                    .background(isAllSlotsFilled ? Color.primary500 : Color.grey100)
                     .cornerRadius(16)
             }
-            .disabled(!isAllMatched)
+            .disabled(!isAllSlotsFilled)
             .padding(.horizontal)
             .padding(.bottom, 34)
         }
@@ -92,50 +93,59 @@ struct MatchingPairsQuizView: View {
         }
     }
     
-    private var isAllMatched: Bool {
-        return matchedPairs.count == leftItems.count
+    // MARK: - Computed Properties
+    
+    private var isAllSlotsFilled: Bool {
+        return selectedAnswers.count == leftItems.count &&
+               selectedAnswers.allSatisfy { $0 != nil }
     }
+    
+    private var availablePills: [MatchingPairs] {
+        return rightItems.filter { pill in
+            !selectedAnswers.compactMap { $0 }.contains { $0.id == pill.id }
+        }
+    }
+    
+    // MARK: - Setup and Logic
     
     private func setupQuiz() {
         leftItems = quiz.matchingPairs // Questions (tidak di-shuffle)
         rightItems = quiz.matchingPairs.shuffled() // Answers (di-shuffle)
-        matchedPairs.removeAll()
+        selectedAnswers = Array(repeating: nil, count: leftItems.count)
         isCompleted = false
     }
     
-    private func getMatchedRightItem(for leftId: UUID) -> MatchingPairs? {
-        guard let rightId = matchedPairs[leftId] else {
-            return nil
+    private func selectAnswer(_ answer: MatchingPairs) {
+        // Cari slot kosong pertama atau slot yang sebelumnya diisi oleh pill yang sama
+        if let existingIndex = selectedAnswers.firstIndex(where: { $0?.id == answer.id }) {
+            // Jika pill ini sudah ada di slot, hapus dari slot tersebut
+            selectedAnswers[existingIndex] = nil
+        } else {
+            // Cari slot kosong pertama
+            if let emptyIndex = selectedAnswers.firstIndex(where: { $0 == nil }) {
+                selectedAnswers[emptyIndex] = answer
+            }
         }
-        return rightItems.first { $0.id == rightId }
     }
     
-    private func handleDrop(droppedItem: MatchingPairs, targetItem: MatchingPairs) {
-        // Remove any existing match for this right item (answer)
-        if let existingLeftId = matchedPairs.first(where: { $0.value == droppedItem.id })?.key {
-            matchedPairs.removeValue(forKey: existingLeftId)
-        }
-        
-        // Remove any existing match for this left item (question)
-        matchedPairs.removeValue(forKey: targetItem.id)
-        
-        // Create new match: question -> answer
-        matchedPairs[targetItem.id] = droppedItem.id
-        
-        // Reset dragged item
-        draggedItem = nil
+    private func removeAnswerFromSlot(at index: Int) {
+        guard index < selectedAnswers.count else { return }
+        selectedAnswers[index] = nil
     }
     
     private func checkAnswers() {
-        guard isAllMatched else { return }
+        guard isAllSlotsFilled else { return }
         
         var correctCount = 0
         let totalCount = leftItems.count
         
-        for (leftId, rightId) in matchedPairs {
-            if let leftItem = leftItems.first(where: { $0.id == leftId }),
-               let rightItem = rightItems.first(where: { $0.id == rightId }),
-               leftItem.id == rightItem.id { // Same pair
+        for (index, selectedAnswer) in selectedAnswers.enumerated() {
+            guard let answer = selectedAnswer,
+                  index < leftItems.count else { continue }
+            
+            let question = leftItems[index]
+            // Check if the selected answer matches the question (same pair)
+            if question.id == answer.id {
                 correctCount += 1
             }
         }
@@ -145,64 +155,24 @@ struct MatchingPairsQuizView: View {
     }
 }
 
-// MARK: - Draggable Pill Component (Answers)
-struct DraggablePill: View {
-    let item: MatchingPairs
-    let isMatched: Bool
-    @Binding var draggedItem: MatchingPairs?
-    
-    var body: some View {
-        Text(item.rightText) // Menampilkan jawaban
-            .font(.body)
-            .fontWeight(.medium)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
-            .background(
-                RoundedRectangle(cornerRadius: 20)
-                    .fill(isMatched ? Color.green.opacity(0.2) : Color.blue.opacity(0.1))
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 20)
-                    .stroke(isMatched ? Color.green : Color.blue, lineWidth: 1.5)
-            )
-            .foregroundColor(isMatched ? .green : .blue)
-            .opacity(isMatched ? 0.6 : 1.0)
-            .scaleEffect(draggedItem?.id == item.id ? 1.1 : 1.0)
-            .animation(.spring(response: 0.3), value: draggedItem?.id == item.id)
-            .draggable(MatchingPairDragItem(leftId: item.id)) {
-                // Drag preview
-                Text(item.rightText)
-                    .font(.body)
-                    .fontWeight(.medium)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 12)
-                    .background(
-                        RoundedRectangle(cornerRadius: 20)
-                            .fill(Color.blue.opacity(0.3))
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 20)
-                            .stroke(Color.blue, lineWidth: 1.5)
-                    )
-                    .foregroundColor(.blue)
-                    .opacity(0.8)
-            }
-            .disabled(isMatched)
-    }
-}
-
-// MARK: - Drop Zone Component (Questions)
-struct DropZone: View {
-    let item: MatchingPairs
-    let matchedRightItem: MatchingPairs?
-    let onDrop: (MatchingPairs) -> Void
-    
-    @State private var isTargeted = false
+// MARK: - Form Slot Component
+struct FormSlot: View {
+    let question: MatchingPairs
+    let selectedAnswer: MatchingPairs?
+    let slotNumber: Int
+    let onTap: () -> Void
     
     var body: some View {
         HStack {
-            // Question/Label
-            Text(item.leftText) // Menampilkan pertanyaan
+            // Slot Number
+            Text("\(slotNumber).")
+                .font(.body)
+                .fontWeight(.medium)
+                .foregroundColor(.primary)
+                .frame(width: 20, alignment: .leading)
+            
+            // Question
+            Text(question.leftText)
                 .font(.body)
                 .fontWeight(.medium)
                 .foregroundColor(.primary)
@@ -215,32 +185,35 @@ struct DropZone: View {
             
             Spacer()
             
-            // Drop area or matched pill
-            if let matchedItem = matchedRightItem {
-                // Show matched answer pill
-                Text(matchedItem.rightText)
-                    .font(.body)
-                    .fontWeight(.medium)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 10)
-                    .background(
-                        RoundedRectangle(cornerRadius: 20)
-                            .fill(Color.green.opacity(0.2))
-                            .stroke(Color.green, lineWidth: 1.5)
-                    )
-                    .foregroundColor(.green)
+            // Answer slot or selected pill
+            if let answer = selectedAnswer {
+                // Show selected answer pill (tappable to remove)
+                Button(action: onTap) {
+                    Text(answer.rightText)
+                        .font(.body)
+                        .fontWeight(.medium)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 10)
+                        .background(
+                            RoundedRectangle(cornerRadius: 20)
+                                .fill(Color.blue.opacity(0.2))
+                                .stroke(Color.blue, lineWidth: 1.5)
+                        )
+                        .foregroundColor(.blue)
+                }
+                .buttonStyle(PlainButtonStyle())
             } else {
-                // Drop zone
+                // Empty slot
                 RoundedRectangle(cornerRadius: 20)
-                    .fill(isTargeted ? Color.blue.opacity(0.2) : Color.gray.opacity(0.1))
+                    .fill(Color.gray.opacity(0.1))
                     .frame(width: 120, height: 44)
                     .overlay(
                         RoundedRectangle(cornerRadius: 20)
                             .stroke(style: StrokeStyle(lineWidth: 1.5, dash: [5]))
-                            .foregroundColor(isTargeted ? Color.blue : Color.gray.opacity(0.3))
+                            .foregroundColor(Color.gray.opacity(0.3))
                     )
                     .overlay(
-                        Text("Drop here")
+                        Text("Slot \(slotNumber)")
                             .font(.caption)
                             .foregroundColor(.secondary)
                     )
@@ -256,38 +229,40 @@ struct DropZone: View {
             RoundedRectangle(cornerRadius: 12)
                 .stroke(Color.gray.opacity(0.2), lineWidth: 1)
         )
-        .dropDestination(for: MatchingPairDragItem.self) { droppedItems, location in
-            guard let dropped = droppedItems.first else { return false }
-            // Attempt to find corresponding right item by dropped.leftId
-            // We know `item` is a left item; need to find right item with dropped.leftId
-            if let matchedRight = matchedRightItem, matchedRight.id == dropped.leftId {
-                onDrop(matchedRight)
-                return true
-            }
-            // If dropped id matches any of the rightItems, call onDrop with that MatchingPairs
-            // Since `rightItems` is not accessible here, fallback to item if ids match (unlikely)
-            // Alternative: create a proxy MatchingPairs with dropped.leftId and empty strings, just for id usage in onDrop
-            if dropped.leftId == item.id {
-                onDrop(item)
-                return true
-            }
-            // Cannot resolve dropped item to a MatchingPairs here; best effort fallback
-            // Create a temporary MatchingPairs with dropped.leftId and empty texts (only id matters in handleDrop)
-            let proxy = MatchingPairs(id: dropped.leftId, leftText: "", rightText: "")
-            onDrop(proxy)
-            return true
-        } isTargeted: { targeted in
-            isTargeted = targeted
+    }
+}
+
+// MARK: - Tappable Pill Component
+struct TappablePill: View {
+    let item: MatchingPairs
+    let onTap: () -> Void
+    
+    var body: some View {
+        Button(action: onTap) {
+            Text(item.rightText)
+                .font(.body)
+                .fontWeight(.medium)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
+                .background(
+                    RoundedRectangle(cornerRadius: 20)
+                        .fill(Color.green.opacity(0.1))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 20)
+                        .stroke(Color.green, lineWidth: 1.5)
+                )
+                .foregroundColor(.green)
         }
+        .buttonStyle(PlainButtonStyle())
+        .scaleEffect(1.0)
+        .animation(.spring(response: 0.2), value: item.id)
     }
 }
 
-// MARK: - Lightweight drag item (Sendable & Codable)
-struct MatchingPairDragItem: Codable, Transferable, Sendable, Hashable {
-    let leftId: UUID
-
-    static var transferRepresentation: some TransferRepresentation {
-        CodableRepresentation(contentType: .data)
+// MARK: - Array Extension for Safe Access
+extension Array {
+    subscript(safe index: Int) -> Element? {
+        return indices.contains(index) ? self[index] : nil
     }
 }
-

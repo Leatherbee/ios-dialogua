@@ -7,6 +7,7 @@
 
 import SwiftUI
 import AVKit
+import AVFoundation
 
 struct MultipleChoiceQuizView: View {
     let quiz: Quizzes
@@ -71,6 +72,7 @@ struct MultipleChoiceQuizView: View {
         .background(Color.background)
         .onAppear {
             resetState()
+            configureAudioSession()
         }
         .onChange(of: quiz.id) { _, _ in
             // Reset state ketika quiz berubah
@@ -211,5 +213,15 @@ struct OptionButton: View {
             return Color.black
         }
         return .primary
+    }
+}
+
+func configureAudioSession() {
+    do {
+        try AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback, options: [.duckOthers])
+        try AVAudioSession.sharedInstance().setActive(true)
+        print("Audio session configured successfully")
+    } catch {
+        print("Failed to configure audio session: \(error.localizedDescription)")
     }
 }

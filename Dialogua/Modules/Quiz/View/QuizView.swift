@@ -63,6 +63,7 @@ struct UniversalQuizView: View {
                     orchestrator.proceedToNext()
                 }
             )
+            .interactiveDismissDisabled()
             .presentationBackground(
                 orchestrator.feedbackType == .incorrect ?
                 Color.wrong400 : Color.correct500
