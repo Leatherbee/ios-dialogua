@@ -28,10 +28,27 @@ struct HomeView: View {
                                 HomeCardLevel(level: level, status: .completed, actionButton: {viewModel.showSheets(level: level)})
                                 ForEach(level.quizzes, id: \.id) { quizz in
                                     Text("\(quizz.question)")
-                                    ForEach(quizz.options, id: \.id) {option in
-                                        Text("\(option.optionText)")
-                                        
+                                    if quizz.quizType == "multipleChoice" {
+                                        ForEach(quizz.options, id: \.id) {option in
+                                            Text("\(option.optionText)")
+                                            
+                                        }
+                                        ForEach(quizz.media, id: \.id) {med in
+                                            Text("\(med.url)")
+                                            
+                                        }
                                     }
+                                    if quizz.quizType == "matching_item" {
+                                        ForEach(quizz.matchingPairs, id: \.id) {matchingPair in
+                                            Text("\(matchingPair.leftText)")
+                                            
+                                        }
+                                        ForEach(quizz.media, id: \.id) {med in
+                                            Text("\(med.url)")
+                                            
+                                        }
+                                    }
+                                    
                                     
                                 }
                             }
@@ -40,6 +57,14 @@ struct HomeView: View {
                         LazyVGrid(columns: columns1, spacing: 82) {
                             ForEach(viewModel.getEvenLevels(), id: \.id) { level in
                                 HomeCardLevel(level: level, status: .completed, actionButton: {viewModel.showSheets(level: level)})
+                                ForEach(level.roleplays, id: \.id) { roleplay in
+                                    Text("\(roleplay.scenario)")
+                                    ForEach(roleplay.turns, id: \.id) {turn in
+                                        Text("\(turn.message)")
+                                    }
+                                    
+                                    
+                                }
                             }
                             
                         }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)

@@ -31,12 +31,40 @@ class FetchData {
                                     self.contentRepository.getQuizzes(levelData.id) { quizResult in
                                         switch quizResult {
                                         case .success(let quizResponse):
-                                            quizzes = quizResponse.map { quizData in                                                let options = (quizData.options).map { opt in
+                                            quizzes = quizResponse.map { quizData in
+                                                // Map options
+                                                let options = (quizData.options).map { opt in
                                                     Options(
                                                         id: UUID(),
                                                         optionText: opt.optionText,
                                                         isCorrect: opt.isCorrect,
                                                         media: opt.media?.url
+                                                    )
+                                                }
+                                                // Map media
+                                                let medias: [Medias] = (quizData.media ?? []).map { media in
+                                                    Medias(
+                                                        id: UUID(),
+                                                        mediaType: media.mediaType.rawValue,
+                                                        url: media.url
+                                                    )
+                                                }
+                                                // Map matching pairs including optional media on each side
+                                                let pairs: [MatchingPairs] = (quizData.matchingPairs).map { pair in
+                                                    var left: [Medias] = []
+                                                    var right: [Medias] = []
+                                                    if let l = pair.leftMedia {
+                                                        left = [Medias(id: UUID(), mediaType: l.mediaType.rawValue, url: l.url)]
+                                                    }
+                                                    if let r = pair.rightMedia {
+                                                        right = [Medias(id: UUID(), mediaType: r.mediaType.rawValue, url: r.url)]
+                                                    }
+                                                    return MatchingPairs(
+                                                        id: UUID(),
+                                                        leftText: pair.leftText,
+                                                        rightText: pair.rightText,
+                                                        leftMedia: left,
+                                                        rightMedia: right
                                                     )
                                                 }
                                                 return Quizzes(
@@ -46,7 +74,9 @@ class FetchData {
                                                     explanation: quizData.explanation ?? "",
                                                     objective: quizData.objective,
                                                     quizType: quizData.quizType.rawValue,
-                                                    options: options
+                                                    options: options,
+                                                    media: medias,
+                                                    matchingPairs: pairs
                                                 )
                                             }
                                         case .failure(let error):
@@ -61,15 +91,17 @@ class FetchData {
                                         switch roleplayResult {
                                         case .success(let roleplayResponse):
                                             roleplays = roleplayResponse.map { rpData in
-                                                let turns = rpData.turns.map { turnData in
-                                                    Turn(
-                                                        id: turnData.id,
-                                                        turnOrder: turnData.turnOrder,
-                                                        speaker: turnData.speaker.rawValue,
-                                                        message: turnData.message,
-                                                        videoUrl: turnData.videoUrl
-                                                    )
-                                                }
+                                                let turns = rpData.turns
+                                                    .sorted(by: { $0.turnOrder < $1.turnOrder })
+                                                    .map { turnData in
+                                                        Turn(
+                                                            id: turnData.id,
+                                                            turnOrder: turnData.turnOrder,
+                                                            speaker: turnData.speaker.rawValue,
+                                                            message: turnData.message,
+                                                            videoUrl: turnData.videoUrl
+                                                        )
+                                                    }
                                                 let rp = Roleplay(id: rpData.id, scenario: rpData.scenario, turns: turns)
                                                 return rp
                                             }

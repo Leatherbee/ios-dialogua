@@ -8,8 +8,14 @@ import Foundation
 import SwiftData
 
 @Model
-class Media {
+class Medias {
     @Attribute(.unique) var id: UUID = UUID()
     var mediaType: String
+    var url: String
     
+    init(id: UUID, mediaType: String, url: String) {
+        self.id = id
+        self.mediaType = mediaType
+        self.url = url
+    }
 }

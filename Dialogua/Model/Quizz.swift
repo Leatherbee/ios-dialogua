@@ -16,7 +16,9 @@ class Quizzes {
     var objective: String
     var quizType: String
     @Relationship(deleteRule: .cascade) var options: [Options] = []
-    init(id: UUID, title: String, question: String, explanation: String, objective: String, quizType: String, options: [Options] = []) {
+    @Relationship(deleteRule: .cascade) var matchingPairs: [MatchingPairs] = []
+    @Relationship(deleteRule: .cascade) var media: [Medias] = []
+    init(id: UUID, title: String, question: String, explanation: String, objective: String, quizType: String, options: [Options] = [], media: [Medias] = [], matchingPairs: [MatchingPairs] = []) {
         self.id = id
         self.title = title
         self.question = question
@@ -24,6 +26,8 @@ class Quizzes {
         self.objective = objective
         self.quizType = quizType
         self.options = options
+        self.media = media
+        self.matchingPairs = matchingPairs
     }
 }
 
