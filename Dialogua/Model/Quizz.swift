@@ -15,13 +15,29 @@ class Quizzes {
     var explanation: String
     var objective: String
     var quizType: String
-    
-    init(id: UUID, title: String, question: String, explanation: String, objective: String, quizType: String) {
+    @Relationship(deleteRule: .cascade) var options: [Options] = []
+    init(id: UUID, title: String, question: String, explanation: String, objective: String, quizType: String, options: [Options] = []) {
         self.id = id
         self.title = title
         self.question = question
         self.explanation = explanation
         self.objective = objective
         self.quizType = quizType
+        self.options = options
+    }
+}
+
+@Model
+class Options {
+    @Attribute(.unique) var id: UUID = UUID()
+    var optionText: String
+    var isCorrect: Bool
+    var media: String?
+    
+    init(id: UUID, optionText: String, isCorrect: Bool, media: String? = nil) {
+        self.id = id
+        self.optionText = optionText
+        self.isCorrect = isCorrect
+        self.media = media
     }
 }

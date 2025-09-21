@@ -40,16 +40,16 @@ struct HomeCardLevel: View {
         VStack(spacing: 8){
             HStack {
                 VStack {
-                    if level.contentType == .quiz && status == .onProgress {
+                    if level.contentType == "quiz" && status == .onProgress {
                         Image("icon-do-1")
                     }
-                    else if level.contentType == .quiz && status == .completed {
+                    else if level.contentType == "quiz" && status == .completed {
                         Image("icon-done-1")
                     }
-                    else if level.contentType == .roleplay && status == .onProgress {
+                    else if level.contentType == "roleplay" && status == .onProgress {
                         Image("icon-roleplay-do")
                     }
-                    else if level.contentType == .roleplay && status == .completed {
+                    else if level.contentType == "roleplay" && status == .completed {
                         Image("icon-roleplay-done")
                     }
                     else {
@@ -95,7 +95,7 @@ struct HomeCardLevel: View {
                     .font(.system(size: 17, weight: .semibold))
                     .foregroundColor(.black)
                 (
-                    Text("\(level.contentType.rawValue) ")
+                    Text("\(level.contentType) ")
                         .font(.system(size: 12, weight: .bold))
                         .foregroundColor(.grey300) +
                     Text("- \(level.title)")

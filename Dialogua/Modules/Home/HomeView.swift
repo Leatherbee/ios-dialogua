@@ -28,6 +28,10 @@ struct HomeView: View {
                                 HomeCardLevel(level: level, status: .completed, actionButton: {viewModel.showSheets(level: level)})
                                 ForEach(level.quizzes, id: \.id) { quizz in
                                     Text("\(quizz.question)")
+                                    ForEach(quizz.options, id: \.id) {option in
+                                        Text("\(option.optionText)")
+                                        
+                                    }
                                     
                                 }
                             }
