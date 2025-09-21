@@ -63,7 +63,6 @@ struct GetQuiz: Decodable, Identifiable {
         self.objective = try container.decode(String.self, forKey: .objective)
         self.quizType = try container.decode(QuizType.self, forKey: .quizType)
         
-        // AMAN jika field hilang di JSON
         self.options = try container.decodeIfPresent([Option].self, forKey: .options) ?? []
         self.matchingPairs = try container.decodeIfPresent([MatchingPair].self, forKey: .matchingPairs) ?? []
         self.media = try container.decodeIfPresent([Media].self, forKey: .media) ?? []

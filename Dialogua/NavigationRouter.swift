@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 enum Route: Hashable, Identifiable {
     var id: String { String(describing: self) }
@@ -17,6 +18,7 @@ enum Route: Hashable, Identifiable {
     case comingSoon
     case badge
     case streak
+    case quiz(levelId: UUID)
 }
 
 class NavigationRouter: ObservableObject {
@@ -50,7 +52,7 @@ class NavigationRouter: ObservableObject {
     }
     
     @ViewBuilder
-    func view(for route: Route) -> some View {
+    func view(for route: Route, context: ModelContext? = nil) -> some View {
         switch route {
         case .login:
             LoginView()
@@ -68,6 +70,17 @@ class NavigationRouter: ObservableObject {
             BadgesView()
         case .streak:
             StreakView()
+        case .quiz(let levelId):
+            QuizViewWrapper(levelId: levelId)
         }
+    }
+}
+
+struct QuizViewWrapper: View {
+    let levelId: UUID
+    @Environment(\.modelContext) private var modelContext
+    
+    var body: some View {
+        UniversalQuizView(levelId: levelId, context: modelContext)
     }
 }

@@ -9,6 +9,8 @@ import SwiftUI
 struct HomeView: View {
     @StateObject private var viewModel = HomeViewModel()
     @Environment(\.modelContext) private var modelContext
+    @EnvironmentObject var router: NavigationRouter
+    
     let columns = [
         GridItem(.flexible()),
         GridItem(.flexible())
@@ -23,48 +25,14 @@ struct HomeView: View {
                 ScrollView {
                     LazyVGrid(columns: columns, alignment: .leading, spacing: 16){
                         LazyVGrid(columns: columns1, spacing: 44) {
-                            
                             ForEach(viewModel.getOddLevels(), id: \.id) { level in
                                 HomeCardLevel(level: level, status: .completed, actionButton: {viewModel.showSheets(level: level)})
-                                ForEach(level.quizzes, id: \.id) { quizz in
-                                    Text("\(quizz.question)")
-                                    if quizz.quizType == "multipleChoice" {
-                                        ForEach(quizz.options, id: \.id) {option in
-                                            Text("\(option.optionText)")
-                                            
-                                        }
-                                        ForEach(quizz.media, id: \.id) {med in
-                                            Text("\(med.url)")
-                                            
-                                        }
-                                    }
-                                    if quizz.quizType == "matching_item" {
-                                        ForEach(quizz.matchingPairs, id: \.id) {matchingPair in
-                                            Text("\(matchingPair.leftText)")
-                                            
-                                        }
-                                        ForEach(quizz.media, id: \.id) {med in
-                                            Text("\(med.url)")
-                                            
-                                        }
-                                    }
-                                    
-                                    
-                                }
                             }
                             
                         }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                         LazyVGrid(columns: columns1, spacing: 82) {
                             ForEach(viewModel.getEvenLevels(), id: \.id) { level in
                                 HomeCardLevel(level: level, status: .completed, actionButton: {viewModel.showSheets(level: level)})
-                                ForEach(level.roleplays, id: \.id) { roleplay in
-                                    Text("\(roleplay.scenario)")
-                                    ForEach(roleplay.turns, id: \.id) {turn in
-                                        Text("\(turn.message)")
-                                    }
-                                    
-                                    
-                                }
                             }
                             
                         }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -102,6 +70,7 @@ struct HomeView: View {
             HomeSheet(level: viewModel.selectedLevel!)
                 .presentationDetents([.height(200)])
                 .presentationDragIndicator(.visible)
+                .environmentObject(router)
         }
         
     }
