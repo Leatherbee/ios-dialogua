@@ -90,15 +90,15 @@ struct HomeCardLevel: View {
                 }
             }.frame(maxWidth: .infinity, alignment: .top)
             VStack(spacing: 0) {
-                Text("Level 1")
+                Text("Level \(level.levelNumber)")
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .font(.system(size: 17, weight: .semibold))
                     .foregroundColor(.black)
                 (
-                    Text("Quiz ")
+                    Text("\(level.contentType.rawValue) ")
                         .font(.system(size: 12, weight: .bold))
                         .foregroundColor(.grey300) +
-                    Text("- Lorem ipsum dolor sit amet ")
+                    Text("- \(level.title)")
                         .font(.system(size: 12))
                         .foregroundColor(.grey300)
                 ).frame(maxWidth: .infinity, alignment: .leading)

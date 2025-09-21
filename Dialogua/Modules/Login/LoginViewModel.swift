@@ -33,6 +33,9 @@ class LoginViewModel: ObservableObject {
                 case .success(let response):
                     self.authToken = response.access_token
                     authManager.login(with: authToken!)
+                    UserData.shared.email = response.user.email
+                    UserData.shared.first_name = response.user.first_name
+                    UserData.shared.last_name = response.user.last_name
                     print("✅ Register sukses, token: \(response.access_token ?? "No token")")
                     
                 case .failure(let error):

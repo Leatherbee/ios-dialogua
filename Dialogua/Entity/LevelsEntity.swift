@@ -13,6 +13,8 @@ struct GetLevelsResponse: Decodable, Identifiable {
     var title: String
     var description: String
     var unitNumber: Int
+    var quizzes: [GetQuizzes]?
+    var roleplays: [GetRoleplay]?
     
     enum CodingKeys: String, CodingKey {
         case id
@@ -21,6 +23,8 @@ struct GetLevelsResponse: Decodable, Identifiable {
         case title
         case description
         case unitNumber
+        case quizzes
+        case roleplays
     }
 
     init(from decoder: Decoder) throws {
@@ -31,6 +35,23 @@ struct GetLevelsResponse: Decodable, Identifiable {
         self.title = try container.decode(String.self, forKey: .title)
         self.description = try container.decode(String.self, forKey: .description) 
         self.unitNumber = try container.decode(Int.self, forKey: .unitNumber)
+        self.quizzes = try? container.decode([GetQuizzes].self, forKey: .quizzes)
+        self.roleplays = try? container.decode([GetRoleplay].self, forKey: .roleplays)
     }
 }
 
+
+
+struct GetQuizzes: Decodable {
+    let id: UUID
+    var title: String
+    var question: String
+    var explanation: String?
+    var quizType: String
+    var objective: String
+}
+
+struct GetRoleplay: Decodable {
+    let id: UUID
+    var scenario: String
+}

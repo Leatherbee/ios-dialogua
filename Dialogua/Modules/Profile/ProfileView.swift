@@ -10,6 +10,7 @@ import SwiftUI
 struct ProfileView: View {
     @StateObject private var vm = ProfileViewModel()
     @EnvironmentObject private var router: NavigationRouter
+    @StateObject private var userData = UserData.shared
     var body: some View {
         ScrollView{
             VStack(spacing: 16){
@@ -18,7 +19,7 @@ struct ProfileView: View {
                         .frame(maxWidth: 73, maxHeight: 73)
                         .foregroundColor(Color.grey100)
                 }
-                Text("Pramudita Harahap")
+                Text("\(userData.first_name) \(userData.last_name)")
                     .multilineTextAlignment(.center)
                     .font(.title2)
                     .fontWeight(.medium)

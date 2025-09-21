@@ -14,6 +14,7 @@ struct LoginRequest {
 
 struct LoginResponse: Decodable {
     var access_token: String?
+    var user: UserEntity
 }
 
 struct LoginAppleRequest {
@@ -33,6 +34,7 @@ struct RegisterRequest {
 
 struct RegisterResponse: Decodable{
     var access_token: String?
+    var user: UserEntity
 }
 
 struct RegisterAppleRequest {
@@ -43,6 +45,12 @@ struct RegisterAppleResponse {
     var access_token: String?
 }
 
+struct UserEntity: Decodable {
+    var id: String
+    var email: String
+    var first_name: String
+    var last_name: String
+}
 
 //struct GetLevelsResponse: Codable, Identifiable {
 //    let id: String
