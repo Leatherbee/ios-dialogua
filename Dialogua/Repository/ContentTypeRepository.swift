@@ -8,13 +8,20 @@
 import Foundation
 import Alamofire
 
-class QuizzesRepository {
-    func getQuizzes(_ id: Int, completion: @escaping (Result<GetLevelsResponse, AFError>) -> Void) {
+class ContentTypeRepository {
+    func getQuizzes(_ id: UUID, completion: @escaping (Result<[GetQuiz], AFError>) -> Void) {
         APIBuilder()
-            .setPath("levels/\(id)")
+            .setPath("levels/\(id)/quizzes")
             .setMethod(.get)
-            .execute(GetLevelsResponse.self, completion: completion)
+            .execute([GetQuiz].self, completion: completion)
     }
+    func getRoleplays(_ id: UUID, completion: @escaping (Result<[GetRoleplay], AFError>) -> Void) {
+        APIBuilder()
+            .setPath("levels/\(id)/roleplays")
+            .setMethod(.get)
+            .execute([GetRoleplay].self, completion: completion)
+    }
+
 }
 
 

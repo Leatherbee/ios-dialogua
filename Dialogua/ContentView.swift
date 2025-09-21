@@ -16,6 +16,9 @@ struct ContentView: View {
     @State private var showSplash = true
     
     @AppStorage("hasFetchedData") private var hasFetchedData: Bool = false
+//    init(){
+//        token.deleteToken()
+//    }
     var body: some View {
         NavigationStack(path: $router.path) {
             ZStack {

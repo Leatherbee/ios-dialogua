@@ -11,9 +11,26 @@ import Foundation
 class Roleplay {
     @Attribute(.unique) var id: UUID = UUID()
     var scenario: String
-    
-    init(id: UUID, scenario: String) {
+    @Relationship(deleteRule: .cascade) var turns: [Turn] = []
+    init(id: UUID, scenario: String, turns: [Turn] = []) {
         self.id = id
         self.scenario = scenario
+        self.turns = turns
+    }
+}
+
+@Model
+class Turn {
+    @Attribute(.unique) var id: Int
+    var turnOrder: Int
+    var speaker: String
+    var message: String
+    var videoUrl: String?
+    init(id: Int, turnOrder: Int, speaker: String, message: String, videoUrl: String? = nil) {
+        self.id = id
+        self.turnOrder = turnOrder
+        self.speaker = speaker
+        self.message = message
+        self.videoUrl = videoUrl
     }
 }

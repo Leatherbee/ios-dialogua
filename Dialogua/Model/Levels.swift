@@ -17,7 +17,7 @@ enum ContentType: String, Codable, Hashable {
 class Level {
     @Attribute(.unique) var id: UUID = UUID()
     var levelNumber: Int
-    var contentType: ContentType
+    var contentType: String
     var title: String
     var levelDescription: String
     var unit: Int
@@ -26,7 +26,7 @@ class Level {
     
     init(id: UUID,
         levelNumber: Int,
-         contentType: ContentType,
+         contentType: String,
          title: String,
          levelDescription: String,
          unit: Int,
