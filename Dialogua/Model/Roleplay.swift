@@ -12,10 +12,12 @@ class Roleplay {
     @Attribute(.unique) var id: UUID = UUID()
     var scenario: String
     @Relationship(deleteRule: .cascade) var turns: [Turn] = []
-    init(id: UUID, scenario: String, turns: [Turn] = []) {
+    @Relationship(deleteRule: .cascade) var media: [Medias] = []
+    init(id: UUID, scenario: String, turns: [Turn] = [], media: [Medias] = []) {
         self.id = id
         self.scenario = scenario
         self.turns = turns
+        self.media = media
     }
 }
 
