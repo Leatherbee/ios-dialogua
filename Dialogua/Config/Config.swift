@@ -33,7 +33,7 @@ struct EnvironmentKey<T> {
 }
 
 struct AppConfig {
-    @EnvironmentKey("API_URL", URL(string: "http://localhost:7575")!)
+    @EnvironmentKey("API_URL", URL(string: "https://dialogua.sites")!)
     var apiURL: URL
     
     @EnvironmentKey("API_KEY", "defaultAPIKey")
