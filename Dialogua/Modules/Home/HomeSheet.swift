@@ -34,33 +34,37 @@ struct HomeSheet: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             
             Button {
-                dismiss()
-                
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                // Gunakan level yang sudah dipass sebagai parameter
+                if level.contentType.lowercased() == "roleplay" {
+                    if let roleplay = level.roleplays.first {
+                        router.navigate(to: .roleplay(roleplayId: roleplay.id))
+                    }
+                } else {
                     router.navigate(to: .quiz(levelId: level.id))
                 }
-            } label: {
-                Text("Start Exercise")
-                    .font(.system(size: 17, weight: .semibold))
-                    .foregroundColor(Color.white)
+                dismiss()
+                } label: {
+                    Text("Start Exercise")
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundColor(Color.white)
+                }
+                .padding(.vertical, 18)
+                .frame(maxWidth: .infinity)
+                .background(Color.primary500)
+                .cornerRadius(16)
             }
-            .padding(.vertical, 18)
-            .frame(maxWidth: .infinity)
-            .background(Color.primary500)
-            .cornerRadius(16)
+            .padding()
         }
-        .padding()
     }
-}
-
-//#Preview {
-//    HomeSheet(level: Level(
-//        id: UUID(),
-//        levelNumber: 1,
-//        levelDescription: "Belajar dasar-dasar percakapan",
-//        levelName: "Basic Conversation",
-//        quizzes: [],
-//        units: []
-//    ))
-//    .environmentObject(NavigationRouter())
-//}
+    
+    //#Preview {
+    //    HomeSheet(level: Level(
+    //        id: UUID(),
+    //        levelNumber: 1,
+    //        levelDescription: "Belajar dasar-dasar percakapan",
+    //        levelName: "Basic Conversation",
+    //        quizzes: [],
+    //        units: []
+    //    ))
+    //    .environmentObject(NavigationRouter())
+    //}

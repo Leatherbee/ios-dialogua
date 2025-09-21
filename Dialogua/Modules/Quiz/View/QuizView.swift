@@ -41,7 +41,7 @@ struct UniversalQuizView: View {
                             QuizContentRouter(quiz: currentQuiz, orchestrator: orchestrator)
                         }
                     case .completed:
-                        QuizCompletedView(orchestrator: orchestrator)
+                        QuizCompleteView()
                     case .error:
                         QuizErrorView()
                     }

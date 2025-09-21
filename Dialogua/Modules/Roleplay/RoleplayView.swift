@@ -1,0 +1,309 @@
+//
+//  RoleplayView.swift
+//  Dialogua
+//
+//  Created by Pramuditha Muhammad Ikhwan on 22/09/25.
+//
+
+import SwiftUI
+import AVKit
+
+struct RoleplayView: View {
+    @StateObject private var viewModel: RoleplayViewModel
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
+    @State private var isRecording = false
+    @StateObject private var speechRecognizer = SpeechRecognizer()
+    
+    init(roleplayId: UUID) {
+        _viewModel = StateObject(wrappedValue: RoleplayViewModel(roleplayId: roleplayId))
+    }
+    
+    var body: some View {
+        NavigationView {
+            ZStack {
+                Color(.background).ignoresSafeArea()
+                
+                VStack {
+                    switch viewModel.state {
+                    case .loading:
+                        ProgressView("Memuat roleplay...")
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        
+                    case .intro:
+                        if viewModel.isShowingIntro {
+                            RoleplayIntroView {
+                                viewModel.startRoleplay()
+                            }
+                        }
+                        
+                    case .npcTurn:
+                        if let player = viewModel.player, let currentTurn = viewModel.currentTurn {
+                            RoleplayNpcTurnView(player: player, message: currentTurn.message)
+                        }
+                        
+                    case .userTurn:
+                        RoleplayUserTurnView(
+                            message: viewModel.expectedUserResponse,
+                            isRecording: $isRecording,
+                            onRecord: {
+                                isRecording = true
+                                speechRecognizer.clearTranscript() // Clear previous transcript
+                                speechRecognizer.startRecording()
+                            },
+                            onStopRecord: {
+                                isRecording = false
+                                speechRecognizer.stopRecording()
+                                
+                                // Tunggu sebentar untuk memastikan transcript final sudah diterima
+                                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                                    let recognizedText = speechRecognizer.transcript
+                                        .trimmingCharacters(in: .whitespacesAndNewlines)
+                                    
+                                    print("DEBUG: Recognized text after cleanup: '\(recognizedText)'")
+                                    
+                                    if !recognizedText.isEmpty {
+                                        Task {
+                                            await viewModel.sendUserSpeech(message: recognizedText)
+                                        }
+                                    } else {
+                                        print("DEBUG: Empty transcript, not sending to server")
+                                    }
+                                }
+                            }
+                        )
+                        
+                    case .completed:
+                        RoleplayCompletedView {
+                            dismiss()
+                        }
+                        
+                    case .error:
+                        VStack {
+                            Text("Terjadi kesalahan")
+                                .font(.title2)
+                            Button("Coba Lagi") {
+                                Task {
+                                    await viewModel.loadRoleplay(context: modelContext)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .task {
+            await viewModel.loadRoleplay(context: modelContext)
+        }
+        
+        .sheet(isPresented: $viewModel.showFeedback) {
+            RoleplayFeedbackSheet(
+                type: viewModel.feedbackType,
+                feedback: viewModel.feedback,
+                onDismiss: {
+                    viewModel.showFeedback = false
+                    if viewModel.isMatched {
+                        viewModel.proceedToNextTurn()
+                    } else {
+                        viewModel.retryCurrentTurn()
+                    }
+                },
+                onContinue: {
+                    viewModel.showFeedback = false
+                    if viewModel.isMatched {
+                        viewModel.proceedToNextTurn()
+                    } else {
+                        viewModel.retryCurrentTurn()
+                    }
+                }
+            )
+        }
+        .navigationBarHidden(true)
+    }
+}
+
+// ... existing code ...
+
+// Tampilan intro roleplay
+struct RoleplayIntroView: View {
+    var onStart: () -> Void
+    
+    var body: some View {
+        RoleplayModalComponent(onDismiss: onStart)
+    }
+}
+
+// Tampilan untuk NPC turn
+struct RoleplayNpcTurnView: View {
+    let player: AVPlayer
+    let message: String
+    
+    var body: some View {
+        VStack(spacing: 20) {
+            // Video player
+            VideoPlayer(player: player)
+                .frame(height: 300)
+                .cornerRadius(12)
+                .padding(.horizontal)
+            
+            // Pesan NPC
+            Text(message)
+                .font(.title3)
+                .padding()
+                .background(Color.gray.opacity(0.1))
+                .cornerRadius(12)
+                .padding(.horizontal)
+            
+            Spacer()
+        }
+        .padding(.top, 20)
+    }
+}
+
+// Tampilan untuk user turn
+struct RoleplayUserTurnView: View {
+    let message: String
+    @Binding var isRecording: Bool
+    var onRecord: () -> Void
+    var onStopRecord: () -> Void
+    
+    var body: some View {
+        VStack(spacing: 20) {
+            Spacer()
+            
+            Text("Try saying the sentence below!")
+                .font(.headline)
+                .padding(.bottom, 10)
+            
+            // Pesan yang harus diucapkan user
+            Text("\"\(message)\"")
+                .font(.title3)
+                .padding()
+                .background(Color.gray.opacity(0.1))
+                .cornerRadius(12)
+                .padding(.horizontal)
+            
+            Spacer()
+            
+            // Tombol rekam
+            Button(action: {
+                if isRecording {
+                    onStopRecord()
+                } else {
+                    onRecord()
+                }
+            }) {
+                ZStack {
+                    Circle()
+                        .fill(Color(red: 0.05, green: 0.31, blue: 0.31))
+                        .frame(width: 80, height: 80)
+                    
+                    Image(systemName: "mic.fill")
+                        .font(.system(size: 30))
+                        .foregroundColor(.white)
+                }
+            }
+            .padding(.bottom, 20)
+            
+            Text(isRecording ? "Hold to speak!" : "Tap to record")
+                .font(.caption)
+                .foregroundColor(.gray)
+                .padding(.bottom, 40)
+        }
+    }
+}
+
+// Tampilan setelah roleplay selesai
+struct RoleplayCompletedView: View {
+    var onDismiss: () -> Void
+    
+    var body: some View {
+        VStack(spacing: 20) {
+            Image(systemName: "checkmark.circle.fill")
+                .font(.system(size: 80))
+                .foregroundColor(.green)
+            
+            Text("Roleplay Completed!")
+                .font(.title)
+                .fontWeight(.bold)
+            
+            Text("You've successfully completed this roleplay session.")
+                .multilineTextAlignment(.center)
+                .padding(.horizontal)
+            
+            Button(action: onDismiss) {
+                Text("Back to Home")
+                    .font(.headline)
+                    .foregroundColor(.white)
+                    .padding()
+                    .frame(maxWidth: .infinity)
+                    .background(Color(red: 0.05, green: 0.31, blue: 0.31))
+                    .cornerRadius(12)
+                    .padding(.horizontal)
+            }
+            .padding(.top, 20)
+        }
+        .padding()
+    }
+}
+
+// Sheet feedback
+struct RoleplayFeedbackSheet: View {
+    let type: FeedbackType
+    let feedback: String
+    let onDismiss: () -> Void
+    let onContinue: (() -> Void)?
+    
+    private var buttonBackgroundColor: Color {
+        type == .correct ? Color.green : Color.red
+    }
+    
+    private var buttonText: String {
+        type == .correct ? "Continue" : "Try Again"
+    }
+    
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack {
+                Image(systemName: type == .correct ? "checkmark.circle.fill" : "xmark.circle.fill")
+                    .font(.system(size: 41))
+                    .foregroundStyle(.white)
+                
+                Text(type == .correct ? "Benar!" : "Salah!")
+                    .font(.title2)
+                    .foregroundStyle(.white)
+                    .fontWeight(.bold)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.bottom, 10)
+            
+            Text(feedback)
+                .font(.subheadline)
+                .foregroundColor(.white)
+                .padding(.bottom, 10)
+            
+            Button(action: {
+                if type == .correct {
+                    onContinue?()
+                } else {
+                    onDismiss()
+                }
+            }) {
+                Text(buttonText)
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundColor(.white)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 16)
+                    .background(buttonBackgroundColor)
+                    .cornerRadius(12)
+            }
+            .padding(.horizontal)
+        }
+        .padding()
+        .frame(minHeight: 140)
+    }
+}
+
+#Preview {
+    RoleplayView(roleplayId: UUID())
+}

@@ -16,49 +16,84 @@ struct MatchingPairsQuizView: View {
     @State private var isCompleted: Bool = false
     
     var body: some View {
-        VStack(spacing: 20) {
-            // Question
-            Text(quiz.question)
-                .font(.title3)
-                .fontWeight(.semibold)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal)
-            
-            // Form Area with Slots
+        ScrollView {
             VStack(spacing: 20) {
-                // Form Slots (Top Area)
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("Urutan jawaban:")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                        .padding(.horizontal)
+                // Question
+                Text(quiz.question)
+                    .font(.title3)
+                    .fontWeight(.semibold)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal)
+                
+                // Main Form Container
+                VStack(spacing: 0) {
+                    // Form Header
+                    VStack(spacing: 12) {
+                        HStack(spacing: 16) {
+                            Image("lembaga-logo")
+                                .resizable()
+                                .scaledToFit()
+                                .frame(width: 60, height: 60)
+                            
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Otoritas Transportasi Internasional,")
+                                    .font(.footnote)
+                                    .fontWeight(.semibold)
+                                    .foregroundColor(.black)
+                                
+                                Text("Departemen Registrasi Penumpang")
+                                    .font(.footnote)
+                                    .fontWeight(.semibold)
+                                    .foregroundColor(.black)
+                            }
+                        }
+                        .padding(.top, 24)
+                        .padding(.horizontal, 24)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        
+                        Text("CUSTOMS DECLARATION (BC 2.2)")
+                            .font(.subheadline)
+                            .fontWeight(.semibold)
+                            .foregroundColor(.black)
+                            .padding(.top, 8)
+                        
+                        Text("Penumpang wajib menyerahkan Customs Declaration pada setiap kedatangan")
+                            .font(.footnote)
+                            .fontWeight(.regular)
+                            .foregroundColor(.black)
+                            .frame(width: 294, height: 36)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal, 24)
+                            .padding(.bottom, 16)
+                    }
                     
-                    LazyVStack(spacing: 12) {
+                    // White Container for Form Fields
+                    VStack(spacing: 24) {
                         ForEach(Array(leftItems.enumerated()), id: \.element.id) { index, item in
-                            FormSlot(
+                            FormFieldRow(
                                 question: item,
                                 selectedAnswer: selectedAnswers[safe: index] ?? nil,
-                                slotNumber: index + 1,
                                 onTap: {
                                     removeAnswerFromSlot(at: index)
                                 }
                             )
                         }
                     }
-                    .padding(.horizontal)
+                    .padding(.vertical, 24)
+                    .background(Color.white)
+                    .cornerRadius(12, corners: [.bottomLeft, .bottomRight])
                 }
+                .background(Color.white)
+                .cornerRadius(16)
+                .shadow(color: Color.black.opacity(0.1), radius: 8, x: 0, y: 2)
+                .padding(.horizontal, 20)
                 
-                // Available Pills (Bottom Area)
+                // Available Pills Section
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("Pilih jawaban:")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                        .padding(.horizontal)
-                    
                     LazyVGrid(columns: [
                         GridItem(.flexible()),
                         GridItem(.flexible())
-                    ], spacing: 12) {
+                    ], spacing: 8) {
                         ForEach(availablePills, id: \.id) { item in
                             TappablePill(
                                 item: item,
@@ -70,34 +105,34 @@ struct MatchingPairsQuizView: View {
                     }
                     .padding(.horizontal)
                 }
+                
+                // Submit Button
+                Button(action: checkAnswers) {
+                    Text("Submit Answer")
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundColor(isAllSlotsFilled ? .white : .black)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 18)
+                        .background(isAllSlotsFilled ? Color.primary500 : Color.grey100)
+                        .cornerRadius(16)
+                }
+                .disabled(!isAllSlotsFilled)
+                .padding(.horizontal)
+                .padding(.bottom)
             }
-            
-            Spacer()
-            
-            // Submit Button
-            Button(action: checkAnswers) {
-                Text("Submit Answer")
-                    .font(.system(size: 17, weight: .semibold))
-                    .foregroundColor(isAllSlotsFilled ? .white : .black)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 18)
-                    .background(isAllSlotsFilled ? Color.primary500 : Color.grey100)
-                    .cornerRadius(16)
+            .background(Color(.systemGray6))
+            .onAppear {
+                setupQuiz()
             }
-            .disabled(!isAllSlotsFilled)
-            .padding(.horizontal)
-            .padding(.bottom, 34)
         }
-        .onAppear {
-            setupQuiz()
-        }
+        .scrollIndicators(.hidden)
     }
     
     // MARK: - Computed Properties
     
     private var isAllSlotsFilled: Bool {
         return selectedAnswers.count == leftItems.count &&
-               selectedAnswers.allSatisfy { $0 != nil }
+        selectedAnswers.allSatisfy { $0 != nil }
     }
     
     private var availablePills: [MatchingPairs] {
@@ -155,80 +190,62 @@ struct MatchingPairsQuizView: View {
     }
 }
 
-// MARK: - Form Slot Component
-struct FormSlot: View {
+// MARK: - Form Field Row Component (like in the image)
+struct FormFieldRow: View {
     let question: MatchingPairs
     let selectedAnswer: MatchingPairs?
-    let slotNumber: Int
     let onTap: () -> Void
     
     var body: some View {
-        HStack {
-            // Slot Number
-            Text("\(slotNumber).")
-                .font(.body)
-                .fontWeight(.medium)
-                .foregroundColor(.primary)
-                .frame(width: 20, alignment: .leading)
-            
-            // Question
+        HStack(spacing: 12) {
+            // Question Label
             Text(question.leftText)
                 .font(.body)
                 .fontWeight(.medium)
                 .foregroundColor(.primary)
+                .frame(maxWidth: .infinity, alignment: .leading)
             
-            Spacer()
-            
+            // Colon separator
             Text(":")
                 .font(.body)
                 .foregroundColor(.primary)
             
-            Spacer()
-            
-            // Answer slot or selected pill
-            if let answer = selectedAnswer {
-                // Show selected answer pill (tappable to remove)
-                Button(action: onTap) {
-                    Text(answer.rightText)
+            // Answer Field
+            HStack {
+                if let answer = selectedAnswer {
+                    // Selected answer (tappable to remove)
+                    Button(action: onTap) {
+                        Text(answer.rightText)
+                            .font(.subheadline)
+                            .fontWeight(.regular)
+                            .foregroundColor(.black)
+                            .padding(.vertical, 8)
+                            .padding(.horizontal, 10)
+                            .background(
+                                RoundedRectangle(cornerRadius: 6)
+                                    .fill(Color.primary100)
+                            )
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .buttonStyle(PlainButtonStyle())
+                } else {
+                    // Empty field with underline
+                    Text("")
                         .font(.body)
-                        .fontWeight(.medium)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 10)
-                        .background(
-                            RoundedRectangle(cornerRadius: 20)
-                                .fill(Color.blue.opacity(0.2))
-                                .stroke(Color.blue, lineWidth: 1.5)
-                        )
-                        .foregroundColor(.blue)
+                        .padding(.vertical, 8)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .buttonStyle(PlainButtonStyle())
-            } else {
-                // Empty slot
-                RoundedRectangle(cornerRadius: 20)
-                    .fill(Color.gray.opacity(0.1))
-                    .frame(width: 120, height: 44)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 20)
-                            .stroke(style: StrokeStyle(lineWidth: 1.5, dash: [5]))
-                            .foregroundColor(Color.gray.opacity(0.3))
-                    )
-                    .overlay(
-                        Text("Slot \(slotNumber)")
-                            .font(.caption)
-                            .foregroundColor(.secondary)
-                    )
             }
+            .frame(minWidth: 150)
+            .overlay(
+                // Underline
+                Rectangle()
+                    .frame(height: 1)
+                    .foregroundColor(selectedAnswer != nil ? .black : .gray.opacity(0.5)),
+                alignment: .bottom
+            )
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
-        .background(
-            RoundedRectangle(cornerRadius: 12)
-                .fill(Color(.systemBackground))
-        )
-        .overlay(
-            RoundedRectangle(cornerRadius: 12)
-                .stroke(Color.gray.opacity(0.2), lineWidth: 1)
-        )
+        .padding(.horizontal, 20)
     }
 }
 
@@ -240,19 +257,15 @@ struct TappablePill: View {
     var body: some View {
         Button(action: onTap) {
             Text(item.rightText)
-                .font(.body)
-                .fontWeight(.medium)
+                .font(.subheadline)
+                .fontWeight(.regular)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 12)
                 .background(
-                    RoundedRectangle(cornerRadius: 20)
-                        .fill(Color.green.opacity(0.1))
+                    RoundedRectangle(cornerRadius: 8)
+                        .fill(Color.white)
                 )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 20)
-                        .stroke(Color.green, lineWidth: 1.5)
-                )
-                .foregroundColor(.green)
+                .foregroundColor(.black)
         }
         .buttonStyle(PlainButtonStyle())
         .scaleEffect(1.0)
@@ -264,5 +277,26 @@ struct TappablePill: View {
 extension Array {
     subscript(safe index: Int) -> Element? {
         return indices.contains(index) ? self[index] : nil
+    }
+}
+
+// MARK: - View Extension for Custom Corner Radius
+extension View {
+    func cornerRadius(_ radius: CGFloat, corners: UIRectCorner) -> some View {
+        clipShape(RoundedCorner(radius: radius, corners: corners))
+    }
+}
+
+struct RoundedCorner: Shape {
+    var radius: CGFloat = .infinity
+    var corners: UIRectCorner = .allCorners
+    
+    func path(in rect: CGRect) -> Path {
+        let path = UIBezierPath(
+            roundedRect: rect,
+            byRoundingCorners: corners,
+            cornerRadii: CGSize(width: radius, height: radius)
+        )
+        return Path(path.cgPath)
     }
 }

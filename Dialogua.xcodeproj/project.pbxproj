@@ -226,6 +226,7 @@
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		50A0224F2E7FF6670032B489 /* Model */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Model; sourceTree = "<group>"; };
+		50D1253A2E808809000F39E8 /* Roleplay */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Roleplay; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -554,6 +555,7 @@
 		F1EAFD54E14C57132AE98AF0 /* Modules */ = {
 			isa = PBXGroup;
 			children = (
+				50D1253A2E808809000F39E8 /* Roleplay */,
 				C93CAB9BFF35452BCD9D700A /* Badges */,
 				9A534F4DFC99EA4B0FB1DFCE /* Call-with-ai */,
 				8644CC94034F091B85DE802C /* Components */,
@@ -596,6 +598,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				50A0224F2E7FF6670032B489 /* Model */,
+				50D1253A2E808809000F39E8 /* Roleplay */,
 			);
 			name = Dialogua;
 			packageProductDependencies = (
@@ -864,6 +867,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Dialogua/Resources/Info.plist;
 				INFOPLIST_KEY_NSAppleMusicUsageDescription = "Please allow";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = Please;
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = Please;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1010,6 +1015,8 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Dialogua/Resources/Info.plist;
 				INFOPLIST_KEY_NSAppleMusicUsageDescription = "Please allow";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = Please;
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = Please;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (

@@ -108,39 +108,39 @@ enum MediaType: String, Decodable {
     case video
 }
 
-struct GetRoleplay: Decodable, Identifiable {
-    let id: UUID
-    var scenario: String
-    var turns: [RoleplayTurn]
-    var createdAt: String
-    var updatedAt: String
-    enum CodingKeys: String, CodingKey {
-        case id, scenario, turns, createdAt, updatedAt
-    }
-    init(from decoder: Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.id = try container.decode(UUID.self, forKey: .id)
-        self.scenario = try container.decode(String.self, forKey: .scenario)
-        self.createdAt = try container.decode(String.self, forKey: .createdAt)
-        self.updatedAt = try container.decode(String.self, forKey: .updatedAt)
-        
-        // AMAN jika API tidak mengirim "turns"
-        self.turns = try container.decodeIfPresent([RoleplayTurn].self, forKey: .turns) ?? []
-    }
-}
-
-struct RoleplayTurn: Decodable, Identifiable {
-    let id: Int
-    var turnOrder: Int
-    var speaker: Speaker
-    var message: String
-    var videoUrl: String?
-    var createdAt: String
-    var updatedAt: String
-}
-
-enum Speaker: String, Decodable {
-    case npc
-    case user
-}
+//struct GetRoleplay: Decodable, Identifiable {
+//    let id: UUID
+//    var scenario: String
+//    var turns: [RoleplayTurn]
+//    var createdAt: String
+//    var updatedAt: String
+//    enum CodingKeys: String, CodingKey {
+//        case id, scenario, turns, createdAt, updatedAt
+//    }
+//    init(from decoder: Decoder) throws {
+//        let container = try decoder.container(keyedBy: CodingKeys.self)
+//        self.id = try container.decode(UUID.self, forKey: .id)
+//        self.scenario = try container.decode(String.self, forKey: .scenario)
+//        self.createdAt = try container.decode(String.self, forKey: .createdAt)
+//        self.updatedAt = try container.decode(String.self, forKey: .updatedAt)
+//        
+//        // AMAN jika API tidak mengirim "turns"
+//        self.turns = try container.decodeIfPresent([RoleplayTurn].self, forKey: .turns) ?? []
+//    }
+//}
+//
+//struct RoleplayTurn: Decodable, Identifiable {
+//    let id: Int
+//    var turnOrder: Int
+//    var speaker: Speaker
+//    var message: String
+//    var videoUrl: String?
+//    var createdAt: String
+//    var updatedAt: String
+//}
+//
+//enum Speaker: String, Decodable {
+//    case npc
+//    case user
+//}
 

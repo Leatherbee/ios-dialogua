@@ -19,6 +19,7 @@ enum Route: Hashable, Identifiable {
     case badge
     case streak
     case quiz(levelId: UUID)
+    case roleplay(roleplayId: UUID)
 }
 
 class NavigationRouter: ObservableObject {
@@ -72,6 +73,8 @@ class NavigationRouter: ObservableObject {
             StreakView()
         case .quiz(let levelId):
             QuizViewWrapper(levelId: levelId)
+        case .roleplay(let roleplayId):
+            RoleplayView(roleplayId: roleplayId)
         }
     }
 }

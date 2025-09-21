@@ -21,8 +21,26 @@ class ContentTypeRepository {
             .setMethod(.get)
             .execute([GetRoleplay].self, completion: completion)
     }
-
+    
+    func getNpcTurns(_ roleplayId: UUID, completion: @escaping (Result<NpcTurnsResponse, AFError>) -> Void) {
+        APIBuilder()
+            .setPath("roleplays/\(roleplayId)/npc-turns")
+            .setMethod(.get)
+            .execute(NpcTurnsResponse.self, completion: completion)
+    }
+    
+    func sendUserMessage(_ roleplayId: UUID, message: String, turnOrder: Int, completion: @escaping (Result<UserTurnResponse, AFError>) -> Void) {
+            
+            APIBuilder()
+                .setPath("roleplays/\(roleplayId)/message")
+                .setMethod(.post)
+                .addParam(key: "message", value: message)
+                .addParam(key: "turnOrder", value: String(turnOrder))
+                .addParam(key: "speaker", value: "user")
+                .execute(UserTurnResponse.self, completion: completion)
+        }
 }
 
 
 //getById(_ id: Int, completion: @escaping (Result<GetLevelsResponse, AFError>) -> Void)
+

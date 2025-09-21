@@ -6,9 +6,10 @@
 import SwiftUI
 
 struct QuizCompleteView: View {
+    @EnvironmentObject var router: NavigationRouter
+
     var body: some View {
         VStack {
-            
             Spacer()
             
             VStack {
@@ -35,7 +36,7 @@ struct QuizCompleteView: View {
             Spacer()
             
             Button{
-                
+                router.navigateToRoot()
             } label: {
                 Text("Got It")
                     .foregroundColor(Color.white)
