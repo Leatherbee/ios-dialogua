@@ -1,4 +1,5 @@
 # macOS
+*.xcodeproj
 .DS_Store
 *.swp
 *.lock
@@ -19,7 +20,8 @@ Build/
 
 # Xcode user data
 **/xcuserdata/
-
+Dialogua.xcodeproj
+Dialogua.xcodeproj
 # Keep shared schemes tracked but ignore generated .xcodeproj contents
 # (Recommended for XcodeGen workflow)
 *.xcodeproj/*
@@ -29,7 +31,7 @@ Build/
 
 # Xcode workspaces (usually generated or by dependencies)
 *.xcworkspace/
-
+Dialogua.xcodeproj/
 # Swift Package Manager
 .swiftpm/
 .build/
