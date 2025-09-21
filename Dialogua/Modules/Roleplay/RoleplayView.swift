@@ -47,11 +47,13 @@ struct RoleplayView: View {
                             message: viewModel.expectedUserResponse,
                             isRecording: $isRecording,
                             onRecord: {
+                                print("DEBUG: onRecord called")
                                 isRecording = true
-                                speechRecognizer.clearTranscript() // Clear previous transcript
+                                speechRecognizer.clearTranscript()
                                 speechRecognizer.startRecording()
                             },
                             onStopRecord: {
+                                print("DEBUG: onStopRecord called")
                                 isRecording = false
                                 speechRecognizer.stopRecording()
                                 
@@ -60,15 +62,30 @@ struct RoleplayView: View {
                                     let recognizedText = speechRecognizer.transcript
                                         .trimmingCharacters(in: .whitespacesAndNewlines)
                                     
-                                    print("DEBUG: Recognized text after cleanup: '\(recognizedText)'")
+                                    print("DEBUG: Final recognized text: '\(recognizedText)'")
+                                    print("DEBUG: Transcript length: \(recognizedText.count)")
                                     
+                                    // Remove minimum length check - send any non-empty transcript
                                     if !recognizedText.isEmpty {
                                         Task {
                                             await viewModel.sendUserSpeech(message: recognizedText)
                                         }
                                     } else {
                                         print("DEBUG: Empty transcript, not sending to server")
+                                        // Reset state to allow retry
+                                        viewModel.retryCurrentTurn()
                                     }
+                                }
+                            },
+                            onCancel: {
+                                print("DEBUG: onCancel called")
+                                isRecording = false
+                                speechRecognizer.stopRecording()
+                                
+                                // Clear transcript immediately and don't wait for final recognition
+                                DispatchQueue.main.async {
+                                    speechRecognizer.clearTranscript()
+                                    print("DEBUG: Recording canceled, transcript cleared")
                                 }
                             }
                         )
@@ -160,12 +177,22 @@ struct RoleplayNpcTurnView: View {
     }
 }
 
-// Tampilan untuk user turn
 struct RoleplayUserTurnView: View {
     let message: String
     @Binding var isRecording: Bool
     var onRecord: () -> Void
     var onStopRecord: () -> Void
+    var onCancel: (() -> Void)? = nil
+    
+    @State private var recordingStartTime: Date?
+    @State private var recordingDuration: TimeInterval = 0
+    @State private var dragOffset: CGSize = .zero
+    @State private var isDraggedToCancel = false
+    @State private var timer: Timer?
+    @State private var isCanceled = false // Track if recording was canceled
+    
+    private let maxRecordingDuration: TimeInterval = 30.0
+    private let cancelThreshold: CGFloat = 100
     
     var body: some View {
         VStack(spacing: 20) {
@@ -185,31 +212,142 @@ struct RoleplayUserTurnView: View {
             
             Spacer()
             
-            // Tombol rekam
-            Button(action: {
-                if isRecording {
-                    onStopRecord()
-                } else {
-                    onRecord()
-                }
-            }) {
-                ZStack {
-                    Circle()
-                        .fill(Color(red: 0.05, green: 0.31, blue: 0.31))
-                        .frame(width: 80, height: 80)
+            // Recording duration indicator
+            if isRecording {
+                VStack(spacing: 8) {
+                    Text("Recording...")
+                        .font(.caption)
+                        .foregroundColor(.red)
                     
-                    Image(systemName: "mic.fill")
-                        .font(.system(size: 30))
-                        .foregroundColor(.white)
+                    Text(String(format: "%.1fs", recordingDuration))
+                        .font(.caption2)
+                        .foregroundColor(.gray)
+                    
+                    // Progress bar
+                    ProgressView(value: recordingDuration, total: maxRecordingDuration)
+                        .progressViewStyle(LinearProgressViewStyle(tint: .red))
+                        .frame(width: 100)
                 }
+                .padding(.bottom, 10)
             }
+            
+            // Cancel hint area
+            if isRecording && dragOffset.height < -50 {
+                VStack {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.system(size: 30))
+                        .foregroundColor(.red)
+                    Text("Release to cancel")
+                        .font(.caption)
+                        .foregroundColor(.red)
+                }
+                .padding(.bottom, 20)
+                .opacity(isDraggedToCancel ? 1.0 : 0.7)
+            }
+            
+            // Tombol rekam dengan hold-to-talk
+            ZStack {
+                Circle()
+                    .fill(isRecording ? Color.red : Color(red: 0.05, green: 0.31, blue: 0.31))
+                    .frame(width: 80, height: 80)
+                    .scaleEffect(isRecording ? 1.2 : 1.0)
+                    .opacity(isRecording ? 0.8 : 1.0)
+                    .animation(.easeInOut(duration: 0.6).repeatForever(autoreverses: true), value: isRecording)
+                
+                Image(systemName: "mic.fill")
+                    .font(.system(size: 30))
+                    .foregroundColor(.white)
+                    .scaleEffect(isRecording ? 1.1 : 1.0)
+            }
+            .offset(dragOffset)
+            .gesture(
+                DragGesture(minimumDistance: 0)
+                    .onChanged { value in
+                        if !isRecording {
+                            // Start recording on first touch
+                            startRecording()
+                        }
+                        
+                        dragOffset = value.translation
+                        isDraggedToCancel = value.translation.height < -cancelThreshold
+                    }
+                    .onEnded { value in
+                        withAnimation(.spring()) {
+                            dragOffset = .zero
+                        }
+                        
+                        if isRecording {
+                            if value.translation.height < -cancelThreshold {
+                                // Cancel recording
+                                cancelRecording()
+                            } else {
+                                // Stop and send recording
+                                stopRecording()
+                            }
+                        }
+                    }
+            )
             .padding(.bottom, 20)
             
-            Text(isRecording ? "Hold to speak!" : "Tap to record")
+            Text(isRecording ?
+                 (isDraggedToCancel ? "Release to cancel" : "Hold to speak, drag up to cancel") :
+                 "Hold to record")
                 .font(.caption)
                 .foregroundColor(.gray)
                 .padding(.bottom, 40)
+                .multilineTextAlignment(.center)
         }
+        .onDisappear {
+            stopTimer()
+        }
+    }
+    
+    private func startRecording() {
+        guard !isRecording else { return }
+        
+        print("DEBUG: Starting recording...")
+        isCanceled = false // Reset cancel flag
+        recordingStartTime = Date()
+        recordingDuration = 0
+        onRecord()
+        
+        // Start timer for duration tracking
+        timer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { _ in
+            if let startTime = recordingStartTime {
+                recordingDuration = Date().timeIntervalSince(startTime)
+                
+                // Auto-stop after max duration
+                if recordingDuration >= maxRecordingDuration {
+                    stopRecording()
+                }
+            }
+        }
+    }
+    
+    private func stopRecording() {
+        guard isRecording && !isCanceled else { return }
+        
+        print("DEBUG: Stopping recording after \(recordingDuration)s")
+        stopTimer()
+        
+        // Remove minimum duration check - send any recording
+        onStopRecord()
+    }
+    
+    private func cancelRecording() {
+        guard isRecording else { return }
+        
+        print("DEBUG: Canceling recording")
+        isCanceled = true // Set cancel flag
+        stopTimer()
+        onCancel?()
+    }
+    
+    private func stopTimer() {
+        timer?.invalidate()
+        timer = nil
+        recordingStartTime = nil
+        recordingDuration = 0
     }
 }
 

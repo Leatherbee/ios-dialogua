@@ -152,6 +152,12 @@ class RoleplayViewModel: ObservableObject {
     }
     
     func sendUserSpeech(message: String) async {
+        // Prevent multiple calls
+        guard !showFeedback else {
+            print("DEBUG: Already processing feedback, ignoring duplicate call")
+            return
+        }
+        
         userMessage = message
         
         // Debug logging untuk melihat data yang dikirim
@@ -160,6 +166,7 @@ class RoleplayViewModel: ObservableObject {
         print("User Speech: '\(message)'")
         print("Current Turn Order: \(currentUserTurnOrder)")
         print("Roleplay ID: \(roleplayId)")
+        print("Current State: \(state)")
         print("================================")
         
         await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
@@ -184,12 +191,7 @@ class RoleplayViewModel: ObservableObject {
                     self.feedbackType = response.isMatched ? .correct : .incorrect
                     self.showFeedback = true
                     
-                    if response.isMatched {
-                        // Jika benar, lanjut ke turn berikutnya setelah delay
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
-                            self.proceedToNextTurn()
-                        }
-                    }
+                    // Remove auto-proceed, let user control via feedback sheet
                     
                 case .failure(let error):
                     print("Error sending user message: \(error)")
