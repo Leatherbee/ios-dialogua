@@ -8,9 +8,6 @@ packages:
   Alamofire:
     url: https://github.com/Alamofire/Alamofire.git
     from: 5.10.2
-  SwiftKeychainWrapper:
-    url: https://github.com/jrendel/SwiftKeychainWrapper.git
-    exact: 4.0.1
 
 settings:
   base:
@@ -63,9 +60,7 @@ targets:
         CODE_SIGN_ENTITLEMENTS: Dialogua/Dialogua.entitlements
     dependencies:
       - package: Alamofire
-      - package: SwiftKeychainWrapper
-        product: SwiftKeychainWrapper
-
+      
   DialoguaTests:
     type: bundle.unit-test
     platform: iOS

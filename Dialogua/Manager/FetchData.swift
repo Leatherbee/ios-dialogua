@@ -32,7 +32,6 @@ class FetchData {
                                         switch quizResult {
                                         case .success(let quizResponse):
                                             quizzes = quizResponse.map { quizData in
-                                                // Map options
                                                 let options = (quizData.options).map { opt in
                                                     Options(
                                                         id: UUID(),
@@ -41,7 +40,6 @@ class FetchData {
                                                         media: opt.media?.url
                                                     )
                                                 }
-                                                // Map media
                                                 let medias: [Medias] = (quizData.media ?? []).map { media in
                                                     Medias(
                                                         id: UUID(),
@@ -49,7 +47,6 @@ class FetchData {
                                                         url: media.url
                                                     )
                                                 }
-                                                // Map matching pairs including optional media on each side
                                                 let pairs: [MatchingPairs] = (quizData.matchingPairs).map { pair in
                                                     var left: [Medias] = []
                                                     var right: [Medias] = []
@@ -126,7 +123,6 @@ class FetchData {
                                 roleplays: roleplays
                             )
                             
-                            // MARK: - Simpan ke SwiftData
                             do {
                                 try await levelService.create(level: level)
                                 print("✅ Level \(level.id) saved. Quizzes: \(quizzes.count), Roleplays: \(roleplays.count)")
