@@ -72,7 +72,7 @@ struct ContentView: View {
                         Text("Home")
                     }
                 }
-            CallWithAiView()
+            CallWithAIOnboarding()
                 .tabItem {
                     VStack {
                         Image("talk-with-ai")

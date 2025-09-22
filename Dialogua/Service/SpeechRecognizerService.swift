@@ -147,11 +147,16 @@ final class SpeechRecognizer: NSObject, ObservableObject {
 
                 if let result = result {
                     self.retryCount = 0
-                    self.transcript = result.bestTranscription.formattedString
+                    // Normalisasi transcript untuk menghilangkan whitespace dan case sensitivity
+                    let normalizedTranscript = result.bestTranscription.formattedString
+                        .trimmingCharacters(in: .whitespacesAndNewlines)
+                        .lowercased()
+                    
+                    self.transcript = normalizedTranscript
                     
                     if result.isFinal {
                         let finalText = self.transcript
-                        print("DEBUG: Final recognition: \(finalText)")
+                        print("DEBUG: Final recognition: '\(finalText)'")
                         
                         self.stopRecording()
                         self.onFinalTranscript?(finalText)

@@ -6,7 +6,7 @@
 //
 import SwiftUI
 
-struct CallWithAiView: View {
+struct CallWithAIOnboarding: View {
     @StateObject private var vm = CallWithAiViewModel()
     @EnvironmentObject private var router: NavigationRouter
     var body: some View {
@@ -49,5 +49,5 @@ struct CallWithAiView: View {
 }
 
 #Preview {
-    CallWithAiView()
+    CallWithAIOnboarding()
 }

@@ -10,6 +10,8 @@ import SwiftData
 struct HomeView: View {
     @StateObject private var viewModel = HomeViewModel()
     @Environment(\.modelContext) private var modelContext
+    @EnvironmentObject var router: NavigationRouter
+    
     @Query private var profiles: [UserProfile]
     @EnvironmentObject var networkMonitor: NetworkMonitor
     let columns = [
@@ -39,7 +41,6 @@ struct HomeView: View {
                 ScrollView {
                     LazyVGrid(columns: columns, alignment: .leading, spacing: 16){
                         LazyVGrid(columns: columns1, spacing: 44) {
-                            
                             ForEach(viewModel.getOddLevels(), id: \.id) { level in
                                 if level.levelNumber < (profiles.first?.currentLevel ?? 0) + 1{
                                     HomeCardLevel(level: level, status: .completed, actionButton: {viewModel.showSheets(level: level)})
@@ -100,6 +101,7 @@ struct HomeView: View {
             HomeSheet(level: viewModel.selectedLevel!)
                 .presentationDetents([.height(230)])
                 .presentationDragIndicator(.visible)
+                .environmentObject(router)
         }
         
     }

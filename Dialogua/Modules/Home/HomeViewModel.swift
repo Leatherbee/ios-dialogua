@@ -13,6 +13,7 @@ final class HomeViewModel: ObservableObject{
     @Published private var levels: [Level] = []
     @Published var showSheet: Bool = false
     @Published var selectedLevel: Level?
+    
     func getLevels(context: ModelContext) async {
         let levelService = LevelService(context: context)
         self.levels = try! await levelService.getLevels()
@@ -28,6 +29,5 @@ final class HomeViewModel: ObservableObject{
     func showSheets(level: Level){
         selectedLevel = level
         showSheet.toggle()
-    }
-    
+    }    
 }

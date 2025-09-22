@@ -21,4 +21,11 @@ class LevelsRepository {
             .setMethod(.get)
             .execute(GetLevelsResponse.self, completion: completion)
     }
+    
+    func getQuizzes(levelId: UUID, completion: @escaping (Result<[GetQuiz], AFError>) -> Void) {
+        APIBuilder()
+            .setPath("levels/\(levelId)/quizzes")
+            .setMethod(.get)
+            .execute([GetQuiz].self, completion: completion)
+    }
 }

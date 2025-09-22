@@ -9,6 +9,9 @@ import SwiftUI
 
 struct HomeSheet: View {
     @State var level: Level
+    @EnvironmentObject var router: NavigationRouter
+    @Environment(\.dismiss) private var dismiss
+    
     var body: some View {
         VStack(spacing: 32) {
             ZStack {
@@ -16,11 +19,15 @@ struct HomeSheet: View {
                     .font(.system(size: 17, weight: .semibold))
                     .foregroundColor(Color.grey300)
                     .frame(maxWidth: .infinity, alignment: .center)
-                Text("Cancel")
-                    .font(.system(size: 17, weight: .semibold))
-                    .foregroundColor(Color.grey300)
-                    .frame(maxWidth: .infinity, alignment: .trailing)
+                
+                Button("Cancel") {
+                    dismiss()
+                }
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundColor(Color.grey300)
+                .frame(maxWidth: .infinity, alignment: .trailing)
             }
+            
             Text("\(level.levelDescription)")
                 .font(.body)
                 .fontWeight(.regular)
@@ -28,20 +35,36 @@ struct HomeSheet: View {
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
             Button {
-                    
-                } label: {
-                    Text("Start Exercise")
-                        .font(.system(size: 17, weight: .semibold))
-                        .foregroundColor(Color.white)
+                if level.contentType.lowercased() == "roleplay" {
+                    if let roleplay = level.roleplays.first {
+                        router.navigate(to: .roleplay(roleplayId: roleplay.id, levelNumber: level.levelNumber))
+                    }
+                } else {
+                    router.navigate(to: .quiz(levelId: level.id, levelNumber: level.levelNumber))
                 }
-                .padding(.vertical, 18)
-                .frame(maxWidth: .infinity)
-                .background(Color.primary500)
-                .cornerRadius(16)
-        }.padding()
+                dismiss()
+                    } label: {
+                        Text("Start Exercise")
+                            .font(.system(size: 17, weight: .semibold))
+                            .foregroundColor(Color.white)
+                    }
+                    .padding(.vertical, 18)
+                    .frame(maxWidth: .infinity)
+                    .background(Color.primary500)
+                    .cornerRadius(16)
+            }
+            .padding()
+        }
     }
-}
-
-#Preview {
-    //    HomeSheet()
-}
+    
+    //#Preview {
+        //    HomeSheet(level: Level(
+    //        id: UUID(),
+    //        levelNumber: 1,
+    //        levelDescription: "Belajar dasar-dasar percakapan",
+    //        levelName: "Basic Conversation",
+    //        quizzes: [],
+    //        units: []
+    //    ))
+    //    .environmentObject(NavigationRouter())
+    //}
