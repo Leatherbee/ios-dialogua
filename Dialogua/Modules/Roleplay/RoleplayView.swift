@@ -15,8 +15,8 @@ struct RoleplayView: View {
     @State private var isRecording = false
     @StateObject private var speechRecognizer = SpeechRecognizer()
     
-    init(roleplayId: UUID) {
-        _viewModel = StateObject(wrappedValue: RoleplayViewModel(roleplayId: roleplayId))
+    init(roleplayId: UUID, levelNumber: Int) {
+        _viewModel = StateObject(wrappedValue: RoleplayViewModel(roleplayId: roleplayId, levelNumber: levelNumber))
     }
     
     var body: some View {
@@ -109,7 +109,7 @@ struct RoleplayView: View {
                         )
                         
                     case .completed:
-                        QuizCompleteView()
+                        QuizCompleteView(levelNumber: 0)
                         
                     case .error:
                         VStack {
@@ -561,5 +561,5 @@ extension Color {
 }
 
 #Preview {
-    RoleplayView(roleplayId: UUID())
+//    RoleplayView(roleplayId: UUID())
 }

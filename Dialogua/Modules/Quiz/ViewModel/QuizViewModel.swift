@@ -22,6 +22,7 @@ class QuizViewModel: ObservableObject {
     
     private let levelId: UUID
     private let context: ModelContext
+    let levelNumber: Int
     
     var currentQuiz: Quizzes? {
         guard currentQuizIndex < quizzes.count else { return nil }
@@ -36,9 +37,10 @@ class QuizViewModel: ObservableObject {
         currentQuizIndex >= quizzes.count
     }
 
-    init(levelId: UUID, context: ModelContext) {
+    init(levelId: UUID, context: ModelContext, levelNumber: Int) {
         self.levelId = levelId
         self.context = context
+        self.levelNumber = levelNumber
     }
     
     // MARK: - Quiz Management

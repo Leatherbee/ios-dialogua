@@ -12,8 +12,8 @@ struct UniversalQuizView: View {
     @StateObject private var orchestrator: QuizViewModel
     @Environment(\.dismiss) private var dismiss
     
-    init(levelId: UUID, context: ModelContext) {
-        _orchestrator = StateObject(wrappedValue: QuizViewModel(levelId: levelId, context: context))
+    init(levelId: UUID, context: ModelContext, levelNumber: Int) {
+        _orchestrator = StateObject(wrappedValue: QuizViewModel(levelId: levelId, context: context, levelNumber: levelNumber))
     }
     
     var body: some View {
@@ -22,7 +22,6 @@ struct UniversalQuizView: View {
                 Color(.background).ignoresSafeArea()
                 
                 VStack {
-                    // Progress Bar
                     if orchestrator.currentQuizState == .inProgress {
                         QuizProgressView(
                             current: orchestrator.currentQuizIndex + 1,
@@ -31,7 +30,6 @@ struct UniversalQuizView: View {
                         .padding()
                     }
                     
-                    // Main Content
                     switch orchestrator.currentQuizState {
                     case .notStarted:
                         ProgressView("Memuat quiz...")
@@ -41,7 +39,7 @@ struct UniversalQuizView: View {
                             QuizContentRouter(quiz: currentQuiz, orchestrator: orchestrator)
                         }
                     case .completed:
-                        QuizCompleteView()
+                        QuizCompleteView(levelNumber: orchestrator.levelNumber)
                     case .error:
                         QuizErrorView()
                     }

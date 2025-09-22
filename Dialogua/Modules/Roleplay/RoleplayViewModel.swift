@@ -23,6 +23,7 @@ enum RoleplayState {
 class RoleplayViewModel: ObservableObject {
     private let contentRepository = ContentTypeRepository()
     private let roleplayId: UUID
+    let levelNumber: Int
     
     @Published var state: RoleplayState = .loading
     @Published var allTurns: [Turn] = []
@@ -56,8 +57,9 @@ class RoleplayViewModel: ObservableObject {
         return currentTurnIndex >= allTurns.filter { $0.speaker == "npc" }.count - 1
     }
     
-    init(roleplayId: UUID) {
+    init(roleplayId: UUID, levelNumber: Int) {
         self.roleplayId = roleplayId
+        self.levelNumber = levelNumber
     }
     
     func loadRoleplay(context: ModelContext) async {

@@ -4,10 +4,15 @@
 //
 //  Created by Pramuditha Muhammad Ikhwan on 21/09/25.
 import SwiftUI
+import SwiftData
 
 struct QuizCompleteView: View {
     @EnvironmentObject var router: NavigationRouter
-
+    @Query private var profiles: [UserProfile]
+    @State var levelNumber: Int
+    
+    @State private var animatedLevel: Int = 0
+    
     var body: some View {
         VStack {
             Spacer()
@@ -24,40 +29,46 @@ struct QuizCompleteView: View {
                 
                 Text("You’ve just completed this level. Great job!")
                     .font(.callout)
-                    .fontWeight(.regular)
                     .multilineTextAlignment(.center)
                     .frame(width: 270)
             }
             
             Spacer()
             
-            QuizProgressComponent()
+            QuizProgressComponent(levelNumber: levelNumber, currentLevel: max(profiles.first?.currentLevel ?? 0, levelNumber))
+
             
             Spacer()
             
-            Button{
+            Button {
+                guard let profile = profiles.first else { return }
+                
+                if profile.currentLevel < levelNumber {
+                    profile.currentLevel = levelNumber
+                    do {
+                        try profile.modelContext?.save()
+                    } catch {
+                        print("❌ Failed to save profile: \(error)")
+                    }
+                }
                 router.navigateToRoot()
             } label: {
                 Text("Got It")
-                    .foregroundColor(Color.white)
-                    .font(.body)
+                    .foregroundColor(.white)
                     .fontWeight(.semibold)
                     .frame(maxWidth: .infinity)
             }
             .padding(.vertical, 18)
-            .frame(maxWidth: .infinity)
             .background(Color.primary500)
             .cornerRadius(16)
         }
         .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(
-            Color.secondary500
-        )
+        .background(Color.secondary500)
     }
 }
 
 #Preview {
-    QuizCompleteView()
+    QuizCompleteView(levelNumber: 0)
 }
 

@@ -18,8 +18,8 @@ enum Route: Hashable, Identifiable {
     case comingSoon
     case badge
     case streak
-    case quiz(levelId: UUID)
-    case roleplay(roleplayId: UUID)
+    case quiz(levelId: UUID, levelNumber: Int)
+    case roleplay(roleplayId: UUID, levelNumber: Int)
 }
 
 class NavigationRouter: ObservableObject {
@@ -71,19 +71,20 @@ class NavigationRouter: ObservableObject {
             BadgesView()
         case .streak:
             StreakView()
-        case .quiz(let levelId):
-            QuizViewWrapper(levelId: levelId)
-        case .roleplay(let roleplayId):
-            RoleplayView(roleplayId: roleplayId)
+        case .quiz(let levelId, let levelNumber):
+            QuizViewWrapper(levelId: levelId, levelNumber: levelNumber)
+        case .roleplay(let roleplayId, let levelNumber):
+            RoleplayView(roleplayId: roleplayId, levelNumber: levelNumber)
         }
     }
 }
 
 struct QuizViewWrapper: View {
     let levelId: UUID
+    let levelNumber: Int
     @Environment(\.modelContext) private var modelContext
     
     var body: some View {
-        UniversalQuizView(levelId: levelId, context: modelContext)
+        UniversalQuizView(levelId: levelId, context: modelContext, levelNumber: levelNumber)
     }
 }

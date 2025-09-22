@@ -35,13 +35,12 @@ struct HomeSheet: View {
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
             Button {
-                    // Gunakan level yang sudah dipass sebagai parameter
                 if level.contentType.lowercased() == "roleplay" {
                     if let roleplay = level.roleplays.first {
-                        router.navigate(to: .roleplay(roleplayId: roleplay.id))
+                        router.navigate(to: .roleplay(roleplayId: roleplay.id, levelNumber: level.levelNumber))
                     }
                 } else {
-                    router.navigate(to: .quiz(levelId: level.id))
+                    router.navigate(to: .quiz(levelId: level.id, levelNumber: level.levelNumber))
                 }
                 dismiss()
                     } label: {
