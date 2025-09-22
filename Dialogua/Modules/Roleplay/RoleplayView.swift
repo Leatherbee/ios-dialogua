@@ -25,26 +25,50 @@ struct RoleplayView: View {
                 Color(.background).ignoresSafeArea()
                 
                 VStack {
+                    // Back button - hanya ikon tanpa teks
+                    if viewModel.state != .loading {
+                        HStack {
+                            Button(action: {
+                                dismiss()
+                            }) {
+                                Image(systemName: "chevron.left")
+                                    .font(.system(size: 20, weight: .medium))
+                                    .foregroundColor(.primary)
+                                    .frame(width: 40, height: 40)
+                                    .background(Color(.systemBackground))
+                                    .clipShape(Circle())
+                                    .shadow(color: .black.opacity(0.1), radius: 2, x: 0, y: 1)
+                            }
+                            .padding(.leading, 20)
+                            
+                            Spacer()
+                        }
+                        .padding(.top, 10)
+                        .zIndex(1)
+                    }
+                    
+                    // Main content
                     switch viewModel.state {
                     case .loading:
                         ProgressView("Memuat roleplay...")
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                         
-                    case .intro:
-                        if viewModel.isShowingIntro {
-                            RoleplayIntroView {
-                                viewModel.startRoleplay()
-                            }
-                        }
-                        
                     case .npcTurn:
                         if let player = viewModel.player, let currentTurn = viewModel.currentTurn {
-                            RoleplayNpcTurnView(player: player, message: currentTurn.message)
+                            RoleplayNpcTurnView(
+                                player: player,
+                                message: currentTurn.message,
+                                showIntro: viewModel.isShowingIntro,
+                                onDismissIntro: {
+                                    viewModel.dismissIntro()
+                                }
+                            )
                         }
                         
                     case .userTurn:
                         RoleplayUserTurnView(
                             message: viewModel.expectedUserResponse,
+                            player: viewModel.player,
                             isRecording: $isRecording,
                             onRecord: {
                                 print("DEBUG: onRecord called")
@@ -57,7 +81,6 @@ struct RoleplayView: View {
                                 isRecording = false
                                 speechRecognizer.stopRecording()
                                 
-                                // Tunggu sebentar untuk memastikan transcript final sudah diterima
                                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
                                     let recognizedText = speechRecognizer.transcript
                                         .trimmingCharacters(in: .whitespacesAndNewlines)
@@ -65,14 +88,12 @@ struct RoleplayView: View {
                                     print("DEBUG: Final recognized text: '\(recognizedText)'")
                                     print("DEBUG: Transcript length: \(recognizedText.count)")
                                     
-                                    // Remove minimum length check - send any non-empty transcript
                                     if !recognizedText.isEmpty {
                                         Task {
                                             await viewModel.sendUserSpeech(message: recognizedText)
                                         }
                                     } else {
                                         print("DEBUG: Empty transcript, not sending to server")
-                                        // Reset state to allow retry
                                         viewModel.retryCurrentTurn()
                                     }
                                 }
@@ -82,7 +103,6 @@ struct RoleplayView: View {
                                 isRecording = false
                                 speechRecognizer.stopRecording()
                                 
-                                // Clear transcript immediately and don't wait for final recognition
                                 DispatchQueue.main.async {
                                     speechRecognizer.clearTranscript()
                                     print("DEBUG: Recording canceled, transcript cleared")
@@ -91,9 +111,7 @@ struct RoleplayView: View {
                         )
                         
                     case .completed:
-                        RoleplayCompletedView {
-                            dismiss()
-                        }
+                        QuizCompleteView()
                         
                     case .error:
                         VStack {
@@ -134,51 +152,90 @@ struct RoleplayView: View {
                     }
                 }
             )
+            .presentationDetents([.medium])
         }
         .navigationBarHidden(true)
     }
 }
 
-// ... existing code ...
+//struct RoleplayIntroView: View {
+//    var onStart: () -> Void
+//    
+//    var body: some View {
+//        RoleplayModalComponent(onDismiss: onStart)
+//    }
+//}
 
-// Tampilan intro roleplay
-struct RoleplayIntroView: View {
-    var onStart: () -> Void
-    
-    var body: some View {
-        RoleplayModalComponent(onDismiss: onStart)
-    }
-}
-
-// Tampilan untuk NPC turn
 struct RoleplayNpcTurnView: View {
     let player: AVPlayer
     let message: String
+    let showIntro: Bool
+    let onDismissIntro: () -> Void
     
     var body: some View {
-        VStack(spacing: 20) {
-            // Video player
-            VideoPlayer(player: player)
-                .frame(height: 300)
-                .cornerRadius(12)
-                .padding(.horizontal)
+        ZStack {
+            Color.black
+                .ignoresSafeArea(.all)
             
-            // Pesan NPC
-            Text(message)
-                .font(.title3)
-                .padding()
-                .background(Color.gray.opacity(0.1))
-                .cornerRadius(12)
-                .padding(.horizontal)
-            
-            Spacer()
+            GeometryReader { geometry in
+                ZStack {
+                    VideoPlayer(player: player)
+                        .aspectRatio(contentMode: .fill)
+                        .frame(width: geometry.size.width, height: geometry.size.height)
+                        .clipped()
+                        .onAppear {
+                            // Jika popup masih ditampilkan, pause video dan seek ke awal
+                            if showIntro {
+                                player.pause()
+                                player.seek(to: .zero)
+                            }
+                        }
+                    
+                    VStack {
+                        Spacer()
+                        
+                        // Bottom overlay dengan message - hanya tampil jika popup tidak ada
+                        if !showIntro {
+                            VStack(spacing: 20) {
+                                Text(message)
+                                    .font(.system(size: 18, weight: .medium))
+                                    .foregroundColor(.white)
+                                    .multilineTextAlignment(.center)
+                                    .padding(.horizontal, 20)
+                                    .padding(.vertical, 16)
+                                    .background(
+                                        RoundedRectangle(cornerRadius: 16)
+                                            .fill(Color.black.opacity(0.6))
+                                    )
+                                    .padding(.horizontal, 20)
+                                
+                                // Loading indicator atau instruksi
+                                Text("Listen to the NPC...")
+                                    .font(.system(size: 16))
+                                    .foregroundColor(.white.opacity(0.8))
+                            }
+                            .padding(.bottom, max(geometry.safeAreaInsets.bottom + 30, 50))
+                        }
+                    }
+                    
+                    // Popup intro overlay
+                    if showIntro {
+                        Color.black.opacity(0.7)
+                            .ignoresSafeArea(.all)
+                        
+                        RoleplayModalComponent(onDismiss: onDismissIntro)
+                    }
+                }
+            }
         }
-        .padding(.top, 20)
+        .ignoresSafeArea(.all)
     }
 }
 
+
 struct RoleplayUserTurnView: View {
     let message: String
+    let player: AVPlayer?
     @Binding var isRecording: Bool
     var onRecord: () -> Void
     var onStopRecord: () -> Void
@@ -189,114 +246,178 @@ struct RoleplayUserTurnView: View {
     @State private var dragOffset: CGSize = .zero
     @State private var isDraggedToCancel = false
     @State private var timer: Timer?
-    @State private var isCanceled = false // Track if recording was canceled
+    @State private var isCanceled = false
     
     private let maxRecordingDuration: TimeInterval = 30.0
     private let cancelThreshold: CGFloat = 100
     
     var body: some View {
-        VStack(spacing: 20) {
-            Spacer()
+        ZStack {
+            Color.black
+                .ignoresSafeArea(.all)
             
-            Text("Try saying the sentence below!")
-                .font(.headline)
-                .padding(.bottom, 10)
-            
-            // Pesan yang harus diucapkan user
-            Text("\"\(message)\"")
-                .font(.title3)
-                .padding()
-                .background(Color.gray.opacity(0.1))
-                .cornerRadius(12)
-                .padding(.horizontal)
-            
-            Spacer()
-            
-            // Recording duration indicator
-            if isRecording {
-                VStack(spacing: 8) {
-                    Text("Recording...")
-                        .font(.caption)
-                        .foregroundColor(.red)
-                    
-                    Text(String(format: "%.1fs", recordingDuration))
-                        .font(.caption2)
-                        .foregroundColor(.gray)
-                    
-                    // Progress bar
-                    ProgressView(value: recordingDuration, total: maxRecordingDuration)
-                        .progressViewStyle(LinearProgressViewStyle(tint: .red))
-                        .frame(width: 100)
-                }
-                .padding(.bottom, 10)
-            }
-            
-            // Cancel hint area
-            if isRecording && dragOffset.height < -50 {
-                VStack {
-                    Image(systemName: "xmark.circle.fill")
-                        .font(.system(size: 30))
-                        .foregroundColor(.red)
-                    Text("Release to cancel")
-                        .font(.caption)
-                        .foregroundColor(.red)
-                }
-                .padding(.bottom, 20)
-                .opacity(isDraggedToCancel ? 1.0 : 0.7)
-            }
-            
-            // Tombol rekam dengan hold-to-talk
-            ZStack {
-                Circle()
-                    .fill(isRecording ? Color.red : Color(red: 0.05, green: 0.31, blue: 0.31))
-                    .frame(width: 80, height: 80)
-                    .scaleEffect(isRecording ? 1.2 : 1.0)
-                    .opacity(isRecording ? 0.8 : 1.0)
-                    .animation(.easeInOut(duration: 0.6).repeatForever(autoreverses: true), value: isRecording)
-                
-                Image(systemName: "mic.fill")
-                    .font(.system(size: 30))
-                    .foregroundColor(.white)
-                    .scaleEffect(isRecording ? 1.1 : 1.0)
-            }
-            .offset(dragOffset)
-            .gesture(
-                DragGesture(minimumDistance: 0)
-                    .onChanged { value in
-                        if !isRecording {
-                            // Start recording on first touch
-                            startRecording()
-                        }
+            GeometryReader { geometry in
+                ZStack {
+                    if let player = player {
+                        VideoPlayer(player: player)
+                            .aspectRatio(contentMode: .fill)
+                            .frame(width: geometry.size.width, height: geometry.size.height)
+                            .clipped()
+                            .onAppear {
+                                player.pause()
+                                if let duration = player.currentItem?.duration {
+                                    player.seek(to: duration)
+                                }
+                            }
+                    } else {
+                        Rectangle()
+                            .fill(
+                                LinearGradient(
+                                    gradient: Gradient(colors: [Color.blue.opacity(0.3), Color.purple.opacity(0.3)]),
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                )
+                            )
                         
-                        dragOffset = value.translation
-                        isDraggedToCancel = value.translation.height < -cancelThreshold
+                        VStack {
+                            Image(systemName: "person.circle.fill")
+                                .font(.system(size: 120))
+                                .foregroundColor(.white.opacity(0.6))
+                            Text("NPC")
+                                .font(.title)
+                                .foregroundColor(.white.opacity(0.8))
+                        }
                     }
-                    .onEnded { value in
-                        withAnimation(.spring()) {
-                            dragOffset = .zero
-                        }
+                    
+                    VStack {
                         
-                        if isRecording {
-                            if value.translation.height < -cancelThreshold {
-                                // Cancel recording
-                                cancelRecording()
-                            } else {
-                                // Stop and send recording
-                                stopRecording()
+                        Spacer()
+                        
+                        VStack(spacing: 20) {
+                            Text("Try saying the sentence below!")
+                                .font(.system(size: 18, weight: .semibold))
+                                .foregroundColor(.white)
+                            
+                            Text("\"\(message)\"")
+                                .font(.system(size: 16, weight: .medium))
+                                .foregroundColor(.white)
+                                .multilineTextAlignment(.center)
+                                .padding(.horizontal, 20)
+                                .padding(.vertical, 16)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 16)
+                                        .fill(Color.black.opacity(0.6))
+                                )
+                                .padding(.horizontal, 20)
+                            
+                            if isRecording {
+                                VStack(spacing: 12) {
+                                    HStack(spacing: 8) {
+                                        Circle()
+                                            .fill(Color.red)
+                                            .frame(width: 8, height: 8)
+                                            .scaleEffect(isRecording ? 1.2 : 0.8)
+                                            .animation(.easeInOut(duration: 0.6).repeatForever(autoreverses: true), value: isRecording)
+                                        
+                                        Text("Recording...")
+                                            .font(.system(size: 14, weight: .medium))
+                                            .foregroundColor(.white)
+                                    }
+                                    
+                                    Text(String(format: "%.1fs", recordingDuration))
+                                        .font(.system(size: 12, weight: .medium))
+                                        .foregroundColor(.white.opacity(0.8))
+                                }
+                                .padding(.horizontal, 20)
+                                .padding(.vertical, 12)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 12)
+                                        .fill(Color.black.opacity(0.6))
+                                )
+                            }
+                            
+                            if isRecording && isDraggedToCancel {
+                                VStack(spacing: 8) {
+                                    Image(systemName: "xmark.circle.fill")
+                                        .font(.system(size: 30))
+                                        .foregroundColor(.red)
+                                    Text("Release to cancel")
+                                        .font(.system(size: 14, weight: .medium))
+                                        .foregroundColor(.red)
+                                }
+                                .padding(.horizontal, 20)
+                                .padding(.vertical, 12)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 12)
+                                        .fill(Color.black.opacity(0.6))
+                                )
+                            }
+                            
+                            VStack(spacing: 12) {
+                                ZStack {
+                                    if isRecording {
+                                        Circle()
+                                            .stroke(Color.white.opacity(0.3), lineWidth: 2)
+                                            .frame(width: 100, height: 100)
+                                            .scaleEffect(isRecording ? 1.3 : 1.0)
+                                            .opacity(isRecording ? 0 : 1)
+                                            .animation(.easeOut(duration: 1.0).repeatForever(autoreverses: false), value: isRecording)
+                                    }
+                                    
+                                    Circle()
+                                        .fill(isRecording ? Color.red : Color.white)
+                                        .frame(width: 80, height: 80)
+                                        .scaleEffect(isRecording ? 1.1 : 1.0)
+                                        .shadow(color: .black.opacity(0.3), radius: 8, x: 0, y: 4)
+                                    
+                                    Image(systemName: "mic.fill")
+                                        .font(.system(size: 32))
+                                        .foregroundColor(isRecording ? .white : .black)
+                                }
+                                .offset(dragOffset)
+                                .gesture(
+                                    DragGesture(minimumDistance: 0)
+                                        .onChanged { value in
+                                            if !isRecording {
+                                                startRecording()
+                                            }
+                                            
+                                            dragOffset = value.translation
+                                            isDraggedToCancel = value.translation.height < -cancelThreshold
+                                        }
+                                        .onEnded { value in
+                                            withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
+                                                dragOffset = .zero
+                                            }
+                                            
+                                            if isRecording {
+                                                if value.translation.height < -cancelThreshold {
+                                                    cancelRecording()
+                                                } else {
+                                                    stopRecording()
+                                                }
+                                            }
+                                        }
+                                )
+                                
+                                Text("Hold to speak!")
+                                    .font(.system(size: 16, weight: .medium))
+                                    .foregroundColor(.white)
+                                
+                                if isRecording && !isDraggedToCancel {
+                                    Text("Drag up to cancel")
+                                        .font(.system(size: 12))
+                                        .foregroundColor(.white.opacity(0.7))
+                                }
                             }
                         }
+                        .padding(.bottom, max(geometry.safeAreaInsets.bottom + 20, 40))
                     }
-            )
-            .padding(.bottom, 20)
-            
-            Text(isRecording ?
-                 (isDraggedToCancel ? "Release to cancel" : "Hold to speak, drag up to cancel") :
-                 "Hold to record")
-                .font(.caption)
-                .foregroundColor(.gray)
-                .padding(.bottom, 40)
-                .multilineTextAlignment(.center)
+                }
+                .frame(width: geometry.size.width, height: geometry.size.height)
+            }
         }
+        .ignoresSafeArea(.all)
         .onDisappear {
             stopTimer()
         }
@@ -306,17 +427,15 @@ struct RoleplayUserTurnView: View {
         guard !isRecording else { return }
         
         print("DEBUG: Starting recording...")
-        isCanceled = false // Reset cancel flag
+        isCanceled = false
         recordingStartTime = Date()
         recordingDuration = 0
         onRecord()
         
-        // Start timer for duration tracking
         timer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { _ in
             if let startTime = recordingStartTime {
                 recordingDuration = Date().timeIntervalSince(startTime)
                 
-                // Auto-stop after max duration
                 if recordingDuration >= maxRecordingDuration {
                     stopRecording()
                 }
@@ -330,7 +449,6 @@ struct RoleplayUserTurnView: View {
         print("DEBUG: Stopping recording after \(recordingDuration)s")
         stopTimer()
         
-        // Remove minimum duration check - send any recording
         onStopRecord()
     }
     
@@ -338,7 +456,7 @@ struct RoleplayUserTurnView: View {
         guard isRecording else { return }
         
         print("DEBUG: Canceling recording")
-        isCanceled = true // Set cancel flag
+        isCanceled = true
         stopTimer()
         onCancel?()
     }
@@ -351,7 +469,6 @@ struct RoleplayUserTurnView: View {
     }
 }
 
-// Tampilan setelah roleplay selesai
 struct RoleplayCompletedView: View {
     var onDismiss: () -> Void
     
@@ -385,7 +502,6 @@ struct RoleplayCompletedView: View {
     }
 }
 
-// Sheet feedback
 struct RoleplayFeedbackSheet: View {
     let type: FeedbackType
     let feedback: String
@@ -440,6 +556,13 @@ struct RoleplayFeedbackSheet: View {
         .padding()
         .frame(minHeight: 140)
     }
+}
+
+extension Color {
+    static let reelsBackground = Color.black
+    static let reelsOverlay = Color.black.opacity(0.4)
+    static let reelsText = Color.white
+    static let reelsAccent = Color.white
 }
 
 #Preview {

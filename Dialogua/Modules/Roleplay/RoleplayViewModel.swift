@@ -13,7 +13,6 @@ import SwiftData
 
 enum RoleplayState {
     case loading
-    case intro
     case npcTurn
     case userTurn
     case completed
@@ -71,7 +70,8 @@ class RoleplayViewModel: ObservableObject {
             if let roleplay = try context.fetch(descriptor).first {
                 // Gunakan data dari Core Data
                 self.allTurns = roleplay.turns.sorted { $0.turnOrder < $1.turnOrder }
-                self.state = .intro
+                // Langsung ke NPC turn pertama dengan popup
+                self.startRoleplay()
             } else {
                 // Fallback ke API jika tidak ditemukan di Core Data
                 await loadFromAPI()
@@ -92,8 +92,10 @@ class RoleplayViewModel: ObservableObject {
                 
                 switch result {
                 case .success(let response):
-                    // Convert NpcTurn to Turn dan urutkan berdasarkan turnOrder
-                    self.allTurns = response.npcTurns.map { npcTurn in
+                    print("✅ Successfully loaded \(response.npcTurns.count) NPC turns")
+                    
+                    // Convert API response to Turn objects
+                    let npcTurns = response.npcTurns.map { npcTurn in
                         Turn(
                             id: npcTurn.id,
                             turnOrder: npcTurn.turnOrder,
@@ -101,9 +103,11 @@ class RoleplayViewModel: ObservableObject {
                             message: npcTurn.message,
                             videoUrl: npcTurn.videoUrl
                         )
-                    }.sorted { $0.turnOrder < $1.turnOrder }
+                    }
                     
-                    self.state = .intro
+                    self.allTurns = npcTurns.sorted { $0.turnOrder < $1.turnOrder }
+                    // Langsung ke NPC turn pertama dengan popup
+                    self.startRoleplay()
                     continuation.resume()
                     
                 case .failure(let error):
@@ -116,15 +120,20 @@ class RoleplayViewModel: ObservableObject {
     }
     
     func startRoleplay() {
-        isShowingIntro = false
-        // Mulai dengan NPC turn pertama
+        // Mulai dengan NPC turn pertama dan popup akan ditampilkan
         if let firstNpcTurn = allTurns.first(where: { $0.speaker == "npc" }) {
             if let index = allTurns.firstIndex(where: { $0.id == firstNpcTurn.id }) {
                 currentTurnIndex = index
                 state = .npcTurn
+                isShowingIntro = true // Popup akan muncul di NPC turn
                 playCurrentVideo()
             }
         }
+    }
+    
+    func dismissIntro() {
+        isShowingIntro = false
+        playCurrentVideo()
     }
     
     func playCurrentVideo() {
