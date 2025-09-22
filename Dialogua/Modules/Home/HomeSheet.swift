@@ -32,9 +32,10 @@ struct HomeSheet: View {
                 .font(.body)
                 .fontWeight(.regular)
                 .frame(maxWidth: .infinity, alignment: .leading)
-            
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
             Button {
-                // Gunakan level yang sudah dipass sebagai parameter
+                    // Gunakan level yang sudah dipass sebagai parameter
                 if level.contentType.lowercased() == "roleplay" {
                     if let roleplay = level.roleplays.first {
                         router.navigate(to: .roleplay(roleplayId: roleplay.id))
@@ -43,22 +44,22 @@ struct HomeSheet: View {
                     router.navigate(to: .quiz(levelId: level.id))
                 }
                 dismiss()
-                } label: {
-                    Text("Start Exercise")
-                        .font(.system(size: 17, weight: .semibold))
-                        .foregroundColor(Color.white)
-                }
-                .padding(.vertical, 18)
-                .frame(maxWidth: .infinity)
-                .background(Color.primary500)
-                .cornerRadius(16)
+                    } label: {
+                        Text("Start Exercise")
+                            .font(.system(size: 17, weight: .semibold))
+                            .foregroundColor(Color.white)
+                    }
+                    .padding(.vertical, 18)
+                    .frame(maxWidth: .infinity)
+                    .background(Color.primary500)
+                    .cornerRadius(16)
             }
             .padding()
         }
     }
     
     //#Preview {
-    //    HomeSheet(level: Level(
+        //    HomeSheet(level: Level(
     //        id: UUID(),
     //        levelNumber: 1,
     //        levelDescription: "Belajar dasar-dasar percakapan",

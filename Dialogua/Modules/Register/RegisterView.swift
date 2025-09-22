@@ -23,6 +23,7 @@ struct RegisterView: View {
                     .font(.caption)
                     .background(Color(.white))
                     .cornerRadius(8)
+                    .frame(height: 60)
                     .overlay {
                         RoundedRectangle(cornerRadius: 8)
                             .inset(by: 0.5)
@@ -32,6 +33,7 @@ struct RegisterView: View {
                     .padding(16)
                     .font(.caption)
                     .background(Color(.white))
+                    .frame(height: 60)
                     .cornerRadius(8)
                     .overlay {
                         RoundedRectangle(cornerRadius: 8)
@@ -39,11 +41,13 @@ struct RegisterView: View {
                             .stroke(Color(.grey200), lineWidth: 1)
                     }
                 TextField("Email address*", text: $vm.RegisterEntity.email)
+                    .autocapitalization(.none)
                     .padding(16)
                     .keyboardType(.emailAddress)
                     .font(.caption)
                     .textContentType(.emailAddress)
                     .background(Color(.white))
+                    .frame(height: 60)
                     .cornerRadius(8)
                     .overlay {
                         RoundedRectangle(cornerRadius: 8)
@@ -70,12 +74,22 @@ struct RegisterView: View {
                 }
                 .padding(16)
                 .background(Color(.white))
+                .frame(height: 60)
                 .cornerRadius(8)
                 .overlay {
                     RoundedRectangle(cornerRadius: 8)
                         .inset(by: 0.5)
                         .stroke(Color(.grey200), lineWidth: 1)
-                }            }
+                }
+            }
+            if vm.errorMessage != nil {
+                VStack {
+                    Text("*Form tidak lengkap")
+                        .font(.footnote)
+                        .foregroundColor(Color.wrong500)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
            
             RegisterPolicyView()
             VStack(spacing: 16) {

@@ -5,12 +5,15 @@
 //  Created by Filza Rizki Ramadhan on 10/09/25.
 //
 import SwiftUI
+import SwiftData
 
 struct HomeView: View {
     @StateObject private var viewModel = HomeViewModel()
     @Environment(\.modelContext) private var modelContext
     @EnvironmentObject var router: NavigationRouter
     
+    @Query private var profiles: [UserProfile]
+    @EnvironmentObject var networkMonitor: NetworkMonitor
     let columns = [
         GridItem(.flexible()),
         GridItem(.flexible())
@@ -21,18 +24,46 @@ struct HomeView: View {
     var body: some View {
         ZStack {
             VStack(spacing: 16){
+                if !networkMonitor.isConnected {
+                    HStack(spacing: 10){
+                        Image("offline")
+                            .resizable()
+                            .frame(width: 22, height: 20)
+                        Text("You are offline")
+                            .font(.system(size: 17))
+                            .foregroundColor(Color.grey200)
+                    }
+                    .padding(.vertical, 4)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    
+                }
                 HomeHeader()
                 ScrollView {
                     LazyVGrid(columns: columns, alignment: .leading, spacing: 16){
                         LazyVGrid(columns: columns1, spacing: 44) {
                             ForEach(viewModel.getOddLevels(), id: \.id) { level in
-                                HomeCardLevel(level: level, status: .completed, actionButton: {viewModel.showSheets(level: level)})
+                                if level.levelNumber < (profiles.first?.currentLevel ?? 0) + 1{
+                                    HomeCardLevel(level: level, status: .completed, actionButton: {viewModel.showSheets(level: level)})
+                                } else if level.levelNumber == (profiles.first?.currentLevel ?? 0) + 1 {
+                                    HomeCardLevel(level: level, status: .onProgress, actionButton: {viewModel.showSheets(level: level)})
+                                }
+                                else {
+                                    HomeCardLevel(level: level, status: .locked, actionButton: {})
+                                }
+                               
                             }
                             
                         }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                         LazyVGrid(columns: columns1, spacing: 82) {
                             ForEach(viewModel.getEvenLevels(), id: \.id) { level in
-                                HomeCardLevel(level: level, status: .completed, actionButton: {viewModel.showSheets(level: level)})
+                                if level.levelNumber < (profiles.first?.currentLevel ?? 0) + 1 {
+                                    HomeCardLevel(level: level, status: .completed, actionButton: {viewModel.showSheets(level: level)})
+                                } else if level.levelNumber == (profiles.first?.currentLevel ?? 0) + 1 {
+                                    HomeCardLevel(level: level, status: .onProgress, actionButton: {viewModel.showSheets(level: level)})
+                                }
+                                else {
+                                    HomeCardLevel(level: level, status: .locked, actionButton: {})
+                                }
                             }
                             
                         }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -68,7 +99,7 @@ struct HomeView: View {
         }
         .sheet(isPresented: $viewModel.showSheet) {
             HomeSheet(level: viewModel.selectedLevel!)
-                .presentationDetents([.height(200)])
+                .presentationDetents([.height(230)])
                 .presentationDragIndicator(.visible)
                 .environmentObject(router)
         }

@@ -6,9 +6,14 @@
 //
 
 import SwiftUI
+import SwiftData
 struct HomeHeader: View {
-    @State private var progressFraction: CGFloat = 0.25
-    @ObservedObject private var user = UserData.shared
+    @State private var progressFraction: CGFloat = 0.0
+    @Environment(\.modelContext) private var modelContext
+    @Query private var profiles: [UserProfile]
+    @EnvironmentObject private var router: NavigationRouter
+    @State private var userActivityService: UserActivityService? = nil
+    
     var body: some View {
         VStack(spacing: 18){
             HStack{
@@ -18,7 +23,7 @@ struct HomeHeader: View {
                         .multilineTextAlignment(.leading)
                         .foregroundColor(Color(.black))
                         .frame(maxWidth: .infinity, alignment: .leading)
-                    Text("\(user.first_name)")
+                    Text(profiles.first?.firstName ?? "")
                         .font(.system(size: 15, weight: .semibold))
                         .foregroundColor(Color(.black))
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -26,8 +31,13 @@ struct HomeHeader: View {
                 Spacer()
                 HStack(spacing: 4){
                     Image("fire")
-                    Text("1")
-                        .font(.title3)
+                    if let service = userActivityService {
+                        Text("\(service.calculateStreak())")
+                            .font(.title3)
+                    } else {
+                        Text("0")
+                            .font(.title3)
+                    }
                     Image(systemName: "chevron.right")
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundColor(Color(.black))
@@ -39,22 +49,27 @@ struct HomeHeader: View {
             }
             .frame(maxWidth: .infinity)
             HStack(spacing: 8){
-                HStack(spacing: 8){
-                    Image("level-1")
-                        .resizable()
-                        .frame(width: 18, height: 18)
-                    Text("A1")
-                        .font(.system(size: 15, weight: .semibold))
-                    Image(systemName: "chevron.right")
-                        .font(.system(size: 16, weight: .semibold))
-                        .foregroundColor(Color(.grey300))
+                Button {
+                    router.navigate(to: .badge)
+                } label: {
+                    HStack(spacing: 8){
+                        Image("level-1")
+                            .resizable()
+                            .frame(width: 18, height: 18)
+                        Text("A1")
+                            .font(.system(size: 15, weight: .semibold))
+                        Image(systemName: "chevron.right")
+                            .font(.system(size: 16, weight: .semibold))
+                            .foregroundColor(Color(.grey300))
+                            .cornerRadius(20)
+                    }.padding(8)
+                        .background(Color.white.opacity(0.5))
                         .cornerRadius(20)
-                }.padding(8)
-                    .background(Color.white.opacity(0.5))
-                    .cornerRadius(20)
+                }
+                
                 
                 VStack(spacing: 8){
-                    Text("You are now in Chapter 1, level 2")
+                    Text("You are now in Chapter 1, level \((profiles.first?.currentLevel ?? 0) + 1)")
                         .font(.system(size: 13))
                         .frame(maxWidth: .infinity, alignment: .leading)
                     GeometryReader{ geo in
@@ -89,6 +104,18 @@ struct HomeHeader: View {
         .shadow(color: .black.opacity(0.02), radius: 14.5, x: -37, y: 31)
         .shadow(color: .black.opacity(0), radius: 17, x: -66, y: 56)
         .shadow(color: .black.opacity(0), radius: 19, x: -103, y: 87)
+        .onAppear {
+            if userActivityService == nil {
+                userActivityService = UserActivityService(modelContext: modelContext)
+            }
+            if profiles.isEmpty {
+                let profile = UserProfile()
+                modelContext.insert(profile)
+                try? modelContext.save()
+            }
+            let currentLevel = profiles.first?.currentLevel ?? 0
+            progressFraction = CGFloat(currentLevel) / 10.0
+        }
     }
 }
 

@@ -9,16 +9,14 @@ import SwiftUI
 struct ContentView: View {
     @StateObject private var router = NavigationRouter()
     @StateObject private var authManager = AuthManager()
-    @StateObject private var userData = UserData.shared
+    @ObservedObject private var networkMonitor = NetworkMonitor.shared
+    @ObservedObject private var userData = UserData.shared
     @State private var token = TokenConfig()
     @State private var fetchData = FetchData()
     @Environment(\.modelContext) private var modelContext
     @State private var showSplash = true
-    
     @AppStorage("hasFetchedData") private var hasFetchedData: Bool = false
-//    init(){
-//        token.deleteToken()
-//    }
+
     var body: some View {
         NavigationStack(path: $router.path) {
             ZStack {
@@ -33,14 +31,18 @@ struct ContentView: View {
                         OnboardingView()
                             .transition(.opacity)
                     }
-                   
+                    
                 }
             }
             .onAppear{
-                Task{
-                    await fetchData.fetchLevel(modelContext: modelContext)
-                    hasFetchedData = true
+                if !userData.isFetch {
+                    Task{
+                        await fetchData.fetchLevel(modelContext: modelContext)
+                        hasFetchedData = true
+                        userData.isFetch = true
+                    }
                 }
+                
             }
             .navigationDestination(for: Route.self) { route in
                 router.view(for: route)
@@ -58,6 +60,7 @@ struct ContentView: View {
         .environmentObject(router)
         .environmentObject(authManager)
         .environmentObject(userData)
+        .environmentObject(networkMonitor)
     }
     private var mainTabView: some View {
         TabView {

@@ -8,6 +8,9 @@ packages:
   Alamofire:
     url: https://github.com/Alamofire/Alamofire.git
     from: 5.10.2
+  SwiftKeychainWrapper:
+    url: https://github.com/jrendel/SwiftKeychainWrapper.git
+    from: 4.0.1
 
 settings:
   base:

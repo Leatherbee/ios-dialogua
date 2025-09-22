@@ -14,7 +14,7 @@ enum Status {
 
 
 struct HomeCardLevel: View {
-    @State var level: Level
+    @Bindable var level: Level
     @State var status: Status
     @State var actionButton: () -> Void    
     @ViewBuilder

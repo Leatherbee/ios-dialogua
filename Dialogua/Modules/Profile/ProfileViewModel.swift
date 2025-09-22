@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import SwiftData
 
 class ProfileViewModel: ObservableObject {
     
@@ -14,6 +15,22 @@ class ProfileViewModel: ObservableObject {
     }
     func goToStreak(router: NavigationRouter){
         router.navigate(to: .streak)
+    }
+    
+    func logoutAttempt(authManager: AuthManager, context: ModelContext) async {
+        do {
+            try context.delete(model: UserProfile.self)
+
+            try context.save()
+            authManager.logout()
+            print("🗑 Semua data lokal berhasil dihapus")
+            
+            
+            print("✅ Logout berhasil, user state direset")
+        } catch {
+            print("❌ Error saat logout:", error)
+        }
+        
     }
 }
 

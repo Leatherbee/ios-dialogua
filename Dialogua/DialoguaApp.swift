@@ -10,7 +10,7 @@ import SwiftData
 @main
 struct DialoguaApp: App {
     var sharedModelContainer: ModelContainer = {
-        let schema = Schema([ Level.self, Quizz.self, Program.self, Quizzes.self, Options.self, MatchingPairs.self, Medias.self, Program.self ])
+        let schema = Schema([ Level.self, Quizz.self, Program.self, Quizzes.self, Options.self, MatchingPairs.self, Medias.self, Program.self, UserProfile.self, UserActivity.self ])
         let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
         return try! ModelContainer(for: schema, configurations: [config])
     }()
