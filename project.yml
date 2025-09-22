@@ -10,7 +10,7 @@ packages:
     from: 5.10.2
   SwiftKeychainWrapper:
     url: https://github.com/jrendel/SwiftKeychainWrapper.git
-    exact: 4.0.1
+    from: 4.0.1
 
 settings:
   base:

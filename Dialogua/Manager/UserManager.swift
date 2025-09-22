@@ -11,6 +11,7 @@ class UserData: ObservableObject {
     @Published var last_name: String = ""
     @Published var email: String = ""
     @Published var currentLevel: Int = 1
+    @Published var isFetch: Bool = false
     
     static let shared = UserData()
 }

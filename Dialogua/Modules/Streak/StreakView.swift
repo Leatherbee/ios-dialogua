@@ -6,8 +6,12 @@
 //
 
 import SwiftUI
-
+import SwiftData
 struct StreakView: View {
+    @Environment(\.modelContext) private var modelContext
+    @EnvironmentObject private var router: NavigationRouter
+    @State private var userActivityService: UserActivityService? = nil
+    @Query private var profiles: [UserProfile]
     var columns = [
         GridItem(.flexible()),
         GridItem(.flexible()),
@@ -22,107 +26,70 @@ struct StreakView: View {
             Spacer()
             VStack(spacing: 32){
                 VStack(spacing: 4){
-                    ZStack{
-                        Image("fire")
-                            .resizable()
-                            .frame(maxWidth: 105, maxHeight: 140)
-                        Text("1")
-                            .foregroundColor(Color.white)
-                            .font(.system(size: 100, weight: .semibold))
+                    ZStack {
+                        if (userActivityService?.calculateStreak() ?? 0) == 0 {
+                            Image("flame-gray")
+                                .resizable()
+                                .frame(maxWidth: 105, maxHeight: 140)
+                        } else if let streak = userActivityService?.calculateStreak() {
+                            Image("fire")
+                                .resizable()
+                                .frame(maxWidth: 105, maxHeight: 140)
+                            Text("\(streak)")
+                                .foregroundColor(.white)
+                                .font(.system(size: 100, weight: .semibold))
+                        }
                     }
+
                     Text("Day Streak this week!")
                         .font(.system(size: 28, weight: .bold))
                         .foregroundColor(Color.black)
                 }
-                VStack(spacing: 16){
+                VStack(spacing: 16) {
+                    let calendar = Calendar.current
+                    let today = calendar.startOfDay(for: Date())
+                    let startOfWeek = calendar.date(from: calendar.dateComponents([.yearForWeekOfYear, .weekOfYear], from: today))!
+                    let days = (0..<7).compactMap { calendar.date(byAdding: .day, value: $0, to: startOfWeek) }
+                    let activitiesThisWeek = userActivityService?.activitiesThisWeek() ?? []
+
                     LazyVGrid(columns: columns) {
-                        VStack{
-                            Text("Sun")
-                                .font(.system(size: 17, weight: .semibold))
-                                .multilineTextAlignment(.center)
-                                .foregroundColor(Color(red: 0.98, green: 0.5, blue: 0.14))
-                            Spacer()
-                            Image("fire")
-                                .resizable()
-                                .frame(width: 31, height: 38)
-                        }
-                        VStack{
-                            Text("Mon")
-                                .font(.system(size: 17, weight: .semibold))
-                                .multilineTextAlignment(.center)
-                                .foregroundColor(Color.grey300)
-                            Circle()
-                                .frame(width: 35, height: 35)
-                                .foregroundColor(Color.white)
-                            
-                        }
-                        VStack{
-                            Text("Tue")
-                                .font(.system(size: 17, weight: .semibold))
-                                .multilineTextAlignment(.center)
-                                .foregroundColor(Color.grey300)
-                            Circle()
-                                .frame(width: 35, height: 35)
-                                .foregroundColor(Color.white)
-                            
-                        }
-                        VStack{
-                            Text("Wed")
-                                .font(.system(size: 17, weight: .semibold))
-                                .multilineTextAlignment(.center)
-                                .foregroundColor(Color.grey300)
-                            Circle()
-                                .frame(width: 35, height: 35)
-                                .foregroundColor(Color.white)
-                            
-                        }
-                        VStack{
-                            Text("Thu")
-                                .font(.system(size: 17, weight: .semibold))
-                                .multilineTextAlignment(.center)
-                                .foregroundColor(Color.grey300)
-                            Circle()
-                                .frame(width: 35, height: 35)
-                                .foregroundColor(Color.white)
-                        }
-                        VStack{
-                            Text("Fri")
-                                .font(.system(size: 17, weight: .semibold))
-                                .multilineTextAlignment(.center)
-                                .foregroundColor(Color.grey300)
-                            Circle()
-                                .frame(width: 35, height: 35)
-                                .foregroundColor(Color.white)
-                        }
-                        VStack{
-                            Text("Sat")
-                                .font(.system(size: 17, weight: .semibold))
-                                .multilineTextAlignment(.center)
-                                .foregroundColor(Color.grey300)
-                            Circle()
-                                .frame(width: 35, height: 35)
-                                .foregroundColor(Color.white)
+                        ForEach(days, id: \.self) { day in
+                            let dayName = calendar.shortWeekdaySymbols[calendar.component(.weekday, from: day) - 1]
+                            let isActive = activitiesThisWeek.contains { $0 == day }
+                            let isPast = day < today
+
+                            VStack {
+                                Text(dayName.prefix(3)) // Sun, Mon, Tue...
+                                    .font(.system(size: 17, weight: .semibold))
+                                    .foregroundColor(isActive ? Color(red: 0.98, green: 0.5, blue: 0.14) : Color.grey300)
+
+                                if isActive {
+                                    Image("fire")
+                                        .resizable()
+                                        .frame(width: 31, height: 38)
+                                } else if isPast {
+                                    ZStack{
+                                        Circle()
+                                            .frame(width: 35, height: 35)
+                                            .foregroundColor(.white)
+                                        Image("not-streak")
+                                            .resizable()
+                                            .frame(width: 30, height: 30)
+                                    }
+                                    
+                                } else {
+                                    Circle()
+                                        .frame(width: 35, height: 35)
+                                        .foregroundColor(.white)
+                                }
+                            }
                         }
                     }
-                    Rectangle()
-                        .frame(maxWidth: .infinity, maxHeight: 1)
-                        .foregroundColor(Color.grey200)
-                    VStack(spacing: 8){
-                        Text("Longest Streak: 1")
-                            .font(.system(size: 17, weight: .semibold))
-                            .foregroundColor(Color.black)
-                        Text("Consistency is the secret to success. Every day you return, you build momentum. Keep it going and make your streak unbreakable!")
-                            .lineLimit(nil)
-                            .multilineTextAlignment(.center)
-                            .foregroundColor(Color.grey300)
-                            .frame(maxWidth: .infinity, alignment: .center)
-                    }.padding()
-                        .background(Color.white)
-                        .cornerRadius(16)
                 }.padding()
+
                 Spacer()
                 Button{
-                    
+                    router.navigateBack()
                 } label: {
                     Text("Close")
                         .font(.body)
@@ -135,10 +102,16 @@ struct StreakView: View {
                 .frame(maxWidth: .infinity)
                 .cornerRadius(16)
             }
-        }.padding()
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background(Color.secondary500)
-            .navigationTitle("Streak")
+        }
+        .padding()
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.secondary500)
+        .navigationTitle("Streak")
+        .onAppear{
+            if userActivityService == nil {
+                userActivityService = UserActivityService(modelContext: modelContext)
+            }
+        }
     }
 }
 

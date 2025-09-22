@@ -13,6 +13,7 @@ struct LoginView: View {
     @State private var showAlert = false
     @State private var isPasswordVisible = false
     @EnvironmentObject private var router: NavigationRouter
+    @Environment(\.modelContext) private var modelContext
     @EnvironmentObject private var AuthManager: AuthManager
     var body: some View {
         VStack(spacing: 24) {
@@ -28,10 +29,12 @@ struct LoginView: View {
             }
             VStack {
                 TextField("Email", text: $vm.LoginEntity.email)
+                    .autocapitalization(.none)
                     .padding()
                     .font(.caption)
                     .keyboardType(.emailAddress)
                     .textContentType(.emailAddress)
+                    .frame(height: 60)
                     .overlay {
                         RoundedRectangle(cornerRadius: 8)
                             .inset(by: 0.5)
@@ -58,12 +61,22 @@ struct LoginView: View {
                 .padding(16)
                 .background(Color(.white))
                 .cornerRadius(8)
+                .frame(height: 60)
                 .overlay {
                     RoundedRectangle(cornerRadius: 8)
                         .inset(by: 0.5)
                         .stroke(Color(.grey200), lineWidth: 1)
                 }
             }
+            if vm.errorMessage != nil {
+                VStack {
+                    Text("*Email atau password salah")
+                        .font(.footnote)
+                        .foregroundColor(Color.wrong500)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+            
             VStack{
                 Button("Forgot Password?"){
                     
@@ -76,8 +89,10 @@ struct LoginView: View {
             VStack(spacing: 16){
                 Button{
                     Task {
-                        await vm.loginAtempt(authManager: AuthManager)
-                        router.clearNavigate()
+                        await vm.loginAtempt(authManager: AuthManager, context: modelContext)
+                        if vm.errorMessage == nil, vm.authToken != nil {
+                            router.clearNavigate()
+                        }
                     }
                 }label: {
                     Text("Continue")
@@ -120,7 +135,7 @@ struct LoginView: View {
                     }
                 }
                 .signInWithAppleButtonStyle(.black)
-                .frame(maxHeight: 55)
+                .frame(height: 55)
                 .cornerRadius(16)
             }
             HStack(spacing: 2) {
@@ -130,8 +145,8 @@ struct LoginView: View {
                 Button("Sign Up"){
                     vm.goToRegister(router: router)
                 }
-                    .font(.system(size: 13, weight: .bold))
-                    .foregroundColor(.black)
+                .font(.system(size: 13, weight: .bold))
+                .foregroundColor(.black)
             }.frame(maxWidth: .infinity, alignment: .center)
             
             
