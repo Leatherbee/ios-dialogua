@@ -8,7 +8,7 @@
 import Foundation
 
 class CallWithAiViewModel: ObservableObject {
-    func goToComingSoon(router: NavigationRouter){
-        router.navigate(to: .comingSoon)
+    func startCall(router: NavigationRouter){
+        router.navigate(to: .connectingToAI)
     }
 }

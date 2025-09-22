@@ -6,7 +6,7 @@
 //
 import SwiftUI
 
-struct CallWithAIOnboarding: View {
+struct CallWithAIOnboardingView: View {
     @StateObject private var vm = CallWithAiViewModel()
     @EnvironmentObject private var router: NavigationRouter
     var body: some View {
@@ -27,7 +27,7 @@ struct CallWithAIOnboarding: View {
                         .font(.callout)
                 }
                 Button{
-                    vm.goToComingSoon(router: router)
+                    vm.startCall(router: router)
                 } label: {
                     Text("Start Call")
                         .font(.system(size: 17, weight: .semibold))
@@ -49,5 +49,5 @@ struct CallWithAIOnboarding: View {
 }
 
 #Preview {
-    CallWithAIOnboarding()
+    CallWithAIOnboardingView()
 }

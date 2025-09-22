@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct TalkWithAIEndedView: View {
+    @EnvironmentObject private var router: NavigationRouter
+    
     var body: some View {
         VStack {
             VStack {
@@ -33,7 +35,7 @@ struct TalkWithAIEndedView: View {
             
 
             Button{
-                
+                router.navigateToRoot()
             } label: {
                 Text("Back to Home")
                     .foregroundColor(Color.white)
@@ -51,6 +53,7 @@ struct TalkWithAIEndedView: View {
         .background(
             Color.background
         )
+        .navigationBarBackButtonHidden(true)
     }
 }
 

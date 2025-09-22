@@ -20,6 +20,10 @@ enum Route: Hashable, Identifiable {
     case streak
     case quiz(levelId: UUID, levelNumber: Int)
     case roleplay(roleplayId: UUID, levelNumber: Int)
+    case callWithAIOnboarding
+    case connectingToAI
+    case talkWithAI
+    case talkWithAIEnded
 }
 
 class NavigationRouter: ObservableObject {
@@ -75,6 +79,14 @@ class NavigationRouter: ObservableObject {
             QuizViewWrapper(levelId: levelId, levelNumber: levelNumber)
         case .roleplay(let roleplayId, let levelNumber):
             RoleplayView(roleplayId: roleplayId, levelNumber: levelNumber)
+        case .callWithAIOnboarding:
+            CallWithAIOnboardingView()
+        case .connectingToAI:
+            ConnectingToAIView()
+        case .talkWithAI:
+            TalkWithAIView()
+        case .talkWithAIEnded:
+            TalkWithAIEndedView()
         }
     }
 }

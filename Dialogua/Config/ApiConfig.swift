@@ -89,5 +89,17 @@ class APIBuilder {
             completion(response.result)
         }
     }
+    
+    func executeData(completion: @escaping (Result<Data, AFError>) -> Void) {
+        AF.request(buildURL(),
+                   method: method.afMethod,
+                   parameters: parameters,
+                   encoding: encoding,
+                   headers: headers)
+        .validate()
+        .responseData { response in
+            completion(response.result)
+        }
+    }
 }
 
