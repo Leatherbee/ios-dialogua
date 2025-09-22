@@ -41,7 +41,6 @@ class RoleplayViewModel: ObservableObject {
     }
     
     var expectedUserResponse: String {
-        // Cari user turn yang sesuai dengan turn order saat ini
         if let userTurn = allTurns.first(where: { $0.speaker == "user" && $0.turnOrder == currentUserTurnOrder }) {
             return userTurn.message
         }
@@ -68,12 +67,9 @@ class RoleplayViewModel: ObservableObject {
             )
             
             if let roleplay = try context.fetch(descriptor).first {
-                // Gunakan data dari Core Data
                 self.allTurns = roleplay.turns.sorted { $0.turnOrder < $1.turnOrder }
-                // Langsung ke NPC turn pertama dengan popup
                 self.startRoleplay()
             } else {
-                // Fallback ke API jika tidak ditemukan di Core Data
                 await loadFromAPI()
             }
         } catch {
@@ -140,7 +136,6 @@ class RoleplayViewModel: ObservableObject {
         guard let currentTurn = currentTurn,
               let videoUrlString = currentTurn.videoUrl,
               let videoUrl = URL(string: videoUrlString) else {
-            // Jika tidak ada video, langsung ke user turn
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
                 self.state = .userTurn
             }
@@ -150,7 +145,6 @@ class RoleplayViewModel: ObservableObject {
         player = AVPlayer(url: videoUrl)
         player?.play()
         
-        // Monitor ketika video selesai
         NotificationCenter.default.addObserver(
             forName: .AVPlayerItemDidPlayToEndTime,
             object: player?.currentItem,
@@ -161,7 +155,6 @@ class RoleplayViewModel: ObservableObject {
     }
     
     func sendUserSpeech(message: String) async {
-        // Prevent multiple calls
         guard !showFeedback else {
             print("DEBUG: Already processing feedback, ignoring duplicate call")
             return
@@ -169,7 +162,6 @@ class RoleplayViewModel: ObservableObject {
         
         userMessage = message
         
-        // Debug logging untuk melihat data yang dikirim
         print("=== DEBUG SPEECH VALIDATION ===")
         print("Expected Response: '\(expectedUserResponse)'")
         print("User Speech: '\(message)'")
@@ -187,7 +179,6 @@ class RoleplayViewModel: ObservableObject {
                 
                 switch result {
                 case .success(let response):
-                    // Debug logging untuk response dari server
                     print("=== SERVER RESPONSE ===")
                     print("Is Matched: \(response.isMatched)")
                     print("Feedback: '\(response.metadata.feedback)'")
@@ -199,9 +190,7 @@ class RoleplayViewModel: ObservableObject {
                     self.feedback = response.metadata.feedback
                     self.feedbackType = response.isMatched ? .correct : .incorrect
                     self.showFeedback = true
-                    
-                    // Remove auto-proceed, let user control via feedback sheet
-                    
+                                        
                 case .failure(let error):
                     print("Error sending user message: \(error)")
                     self.feedback = "Terjadi kesalahan. Silakan coba lagi."
@@ -217,12 +206,10 @@ class RoleplayViewModel: ObservableObject {
     func proceedToNextTurn() {
         showFeedback = false
         
-        // Cari NPC turn berikutnya
         let npcTurns = allTurns.filter { $0.speaker == "npc" }
         let currentNpcIndex = npcTurns.firstIndex { $0.id == currentTurn?.id } ?? -1
         
         if currentNpcIndex + 1 < npcTurns.count {
-            // Ada NPC turn berikutnya
             let nextNpcTurn = npcTurns[currentNpcIndex + 1]
             if let nextIndex = allTurns.firstIndex(where: { $0.id == nextNpcTurn.id }) {
                 currentTurnIndex = nextIndex
@@ -230,7 +217,6 @@ class RoleplayViewModel: ObservableObject {
                 playCurrentVideo()
             }
         } else {
-            // Roleplay selesai
             state = .completed
         }
     }

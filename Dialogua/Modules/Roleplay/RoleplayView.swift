@@ -25,7 +25,6 @@ struct RoleplayView: View {
                 Color(.background).ignoresSafeArea()
                 
                 VStack {
-                    // Back button - hanya ikon tanpa teks
                     if viewModel.state != .loading {
                         HStack {
                             Button(action: {
@@ -47,7 +46,6 @@ struct RoleplayView: View {
                         .zIndex(1)
                     }
                     
-                    // Main content
                     switch viewModel.state {
                     case .loading:
                         ProgressView("Memuat roleplay...")
@@ -184,7 +182,6 @@ struct RoleplayNpcTurnView: View {
                         .frame(width: geometry.size.width, height: geometry.size.height)
                         .clipped()
                         .onAppear {
-                            // Jika popup masih ditampilkan, pause video dan seek ke awal
                             if showIntro {
                                 player.pause()
                                 player.seek(to: .zero)
@@ -194,7 +191,6 @@ struct RoleplayNpcTurnView: View {
                     VStack {
                         Spacer()
                         
-                        // Bottom overlay dengan message - hanya tampil jika popup tidak ada
                         if !showIntro {
                             VStack(spacing: 20) {
                                 Text(message)
@@ -218,7 +214,6 @@ struct RoleplayNpcTurnView: View {
                         }
                     }
                     
-                    // Popup intro overlay
                     if showIntro {
                         Color.black.opacity(0.7)
                             .ignoresSafeArea(.all)
