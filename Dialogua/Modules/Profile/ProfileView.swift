@@ -6,20 +6,33 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct ProfileView: View {
     @StateObject private var vm = ProfileViewModel()
     @EnvironmentObject private var router: NavigationRouter
-    @StateObject private var userData = UserData.shared
+    @Query private var profiles: [UserProfile]
+    @State private var fullName = ""
+    @Environment(\.modelContext) private var modelContext
+    @State private var progressFraction: CGFloat = 0.0
+    @EnvironmentObject private var AuthManager: AuthManager
+    @State private var userActivityService: UserActivityService? = nil
     var body: some View {
         ScrollView{
             VStack(spacing: 16){
                 ZStack {
                     Circle()
                         .frame(maxWidth: 73, maxHeight: 73)
-                        .foregroundColor(Color.grey100)
+                        .foregroundColor(Color.primary500)
+                    if let firstName = profiles.first?.firstName, let firstChar = firstName.first {
+                        Text(String(firstChar))
+                            .font(.system(size: 38, weight: .bold))
+                            .frame(width: 73)
+                            .foregroundColor(Color.white)
+                    }
+                    
                 }
-                Text("\(userData.first_name) \(userData.last_name)")
+                Text(String("\(profiles.first?.firstName ?? "") \(profiles.first?.lastName ?? "")"))
                     .multilineTextAlignment(.center)
                     .font(.title2)
                     .fontWeight(.medium)
@@ -27,13 +40,13 @@ struct ProfileView: View {
                 VStack(spacing: 16) {
                     VStack{
                         Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore")
-                            
+                        
                             .multilineTextAlignment(.leading)
                             .font(.caption)
                             .fontWeight(.regular)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                                .lineLimit(nil)
-                                .fixedSize(horizontal: false, vertical: true)
+                            .lineLimit(nil)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
                     .padding(.bottom, 16)
                     .overlay(
@@ -44,10 +57,10 @@ struct ProfileView: View {
                     )
                     HStack(spacing: 8) {
                         HStack(spacing: 8){
-                            Image("level-2")
+                            Image("level-1")
                                 .resizable()
                                 .frame(width: 20, height: 20)
-                            Text("A2")
+                            Text("A1")
                                 .font(.subheadline.bold())
                                 .foregroundColor(Color.black)
                         }
@@ -66,12 +79,12 @@ struct ProfileView: View {
                                             startPoint: UnitPoint(x: 0.5, y: 0),
                                             endPoint: UnitPoint(x: 0.5, y: 1)
                                         ))
-                                        .frame(width: geo.size.width * 0.25, height: 9)
+                                        .frame(width: geo.size.width * progressFraction, height: 9)
                                 }.frame(maxWidth: .infinity)
                             }.frame( height: 9)
                             
                         }.frame(maxWidth: .infinity)
-                        Text("20%")
+                        Text("\((profiles.first?.currentLevel ?? 0) * 10)%")
                             .font(.footnote)
                             .fontWeight(.semibold)
                             .foregroundColor(Color.primary500)
@@ -116,7 +129,7 @@ struct ProfileView: View {
                         }
                         Spacer()
                         VStack {
-                            Image("level-2")
+                            Image("level-locked")
                                 .resizable()
                                 .frame(width: 75, height: 75)
                             Text("A2")
@@ -155,8 +168,13 @@ struct ProfileView: View {
                                 .resizable()
                                 .frame(width: 26, height: 28)
                             HStack{
-                                Text("1 ")
-                                    .font(.system(size: 17, weight: .bold))
+                                if let service = userActivityService {
+                                    Text("\(service.calculateStreak()) ")
+                                        .font(.system(size: 17, weight: .bold))
+                                } else {
+                                    Text("0 ")
+                                        .font(.system(size: 17, weight: .bold))
+                                }
                                 Text("Streak days")
                                     .font(.system(size: 17, weight: .regular))
                             }
@@ -208,7 +226,12 @@ struct ProfileView: View {
                 .frame(maxWidth: .infinity)
                 .background(Color.white)
                 .cornerRadius(16)
-                Button(action: {}) {
+                Button(action: {
+                    Task {
+                        await vm.logoutAttempt(authManager: AuthManager, context: modelContext)
+                        router.clearNavigate()
+                    }
+                }) {
                     Text("Logout")
                         .font(.system(size: 15, weight: .semibold))
                         .foregroundColor(Color.black)
@@ -222,6 +245,13 @@ struct ProfileView: View {
                 .background(Color.background)
         }
         .background(Color.background)
+        .onAppear{
+            let currentLevel = profiles.first?.currentLevel ?? 0
+            progressFraction = CGFloat(currentLevel) / 10.0
+            if userActivityService == nil {
+                userActivityService = UserActivityService(modelContext: modelContext)
+            }
+        }
         
     }
 }

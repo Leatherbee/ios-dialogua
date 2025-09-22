@@ -19,7 +19,7 @@ struct HomeAlert: View {
                     .fontWeight(.bold)
                     .frame(maxWidth: .infinity, alignment: .center)
                     .foregroundColor(Color.black)
-                Text("Start your journey by answering quizzes. The more you complete, the higher your level will be! 🚀")
+                Text("You are starting at Level A1. Begin your journey by answering quizzes. The more you complete, the higher your level will be! 🚀")
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity, alignment: .center)
                     .font(.caption)

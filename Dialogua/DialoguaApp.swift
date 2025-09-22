@@ -12,7 +12,7 @@ struct DialoguaApp: App {
 
 
     var sharedModelContainer: ModelContainer = {
-        let schema = Schema([ Level.self, Quizz.self, Program.self ])
+        let schema = Schema([ Level.self, Quizz.self, Program.self, UserProfile.self, UserActivity.self ])
         let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
         return try! ModelContainer(for: schema, configurations: [config])
     }()

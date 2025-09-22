@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import SwiftData
 
 @MainActor
 class LoginViewModel: ObservableObject {
@@ -16,10 +17,13 @@ class LoginViewModel: ObservableObject {
     @Published var authToken: String? = nil
     
     private let repository = AuthRespository()
+    private let progressRepository = ProgressRepository()
     
-    func loginAtempt(authManager: AuthManager) async {
+    func loginAtempt(authManager: AuthManager, context: ModelContext) async {
         errorMessage = nil
+        let userService = UserProfileService(modelContext: context)
         isLoading = true
+
         await withCheckedContinuation { continuation in
             repository.Login(LoginEntity) { [weak self] result in
                 guard let self = self else {
@@ -32,21 +36,48 @@ class LoginViewModel: ObservableObject {
                 switch result {
                 case .success(let response):
                     self.authToken = response.access_token
-                    authManager.login(with: authToken!)
-                    UserData.shared.email = response.user.email
-                    UserData.shared.first_name = response.user.first_name
-                    UserData.shared.last_name = response.user.last_name
+                    authManager.login(with: self.authToken!)
+                    
+                    self.progressRepository.getProgressByID(response.user.id) { progressResult in
+                        switch progressResult {
+                        case .success(let progressResponse):
+                            let completedLevels = progressResponse.summary.completedLevels
+                            
+                            Task {
+                                do {
+                                    _ = try await userService.createOrUpdateProfile(
+                                        id: response.user.id,
+                                        firstName: response.user.first_name,
+                                        lastName: response.user.last_name,
+                                        email: response.user.email,
+                                        currentLevel: completedLevels
+                                    )
+                                    print("✅ Create user is success")
+                                } catch {
+                                    print("❌ Error saving user:", error)
+                                }
+                                
+                                continuation.resume()
+                            }
+                            
+                        case .failure(let error):
+                            print("❌ Gagal ambil progress:", error)
+                            continuation.resume()
+                        }
+                    }
+                    
                     print("✅ Register sukses, token: \(response.access_token ?? "No token")")
                     
                 case .failure(let error):
                     self.errorMessage = error.localizedDescription
                     print("❌ Register gagal: \(error)")
+                    continuation.resume()
                 }
-                
-                continuation.resume()
             }
         }
     }
+
+
     
     func loginWithApple(identityToken: String, authManager: AuthManager) async {
         errorMessage = nil
@@ -78,7 +109,7 @@ class LoginViewModel: ObservableObject {
     func goToRegister(router: NavigationRouter){
         router.navigate(to: .register)
     }
-
-
+    
+    
 }
 
