@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct ConnectingToAIView: View {
+    @StateObject private var viewModel = TalkWithAIViewModel()
+    @EnvironmentObject private var router: NavigationRouter
+    
     var body: some View {
         VStack {
             HStack(alignment: .center, spacing: 12) {
@@ -34,7 +37,8 @@ struct ConnectingToAIView: View {
             Spacer()
 
             Button(action: {
-                print("End call tapped")
+                viewModel.endCall()
+                router.navigate(to: .callWithAIOnboarding)
             }) {
                 VStack(spacing: 8) {
                     Image(systemName: "xmark")
@@ -65,6 +69,15 @@ struct ConnectingToAIView: View {
                 endPoint: .bottomTrailing
             )
         )
+        .onAppear {
+            viewModel.startConnection()
+        }
+        .onChange(of: viewModel.isConnected) { isConnected in
+            if isConnected {
+                router.navigate(to: .talkWithAI)
+            }
+        }
+        .navigationBarBackButtonHidden(true)
     }
 }
 
