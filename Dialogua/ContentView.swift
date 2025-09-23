@@ -16,7 +16,9 @@ struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
     @State private var showSplash = true
     @AppStorage("hasFetchedData") private var hasFetchedData: Bool = false
-
+    init() {
+        token.deleteToken()
+    }
     var body: some View {
         NavigationStack(path: $router.path) {
             ZStack {
@@ -53,7 +55,7 @@ struct ContentView: View {
         }
         .animation(.easeOut(duration: 0.5), value: showSplash)
         .onAppear {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
                 showSplash = false
             }
         }

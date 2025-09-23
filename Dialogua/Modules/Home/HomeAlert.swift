@@ -6,13 +6,15 @@
 //
 
 import SwiftUI
-
+import Lottie
 struct HomeAlert: View {
     var body: some View {
         VStack {
-            Image("home-alert")
+            LottieView(animation: .named("welcoming-card"))
                 .resizable()
-                .frame(maxWidth: 255, maxHeight: 146)
+                .playbackMode(.playing(.toProgress(1, loopMode: .loop)))
+                .scaledToFill()
+                .frame(width: 255, height: 146)
             VStack {
                 Text("Welcome to Dialogua")
                     .font(.body)

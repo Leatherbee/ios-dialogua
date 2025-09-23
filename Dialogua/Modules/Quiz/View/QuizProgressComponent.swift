@@ -62,14 +62,17 @@ struct QuizProgressComponent: View {
         .background(Color.white)
         .cornerRadius(16)
         .onAppear {
-            // reset ke 0 dulu supaya animasi terlihat
             progressFraction = 0
             animatedPercentage = 0
             
-            // trigger animasi setelah view muncul
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
                 withAnimation(.easeInOut(duration: 0.8)) {
-                    progressFraction = CGFloat(currentLevel) / CGFloat(max(levelNumber, 1))
+                    if currentLevel < levelNumber {
+                        progressFraction = CGFloat(currentLevel) / CGFloat(max(levelNumber, 1))
+                    } else {
+                        progressFraction = 1.0
+                    }
+                    
                     animatedPercentage = Int(progressFraction * 100)
                 }
             }

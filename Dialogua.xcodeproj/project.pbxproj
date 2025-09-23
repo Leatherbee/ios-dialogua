@@ -66,7 +66,11 @@
 		8F32D8231D5A51BCA070112D /* Programs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C5D52EE2BF520B60F0C161E /* Programs.swift */; };
 		910E175AEF5974786B661E10 /* SplashView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65B2CF2AB2C7CD620B1F5D7C /* SplashView.swift */; };
 		93EE628A0D73672FE70EA7FF /* ProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3273719A3519C2507FB644A7 /* ProfileViewModel.swift */; };
-		9B25F89AB18CFB054AD7E71D /* TalkWithAIEndedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D42F770BED235EF26F48065B /* TalkWithAIEndedView.swift */; };
+		9A387D3C2E8192440045D865 /* RoleplayNew.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A387D3B2E81923A0045D865 /* RoleplayNew.swift */; };
+		9A387D3F2E81D29C0045D865 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 9A387D3E2E81D29C0045D865 /* Lottie */; };
+		9A387D472E81D3400045D865 /* LottieViewer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A387D462E81D33A0045D865 /* LottieViewer.swift */; };
+		9A387D4A2E81DEF80045D865 /* YouAreSet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A387D492E81DEEF0045D865 /* YouAreSet.swift */; };
+		9AD772362E814E220014952A /* SwiftKeychainWrapper in Frameworks */ = {isa = PBXBuildFile; productRef = 9AD772352E814E220014952A /* SwiftKeychainWrapper */; };
 		9BA057FC5845104B6D1744E0 /* ApiConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48EAD78DB75284D2AB7A94FD /* ApiConfig.swift */; };
 		9DD4908E585E583F5F26C5A0 /* MatchingPairsQuizView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00008D7430EA56BA6EFA9477 /* MatchingPairsQuizView.swift */; };
 		A1737427362363F1D482112E /* ComingSoonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B6744A34924FB7E95C63B63 /* ComingSoonView.swift */; };
@@ -202,6 +206,10 @@
 		94E7720D0ED09545D4446541 /* Quizz.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Quizz.swift; sourceTree = "<group>"; };
 		961ECD515A53CA17EE9E7228 /* HomeHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeHeader.swift; sourceTree = "<group>"; };
 		97900B5E7831CE3F52E6808D /* ProgressRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressRepository.swift; sourceTree = "<group>"; };
+		9A387D3B2E81923A0045D865 /* RoleplayNew.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoleplayNew.swift; sourceTree = "<group>"; };
+		9A387D462E81D33A0045D865 /* LottieViewer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LottieViewer.swift; sourceTree = "<group>"; };
+		9A387D492E81DEEF0045D865 /* YouAreSet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YouAreSet.swift; sourceTree = "<group>"; };
+		A0E60C97307C0547BD61FEAC /* TalkWithAIEndedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TalkWithAIEndedView.swift; sourceTree = "<group>"; };
 		A17CFABCE4A5D92D8CB108B6 /* LevelService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelService.swift; sourceTree = "<group>"; };
 		A25D12C4BBD0FDE8FC820AD0 /* TalkWithAIViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TalkWithAIViewModel.swift; sourceTree = "<group>"; };
 		A4840695C1579D31A68220AA /* CardLevel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardLevel.swift; sourceTree = "<group>"; };
@@ -245,6 +253,7 @@
 			files = (
 				50F7EBBB2E819C9900EF3A6F /* SwiftKeychainWrapper in Frameworks */,
 				EC9E06585FFEF1E15635E3FB /* Alamofire in Frameworks */,
+				9A387D3F2E81D29C0045D865 /* Lottie in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -318,6 +327,7 @@
 		46EF26BC3BC3A264006D6E6F /* Roleplay */ = {
 			isa = PBXGroup;
 			children = (
+				9A387D3B2E81923A0045D865 /* RoleplayNew.swift */,
 				E64FE3AFB40BC777A412923E /* RoleplayEntity.swift */,
 				3FA67F897B789C585A090D9C /* RoleplayModalComponent.swift */,
 				7E1E8882340E6EE0740C690A /* RoleplayView.swift */,
@@ -364,6 +374,7 @@
 		6D1023579C4ECE72F6C98F99 /* Libs */ = {
 			isa = PBXGroup;
 			children = (
+				9A387D462E81D33A0045D865 /* LottieViewer.swift */,
 				F13F6AAA8A07AA384364EC58 /* Color.swift */,
 				85D27EEA2FA9F222FE059E76 /* ImageFetch.swift */,
 				6E107BC696B0256D76E2FB76 /* NetworkMonitor.swift */,
@@ -570,6 +581,7 @@
 		F1EAFD54E14C57132AE98AF0 /* Modules */ = {
 			isa = PBXGroup;
 			children = (
+				9A387D492E81DEEF0045D865 /* YouAreSet.swift */,
 				C93CAB9BFF35452BCD9D700A /* Badges */,
 				8644CC94034F091B85DE802C /* Components */,
 				3D1FBC0BF76F4B4474D58A33 /* Home */,
@@ -613,7 +625,8 @@
 			name = Dialogua;
 			packageProductDependencies = (
 				6707E4A77F947AF35720D3FF /* Alamofire */,
-				50F7EBBA2E819C9900EF3A6F /* SwiftKeychainWrapper */,
+				9AD772352E814E220014952A /* SwiftKeychainWrapper */,
+				9A387D3E2E81D29C0045D865 /* Lottie */,
 			);
 			productName = Dialogua;
 			productReference = D9456796C8645FB61C63689B /* Dialogua.app */;
@@ -688,7 +701,8 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				34EA3470B4DE74D085D3CBB3 /* XCRemoteSwiftPackageReference "Alamofire" */,
-				50F7EBB92E819C9900EF3A6F /* XCRemoteSwiftPackageReference "SwiftKeychainWrapper" */,
+				9AD772342E814E220014952A /* XCRemoteSwiftPackageReference "SwiftKeychainWrapper" */,
+				9A387D3D2E81D29C0045D865 /* XCRemoteSwiftPackageReference "lottie-ios" */,
 			);
 			projectDirPath = "";
 			projectRoot = "";
@@ -760,6 +774,7 @@
 				136A459E09CFFB275191FE31 /* LevelOnePartOneQuizViewModel.swift in Sources */,
 				0AC2AFFC705932EE197D4D1E /* LevelOnePartTwoQuizViewModel.swift in Sources */,
 				4E63CF67D6E289471619CB25 /* LevelService.swift in Sources */,
+				9A387D472E81D3400045D865 /* LottieViewer.swift in Sources */,
 				E5BFAE298AAA4E947A3B6A91 /* LevelView.swift in Sources */,
 				B7003AAC5FD2F49F2A257FA0 /* Levels.swift in Sources */,
 				DD667D5E97B5AF97EE44F55F /* LevelsEntity.swift in Sources */,
@@ -773,6 +788,7 @@
 				6D6E4190B3936115FE7A24A2 /* Medias.swift in Sources */,
 				4D983B949C79F135CECB10BD /* MultipleChoiceQuiz.swift in Sources */,
 				62E471944A507A98D6919DEC /* MultipleChoiceQuizView.swift in Sources */,
+				9A387D3C2E8192440045D865 /* RoleplayNew.swift in Sources */,
 				B4950B5325AC4EE6038A3FE7 /* MultipleChoiceQuizViewModel.swift in Sources */,
 				C4295B75421896E91FAA40EF /* MultipleChoiceViewModel.swift in Sources */,
 				70107709C74CBA51C149BBD2 /* MultipleChoiceWithImageModel.swift in Sources */,
@@ -822,6 +838,7 @@
 				F59FFCB90B9A725704FD6D8C /* UserManager.swift in Sources */,
 				606418C79B0577D11D6214AA /* UserProfile.swift in Sources */,
 				73ECD96232916BBAD872A09C /* UserService.swift in Sources */,
+				9A387D4A2E81DEF80045D865 /* YouAreSet.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -883,8 +900,10 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Dialogua/Resources/Info.plist;
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "kasih izin anjing";
-				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "kasih izin anjing";
+				INFOPLIST_KEY_NSFileProviderDomainUsageDescription = "";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "App membutuhkan akses jaringan lokal untuk login API";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "";
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1030,8 +1049,10 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Dialogua/Resources/Info.plist;
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "kasih izin anjing";
-				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "kasih izin anjing";
+				INFOPLIST_KEY_NSFileProviderDomainUsageDescription = "";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "App membutuhkan akses jaringan lokal untuk login API";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "";
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1158,7 +1179,15 @@
 				minimumVersion = 5.10.2;
 			};
 		};
-		50F7EBB92E819C9900EF3A6F /* XCRemoteSwiftPackageReference "SwiftKeychainWrapper" */ = {
+		9A387D3D2E81D29C0045D865 /* XCRemoteSwiftPackageReference "lottie-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/airbnb/lottie-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.5.2;
+			};
+		};
+		9AD772342E814E220014952A /* XCRemoteSwiftPackageReference "SwiftKeychainWrapper" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/jrendel/SwiftKeychainWrapper";
 			requirement = {
@@ -1178,6 +1207,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 34EA3470B4DE74D085D3CBB3 /* XCRemoteSwiftPackageReference "Alamofire" */;
 			productName = Alamofire;
+		};
+		9A387D3E2E81D29C0045D865 /* Lottie */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9A387D3D2E81D29C0045D865 /* XCRemoteSwiftPackageReference "lottie-ios" */;
+			productName = Lottie;
+		};
+		9AD772352E814E220014952A /* SwiftKeychainWrapper */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9AD772342E814E220014952A /* XCRemoteSwiftPackageReference "SwiftKeychainWrapper" */;
+			productName = SwiftKeychainWrapper;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

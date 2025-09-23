@@ -1,0 +1,12 @@
+{
+  "data" : [
+    {
+      "filename" : "splash-screen.json",
+      "idiom" : "universal"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
