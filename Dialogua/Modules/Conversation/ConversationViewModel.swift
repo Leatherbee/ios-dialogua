@@ -28,7 +28,7 @@ class ConversationViewModel: ObservableObject {
     func startRecording() throws {
         print("DEBUG: Attempting to start recording...")
 
-        try speechRecognizer.startRecording()
+        speechRecognizer.startRecording()
         isRecording = true
         hasAudio = false
         errorMessage = nil
@@ -156,6 +156,7 @@ class ConversationViewModel: ObservableObject {
         cancellables.removeAll()
     }
 }
+
 
 
 

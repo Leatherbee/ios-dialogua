@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import SwiftData
 
 @MainActor
 class RegisterViewModel: ObservableObject {
@@ -17,14 +18,15 @@ class RegisterViewModel: ObservableObject {
     
     private let repository = AuthRespository()
     
-    func registerAtempt(authManager: AuthManager) async {
+    func registerAtempt(authManager: AuthManager, context: ModelContext) async {
         errorMessage = nil
         isLoading = true
+        let userService = UserProfileService(modelContext: context)
         
-        await withCheckedContinuation { continuation in
-            repository.Register(RegisterEntity) { [weak self]result in
+        let result: RegisterResponse? = await withCheckedContinuation { (continuation: CheckedContinuation<RegisterResponse?, Never>) in
+            repository.Register(RegisterEntity) { [weak self] result in
                 guard let self = self else {
-                    continuation.resume()
+                    continuation.resume(returning: nil)
                     return
                 }
                 
@@ -35,13 +37,26 @@ class RegisterViewModel: ObservableObject {
                     self.authToken = response.access_token
                     authManager.login(with: authToken!)
                     print("✅ Register sukses, token: \(response.access_token ?? "No token")")
+                    continuation.resume(returning: response)
                     
                 case .failure(let error):
                     self.errorMessage = error.localizedDescription
                     print("❌ Register gagal: \(error)")
+                    continuation.resume(returning: nil)
                 }
-                
-                continuation.resume()
+            }
+        }
+        if let response = result {
+            do {
+                _ = try await userService.createOrUpdateProfile(
+                    firstName: response.user.first_name,
+                    lastName: response.user.last_name,
+                    email: response.user.email,
+                    currentLevel: 0
+                )
+            } catch {
+                self.errorMessage = error.localizedDescription
+                print("❌ Failed to persist user profile: \(error)")
             }
         }
     }
@@ -78,3 +93,4 @@ class RegisterViewModel: ObservableObject {
     }
     
 }
+
