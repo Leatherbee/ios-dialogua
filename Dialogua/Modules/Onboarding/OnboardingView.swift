@@ -5,7 +5,7 @@
 //  Created by Filza Rizki Ramadhan on 18/09/25.
 //
 import SwiftUI
-
+import Lottie
 struct OnboardingView: View {
     @State var vm = OnboardingViewModel()
     @EnvironmentObject private var router: NavigationRouter
@@ -17,11 +17,13 @@ struct OnboardingView: View {
                     .fontWeight(.bold)
                     .frame(maxWidth: .infinity, alignment: .center)
                     .foregroundColor(Color(red: 0.04, green: 0.24, blue: 0.25))
-                Image("onboarding-image")
+                LottieView(animation: .named("Get-started"))
                     .resizable()
-                    .frame(maxWidth: 178, maxHeight: 322)
-                    .cornerRadius(24)
+                    .playbackMode(.playing(.toProgress(1, loopMode: .loop)))
+                    .scaledToFill()
+                    .frame(width: 177, height: 322)
             }
+            
             Spacer()
             VStack(spacing: 32){
                 VStack(spacing: 4){
@@ -68,10 +70,10 @@ struct OnboardingView: View {
                             .inset(by: 0.5)
                             .stroke(Color(.grey200), lineWidth: 1)
                     }                    .background(.white)
-                    .cornerRadius(16)
-                    .contentShape(Rectangle())
+                        .cornerRadius(16)
+                        .contentShape(Rectangle())
                 }
-               
+                
             }
             .padding(.vertical, 32)
             .padding(.horizontal)

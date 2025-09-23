@@ -36,6 +36,8 @@ class RoleplayViewModel: ObservableObject {
     @Published var player: AVPlayer?
     @Published var isShowingIntro: Bool = true
     
+    private var playbackObserver: NSObjectProtocol?
+    
     var currentTurn: Turn? {
         guard currentTurnIndex < allTurns.count else { return nil }
         return allTurns[currentTurnIndex]
@@ -144,15 +146,26 @@ class RoleplayViewModel: ObservableObject {
             return
         }
         
+        // Remove previous observer if any to avoid duplicates
+        if let playbackObserver {
+            NotificationCenter.default.removeObserver(playbackObserver)
+            self.playbackObserver = nil
+        }
+
         player = AVPlayer(url: videoUrl)
         player?.play()
-        
-        NotificationCenter.default.addObserver(
+
+        // Store the observer token so we can remove it later
+        self.playbackObserver = NotificationCenter.default.addObserver(
             forName: .AVPlayerItemDidPlayToEndTime,
             object: player?.currentItem,
             queue: .main
-        ) { _ in
-            self.state = .userTurn
+        ) { [weak self] _ in
+            guard let self else { return }
+            // Hop explicitly to the MainActor to satisfy isolation
+            Task { @MainActor in
+                self.state = .userTurn
+            }
         }
     }
     
@@ -226,4 +239,11 @@ class RoleplayViewModel: ObservableObject {
     func retryCurrentTurn() {
         state = .userTurn
     }
+    
+    deinit {
+        if let playbackObserver {
+            NotificationCenter.default.removeObserver(playbackObserver)
+        }
+    }
 }
+

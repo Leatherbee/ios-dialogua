@@ -46,6 +46,7 @@ struct UniversalQuizView: View {
                 }
             }
         }
+        .navigationTitle("Level \(orchestrator.levelNumber)")
         .task {
             await orchestrator.loadQuizzes()
         }
@@ -76,21 +77,21 @@ struct UniversalQuizView: View {
 struct QuizProgressView: View {
     let current: Int
     let total: Int
-    
+    private var progressFraction: CGFloat {
+        total > 0 ? CGFloat(current) / CGFloat(total) : 0
+    }
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Text("Soal \(current) dari \(total)")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-                Spacer()
-                Text("\(Int((Double(current) / Double(total)) * 100))%")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-            }
-            
-            ProgressView(value: Double(current), total: Double(total))
-                .progressViewStyle(LinearProgressViewStyle(tint: .purple))
+            GeometryReader{ geo in
+                ZStack(alignment: .leading){
+                    RoundedRectangle(cornerRadius: 20)
+                        .fill(Color.grey100)
+                        .frame(height: 9)
+                    RoundedRectangle(cornerRadius: 20)
+                        .fill(Color.primary500)
+                        .frame(width: geo.size.width * progressFraction, height: 10)
+                }.frame(maxWidth: .infinity)
+            }.frame(width: 205, height: 10)
         }
     }
 }
@@ -215,9 +216,9 @@ struct QuizFeedbackSheet: View {
             
             Button(action: {
                 if type == .correct {
-                    onContinue?() // Panggil onContinue untuk navigasi ke quiz selanjutnya
+                    onContinue?()
                 } else {
-                    onDismiss() // Panggil onDismiss untuk retry
+                    onDismiss()
                 }
             }) {
                 Text(buttonText)
