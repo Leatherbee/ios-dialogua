@@ -7,27 +7,26 @@
 import SwiftUI
 
 struct CallWithAIOnboardingView: View {
-    @StateObject private var vm = CallWithAiViewModel()
     @EnvironmentObject private var router: NavigationRouter
     var body: some View {
         VStack(spacing:82){
             Image("call-with-ai")
                 .resizable()
-                .frame(width: 250, height: 200)
+                .frame(width: 234, height: 200)
             VStack(spacing:46){
                 VStack(spacing:8){
                     Text("Call with AI")
                         .frame(maxWidth: .infinity, alignment: .center)
                         .font(.title2)
                         .fontWeight(.semibold)
-                    Text("Lorem ipsum dolor sit amet amaterasu ala ala")
+                    Text("Practice real conversations anytime. Talk with AI and build your confidence step by step")
                         .multilineTextAlignment(.center)
                         .lineLimit(nil)
                         .frame(maxWidth: .infinity)
                         .font(.callout)
                 }
                 Button{
-                    vm.startCall(router: router)
+                    router.navigate(to: .connectingToAI)
                 } label: {
                     Text("Start Call")
                         .font(.system(size: 17, weight: .semibold))

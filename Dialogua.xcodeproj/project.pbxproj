@@ -95,7 +95,6 @@
 		E87B7D2AB937823110B0B2C3 /* LoginViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 097CD50B4C7AFBF561BD360C /* LoginViewModel.swift */; };
 		EB3D6CA63C90066CF5E2C8FF /* TalkWithAIRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF282EDFB094A3D0AB313FFA /* TalkWithAIRepository.swift */; };
 		EB6AE004FEC72CBBAF711EB5 /* DialoguaUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F77C942111F02A8EEDCEBD7 /* DialoguaUITestsLaunchTests.swift */; };
-		EBF459766EB56D2C5E0F9648 /* CallWithAiViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 666F3CD2F65440D87F0D9FD1 /* CallWithAiViewModel.swift */; };
 		EC9E06585FFEF1E15635E3FB /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = 6707E4A77F947AF35720D3FF /* Alamofire */; };
 		ECAF6465895B32BE45E150A4 /* SelectDialogQuizViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 127EC2631B04422193A905D0 /* SelectDialogQuizViewModel.swift */; };
 		ED7BBB0797EBBF76EDA3F4C6 /* ProgressRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97900B5E7831CE3F52E6808D /* ProgressRepository.swift */; };
@@ -181,7 +180,6 @@
 		618C7794C558E204EC7844B6 /* Roleplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Roleplay.swift; sourceTree = "<group>"; };
 		6577A61D790019B8C55B7D01 /* RegisterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegisterView.swift; sourceTree = "<group>"; };
 		65B2CF2AB2C7CD620B1F5D7C /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
-		666F3CD2F65440D87F0D9FD1 /* CallWithAiViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CallWithAiViewModel.swift; sourceTree = "<group>"; };
 		697A2BCD7774D1322E06EB30 /* LevelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelView.swift; sourceTree = "<group>"; };
 		6DB1B0692D55486AAC1F92A1 /* OnboardingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewModel.swift; sourceTree = "<group>"; };
 		6E107BC696B0256D76E2FB76 /* NetworkMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkMonitor.swift; sourceTree = "<group>"; };
@@ -552,7 +550,6 @@
 			isa = PBXGroup;
 			children = (
 				4EA0037E9E5811CC59C3777C /* CallWithAIOnboarding.swift */,
-				666F3CD2F65440D87F0D9FD1 /* CallWithAiViewModel.swift */,
 				8B6744A34924FB7E95C63B63 /* ComingSoonView.swift */,
 				F150F16FA2979CEDF6D9473B /* ConnectingToAIView.swift */,
 				D42F770BED235EF26F48065B /* TalkWithAIEndedView.swift */,
@@ -739,7 +736,6 @@
 				31632B9556C882886632B534 /* AuthTestView.swift in Sources */,
 				25437E47BE899DC17548682F /* BadgesView.swift in Sources */,
 				7941E835ECDC6836AA9C35BA /* CallWithAIOnboarding.swift in Sources */,
-				EBF459766EB56D2C5E0F9648 /* CallWithAiViewModel.swift in Sources */,
 				FB0B8B045A6A3D751FF17B70 /* CardLevel.swift in Sources */,
 				B891B8C25E53CB556F1A59E0 /* CharacterProfileRounded.swift in Sources */,
 				F2A7649F9E1567692BA8E6D5 /* Color.swift in Sources */,
