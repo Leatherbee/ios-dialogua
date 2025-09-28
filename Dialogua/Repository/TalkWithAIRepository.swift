@@ -14,13 +14,12 @@ struct ChatToSpeechRequest: Codable {
 
 class TalkWithAIRepository {
     func getChatToSpeech(message: String, completion: @escaping (Result<Data, AFError>) -> Void) {
-        APIBuilder()
+        APIRequestBuilder()
             .setPath("conversations/chat-to-speech")
             .setMethod(.post)
             .setJSONEncoding()
             .addHeader(key: "Content-Type", value: "application/json")
             .addParam(key: "message", value: message)
-            .executeData(completion: completion)
     }
 }
 

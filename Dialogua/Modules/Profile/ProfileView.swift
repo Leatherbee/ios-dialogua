@@ -39,7 +39,7 @@ struct ProfileView: View {
                     .frame(maxWidth: .infinity, alignment: .center)
                 VStack(spacing: 16) {
                     VStack{
-                        Text("Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore")
+                        Text("You’re now at A2 Level. Soon, you’ll be able to talk about everyday topics, share feelings, and describe routines.")
                         
                             .multilineTextAlignment(.leading)
                             .font(.caption)

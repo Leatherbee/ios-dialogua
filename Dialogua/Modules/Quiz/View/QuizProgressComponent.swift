@@ -22,17 +22,6 @@ struct QuizProgressComponent: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             
             HStack(spacing: 8) {
-                HStack(spacing: 8) {
-                    Image("level-1")
-                        .resizable()
-                        .frame(width: 18, height: 18)
-                    Text("A\(levelNumber)")
-                        .font(.system(size: 15, weight: .semibold))
-                }
-                .padding(6)
-                .background(Color.white.opacity(0.5))
-                .cornerRadius(20)
-                
                 GeometryReader { geo in
                     ZStack(alignment: .leading) {
                         RoundedRectangle(cornerRadius: 20)
@@ -64,16 +53,22 @@ struct QuizProgressComponent: View {
         .onAppear {
             progressFraction = 0
             animatedPercentage = 0
-            
+
+            let totalLevels = levelNumber
+            let clampedCurrent = max(0, min(currentLevel, totalLevels))
+            let previousLevel = max(0, min(clampedCurrent - 1, totalLevels))
+
+            let startFraction = CGFloat(previousLevel) / CGFloat(totalLevels)
+            let endFraction = CGFloat(clampedCurrent) / CGFloat(totalLevels)
+
+            // Start from previous progress
+            progressFraction = startFraction
+            animatedPercentage = Int(startFraction * 100)
+
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
                 withAnimation(.easeInOut(duration: 0.8)) {
-                    if currentLevel < levelNumber {
-                        progressFraction = CGFloat(currentLevel) / CGFloat(max(levelNumber, 1))
-                    } else {
-                        progressFraction = 1.0
-                    }
-                    
-                    animatedPercentage = Int(progressFraction * 100)
+                    progressFraction = endFraction
+                    animatedPercentage = Int(endFraction * 100)
                 }
             }
         }
